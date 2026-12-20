@@ -38,3 +38,9 @@ b{font-family:"Poppins";font-weight:600;font-size:15px}.m b,span b{font-family:"
 .tick{animation:pop .5s cubic-bezier(.3,1.6,.5,1)}@keyframes pop{from{transform:scale(0)}}.plane{animation:fly 1s cubic-bezier(.2,.8,.2,1)}@keyframes fly{from{transform:translate(-120px,90px)}}.trail{animation:fa .6s .8s backwards}.cf{animation:fa .5s .3s backwards}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}:is(#v,#vo) [data-go]:active{transform:none}}
 :is(#v,#vo) .s>.st{z-index:5}:is(#v,#vo) .scy{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:none}:is(#v,#vo) .scy::-webkit-scrollbar{display:none}
+
+/* v27 */
+.sg2{display:flex;background:#F3EFE9;border:1px solid #EDE6DE;border-radius:28px;padding:4px}.sg2 span{flex:1;height:46px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:500;border-radius:23px;white-space:nowrap;color:#5F5C57;padding:0 6px;border:1px solid transparent}.sg2 .on{background:#fff;border-color:#7A756E;color:#0D1116;font-weight:600}
+:is(#v,#vo) .in input[type=date]{min-height:52px;-webkit-appearance:none;appearance:none}
+#Search_Filters [data-name=Slideout]{min-height:0}#Search_Filters [data-name="Filter body"]>*{flex:none}
+:is(#v,#vo) [hidden]{display:none!important}
