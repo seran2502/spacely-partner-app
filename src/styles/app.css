@@ -1,0 +1,67 @@
+/* App shell: the page never scrolls; only content areas inside the app do. */
+html,
+body,
+#root {
+  height: 100%;
+}
+html,
+body {
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  background: #fff3ec;
+}
+
+.viewport {
+  position: fixed;
+  inset: 0;
+  height: 100vh;
+  height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  overflow: hidden;
+}
+.viewport--full {
+  background: #fafaf6;
+}
+
+.stage {
+  position: relative;
+  overflow: hidden;
+  flex: none;
+  isolation: isolate;
+  background: #fafaf6;
+}
+.stage--framed {
+  border-radius: calc(40px * var(--k, 1));
+  box-shadow:
+    0 0 0 1px #ebd3c6,
+    0 24px 48px -20px rgba(120, 70, 50, 0.35);
+}
+.stage__canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 393px;
+  transform-origin: 0 0;
+}
+#v,
+#vo {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 393px;
+  height: 100%;
+  overflow: hidden;
+  color: #0d1116;
+  font-size: 15px;
+  line-height: 22px;
+  color-scheme: light;
+}
+#vo {
+  background: #fafaf6;
+}

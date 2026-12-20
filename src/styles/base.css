@@ -1,0 +1,4 @@
+/* Base tokens and reset. */
+:root{--bg:#FFF3EC;--ink:#0D1116;--mut:#5F5C57;--card:#FFFFFF;--line:#F0D9CC;--on:#FF5B37;--onk:#0D1116;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}body{background:var(--bg);color:var(--ink);font:16px/1.5 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit}:focus-visible{outline:3px solid #1D5FA8;outline-offset:2px}
