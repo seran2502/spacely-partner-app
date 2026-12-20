@@ -328,10 +328,12 @@ const fit=s=>{if(/Modal/.test([...s.children].map(c=>c.dataset.name).join()))ret
  ft.style.cssText+=';position:absolute;left:0;bottom:0;width:393px;margin:0;z-index:3';
  bar.style.cssText='position:absolute;left:0;top:0;width:393px;z-index:2;background:'+(wv?'#FFE1D3':'#FAFAF6');pin.forEach(e=>bar.appendChild(e));
  const top=wv?0:ph;if(wv){const g=document.createElement('div');g.style.cssText='height:'+ph+'px;flex:none';sc.prepend(g)}
- sc.style.top=top+'px';sc.style.height=HH-fh-top+'px';if(wv)sc.style.isolation='isolate';if(!ft.dataset.name||1)s.append(sc);
+ const fl=ft.classList.contains('nv');sc.style.top=top+'px';sc.style.height=HH-(fl?0:fh)-top+'px';if(wv)sc.style.isolation='isolate';if(!ft.dataset.name||1)s.append(sc);
  if(photo){bar.innerHTML='';const c=st.cloneNode(true);c.innerHTML=c.innerHTML.replaceAll('#FFFFFF','#0D1116');c.querySelectorAll('b').forEach(b=>b.style.color='#0D1116');const h=document.createElement('div');h.style.cssText='height:52px;display:flex;align-items:center;padding:0 16px;gap:8px';const b=s.querySelector('.ib').cloneNode(true),t=document.createElement('h3');t.textContent=s.querySelector('h1').textContent;t.style.cssText='flex:1;text-align:center;padding-right:52px';h.append(b,t);bar.append(c,h);bar.hidden=true;sc.addEventListener('scroll',()=>{bar.hidden=sc.scrollTop<220})}
  if(bar.children.length)s.append(bar);s.append(ft);if(hi){hi.style.zIndex=4;s.append(hi)}
- const blank=sc.querySelector(':scope>[data-name="Empty state"]');if(blank)blank.style.minHeight=(HH-fh-top-[...sc.children].filter(x=>x!==blank&&x!==wv).reduce((a,e)=>a+e.offsetHeight,0))+'px'};
+ const blank=sc.querySelector(':scope>[data-name="Empty state"]');if(blank)blank.style.minHeight=(HH-fh-top-[...sc.children].filter(x=>x!==blank&&x!==wv).reduce((a,e)=>a+e.offsetHeight,0))+'px';
+ // v27: the tab bar floats over the content, so the list scrolls behind it and ends with room to clear it
+ if(fl){const g=document.createElement('div');g.dataset.name='Nav spacer';g.style.cssText='height:'+fh+'px;flex:none';sc.append(g)}};
 const svgOf=e=>e.querySelector('svg')?.innerHTML||'';
 const wire=s=>{const n=s.id,mod=s.querySelector(':scope>[data-name=Modal]')&&/Cancel|Log_Out|Login_Prompt|Sort_Sheet/.test(n)?s.querySelector(':scope>[data-name=Modal]'):s;
  if(mod!==s){s.querySelectorAll(':scope>div:not([data-name=Modal])').forEach(e=>e.inert=true);tap([...s.children].find(e=>e.style.background.includes('rgba')),back,'Close');mod.setAttribute('role','dialog');mod.setAttribute('aria-modal','true');mod.setAttribute('aria-label',norm(mod.querySelector('h1').textContent));s.addEventListener('keydown',e=>{if(e.key=='Escape'){e.preventDefault();return back()}if(e.key!='Tab')return;const f=[...mod.querySelectorAll('[tabindex="0"],input')],i=f.indexOf(document.activeElement),n=e.shiftKey?i<=0?f.length-1:i-1:i>=f.length-1?0:i+1;e.preventDefault();f[n]?.focus()})}
