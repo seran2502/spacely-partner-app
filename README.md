@@ -44,8 +44,10 @@ Or from this folder: `npx vercel --prod`.
 - `src/App.tsx` and `src/hooks/useViewportFit.ts`: the responsive shell. The 393 px wide design is scaled to fit; on short screens the app gets shorter instead of tiny. Safe areas and dynamic viewport height are respected.
 - `src/components/AppStage.tsx`: the app screen and the outgoing screen used for transitions.
 - `src/hooks/useBrowserBack.ts`: the browser and Android back button go back inside the app.
-- `src/data/screens.json`: every screen exported from the Figma design, plus the sample catalogue and icons.
-- `src/engine/engine.ts`: navigation, transitions (slide, cross-fade, sheets; fades only with reduced motion), forms, search, filters and all demo state. It is ported from the tested clickable prototype and kept as one module, so type checking is off for that file only; its interface is typed in `src/engine/types.ts`.
+- `src/kit/kit.js`: the approved Phase 1B screens (generated from the preview kit), the tap table that links them, and the engine that shows them. The drawn iPhone status bar and home bar are left out; the device's own safe areas are used instead.
+- `src/kit/kit.css`, `src/kit/kit-app.css`: the Phase 1B design tokens and components, plus the app-only rules (real scrolling, no status bar or home bar).
+- `public/kit/`: photos, avatars, illustrations and fonts used by the screens.
+- `src/engine/types.ts`: the engine interface the app shell uses.
 - `src/styles/`: brand fonts (Poppins, DM Sans), colours and component styles from the design. Photos are local WebP files in `src/assets/images`.
 
 ## Limits

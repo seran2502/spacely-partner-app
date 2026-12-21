@@ -1,9 +1,9 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import App from './App'
-import './styles/assets.css'
 import './styles/base.css'
-import './styles/screens.css'
+import './kit/kit.css'
+import './kit/kit-app.css'
 import './styles/app.css'
 
 createRoot(document.getElementById('root')!).render(

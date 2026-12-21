@@ -1,7 +1,6 @@
 import { useEffect, useRef } from 'react'
-import { startEngine } from '../engine/engine'
-import type { Engine, ScreenData } from '../engine/types'
-import screens from '../data/screens.json'
+import { startKit } from '../kit/kit.js'
+import type { Engine } from '../engine/types'
 import { APP } from '../config'
 import { DESIGN_WIDTH, type Fit } from '../hooks/useViewportFit'
 import { useBrowserBack } from '../hooks/useBrowserBack'
@@ -15,27 +14,22 @@ export function AppStage({ fit }: Props) {
   const screenRef = useRef<HTMLDivElement>(null)
   const outgoingRef = useRef<HTMLDivElement>(null)
   const engine = useRef<Engine | null>(null)
-  const firstHeight = useRef(fit.height)
 
   useEffect(() => {
     const v = screenRef.current
     const vo = outgoingRef.current
     if (!v || !vo) return
     vo.inert = true
-    const e = startEngine(
-      {
+    const e = startKit({
         app: APP.id,
         v,
         vo,
-        height: firstHeight.current,
         openPartner: APP.partnerUrl ? () => window.open(APP.partnerUrl, '_blank', 'noopener') : undefined,
         onScreen: screen => {
           document.documentElement.dataset.screen = screen
         },
         debug: import.meta.env.DEV || new URLSearchParams(location.search).has('debug'),
-      },
-      screens as ScreenData,
-    )
+      })
     engine.current = e
     return () => {
       e.destroy()

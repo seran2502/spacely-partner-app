@@ -1,0 +1,15 @@
+/* App build of the approved screens: no drawn status bar or home bar, real scrolling,
+   and the iPhone home-indicator area replaced by the device's own safe area. */
+#v .phone,#vo .phone{position:absolute;left:0;top:-54px;width:393px;height:calc(100% + 54px + max(0px, 22px - env(safe-area-inset-bottom, 0px)));min-height:0}
+/* The drawn 34 px home-indicator area: 22 px of it sits below the screen edge, so bars keep 12 px of
+   breathing room; on phones with a home indicator the device's own safe area takes its place. */
+#v .phone>.scroll,#vo .phone>.scroll{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#v .phone>.scroll::-webkit-scrollbar{display:none}
+#v .hscroll{overflow-x:auto;scrollbar-width:none}
+#v .hscroll::-webkit-scrollbar{display:none}
+#v [contenteditable]{outline:none;cursor:text;min-width:20px}
+#v .btn,#v .chip,#v .li,#v .nav .it,#v .ib,#v .s,#v .fab{-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+#v .btn:active{filter:brightness(.92)}
+#v .btn.pri:active{background:var(--pri-press)}
+#v .li:active,#v .card:active{background-color:rgba(13,17,22,.03)}
+#v .home-ind{display:none}
