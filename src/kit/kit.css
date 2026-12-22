@@ -174,3 +174,43 @@ svg{display:block;flex:none}
 .tl .r .m b{flex:1;width:2px;background:var(--line);min-height:18px}
 .ph-tile{border-radius:12px;background-size:cover;background-position:center;position:relative}
 .drop{border:1.5px dashed var(--line2);border-radius:14px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center}
+/* ---- Dec 22: readability + new status styles (approved in Figma) ---- */
+:root{--t4:#767069;--ok-bg:#FFFFFF;--ok-bd:#DAD1C6;--wa-bg:#FFFFFF;--wa-bd:#DAD1C6;--er-bg:#FFFFFF;--er-bd:#DAD1C6;--in-bg:#FFFFFF;--in-bd:#DAD1C6;--pr-bg:#FFFFFF;--pr-bd:#DAD1C6;--ne-bg:#FFFFFF}
+/* solid badges */
+.badge.sb-ok,.badge.sb-wa,.badge.sb-in,.badge.sb-er,.badge.sb-ne,.badge.sb-ol,.badge.sb-br{height:24px;border-radius:999px;padding:0 10px 0 3px;gap:6px;font-weight:600;border:0}
+.badge .bi{width:18px;height:18px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex:none}
+.badge .bi svg{width:11px;height:11px}
+.badge.sb-ok{background:#1E7A3E;color:#fff}.sb-ok .bi{background:#fff;color:#1E7A3E}
+.badge.sb-wa{background:#F5A524;color:#0D1116}.sb-wa .bi{background:#0D1116;color:#fff}
+.badge.sb-in{background:#2459C9;color:#fff}.sb-in .bi{background:#fff;color:#2459C9}
+.badge.sb-er{background:#C62828;color:#fff}.sb-er .bi{background:#fff;color:#C62828}
+.badge.sb-ne{background:#0D1116;color:#fff}.sb-ne .bi{background:#fff;color:#0D1116}
+.badge.sb-ol{background:#fff;color:#0D1116;border:1px solid #0D1116;padding-left:2px}.sb-ol .bi{background:#0D1116;color:#fff}
+.badge.sb-br{background:#C43A1C;color:#fff}.sb-br .bi{background:#fff;color:#C43A1C}
+/* banners: light tint, white icon tile, ink title */
+.callout{border-radius:16px;align-items:center}
+.callout[style*="--ok-bg"],.callout[style*="--wa-bg"],.callout[style*="--er-bg"],.callout[style*="--in-bg"]{border-color:transparent!important;padding:12px 14px 12px 12px;gap:12px}
+.callout[style*="--ok-bg"]{background:#E4F2E8!important}
+.callout[style*="--wa-bg"]{background:#FCEFDC!important}
+.callout[style*="--er-bg"]{background:#FBE7E5!important;color:var(--ink)!important}
+.callout[style*="--in-bg"]{background:#E6EEFB!important}
+.callout[style*="--ok-bg"]>:first-child,.callout[style*="--wa-bg"]>:first-child,.callout[style*="--er-bg"]>:first-child,.callout[style*="--in-bg"]>:first-child{width:36px;height:36px;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;flex:none;box-sizing:border-box}
+.callout[style*="--er-bg"]>svg:first-child{padding:8px;color:var(--er)}
+.callout .b6{color:var(--ink)}
+/* toasts: light tint, white icon tile, close button */
+.toast{background:#E4F2E8!important;color:var(--ink);border-radius:16px;padding:10px 14px 10px 10px;box-shadow:0 4px 16px rgba(0,0,0,.08)}
+.toast[style*="5B1712"]{background:#FBE7E5!important}
+.toast>svg:first-child{box-sizing:content-box;padding:8px;background:#fff;border-radius:10px}
+.toast>svg:first-child *{stroke:#1E7A3E}
+.toast[style*="5B1712"]>svg:first-child *{stroke:#C62828}
+.toast span.b6{color:#C43A1C!important}
+.toast::after{content:"";width:16px;height:16px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236F6A63' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M7 7l10 10M17 7L7 17'/%3E%3C/svg%3E") center/16px no-repeat}
+/* lead action rows */
+.lead{display:flex;align-items:center;gap:12px;padding:10px 12px 10px 10px;border-radius:18px;height:auto;min-height:76px;width:100%;justify-content:flex-start;text-align:left;border:0;font-weight:400}
+.lead-wa{background:#E5F0E8}.lead-call{background:#F8E6DC}.lead-up{background:#F7EEDC}
+.lead-spot{width:56px;height:56px;flex:none}
+.lead-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.lead-t{font-weight:600;font-size:16px;line-height:22px;color:var(--ink)}
+.lead-s{font-size:13px;line-height:18px;color:var(--t2)}
+.lead-go{width:40px;height:40px;border-radius:20px;background:#fff;display:flex;align-items:center;justify-content:center;flex:none;color:var(--ink)}
+.otp div.ok{border-color:#256B2A}

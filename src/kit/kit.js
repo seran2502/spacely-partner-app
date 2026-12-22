@@ -68,15 +68,15 @@ const I=(n,s=24,c='currentColor',w=1.75)=>`<svg width="${s}" height="${s}" viewB
 // Seal (from Verified reference) – scalloped badge with a check
 function seal(s=14,c='currentColor'){let pts=[],n=12;for(let i=0;i<n*2;i++){const a=Math.PI*i/n-Math.PI/2,r=i%2?9.2:11;pts.push((12+r*Math.cos(a)).toFixed(2)+','+(12+r*Math.sin(a)).toFixed(2))}
  return `<svg width="${s}" height="${s}" viewBox="0 0 24 24"><polygon points="${pts.join(' ')}" fill="${c}" stroke="${c}" stroke-width="2" stroke-linejoin="round"/><path d="m7.8 12.3 2.8 2.7 5.6-5.8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`}
-const ST={
- Confirmed:['b-ok','seal'],Verified:['b-ok','seal'],'Contact verified':['b-ok','seal'],'Visit booked':['b-ok','seal'],Live:['b-ok','dotok'],Available:['b-ok','checkc'],'Available now':['b-ok','checkc'],Completed:['b-ok','checkc'],
- Requested:['b-wa','clock'],Pending:['b-wa','clock'],'Waiting for reply':['b-wa','clock'],'Needs your answer':['b-wa','clock'],'In review':['b-wa','hourglass'],'Under review':['b-wa','hourglass'],
- 'Changes required':['b-er','warn'],Declined:['b-er','ban'],Cancelled:['b-er','x'],Unavailable:['b-ne','ban'],
- New:['b-in','sparkle'],'In progress':['b-in','refresh'],Replied:['b-in','chat'],'New time suggested':['b-in','cal'],
- Draft:['b-ne','edit'],Paused:['b-ne','pause'],Promoted:['b-pr','zap'],
-};
-function badge(t,extra=''){const [c,ic]=ST[t]||['b-ne','info'];let icon=ic==='seal'?seal(14):ic==='dotok'?'<svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="3.5" fill="currentColor"/></svg>':I(ic,14,'currentColor',2);
- return `<span class="badge ${c} ${extra}">${t}${icon}</span>`}
+const GL={check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',x:'<path d="M7 7l10 10M17 7L7 17"/>',clock:'<circle cx="12" cy="12" r="8"/><path d="M12 8v4.5l3 2"/>',alert:'<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/>',pause:'<path d="M9 7v10M15 7v10"/>',pencil:'<path d="M5 19l1-4L16 5l3 3L9 18z"/>',bolt:'<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>',star:'<path d="M12 4l2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8z"/>',cal:'<rect x="4" y="6" width="16" height="14" rx="2"/><path d="M4 10h16M9 3v5M15 3v5"/>',mail:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 8l9 6 9-6"/>',chat:'<path d="M5 5h14v10H9l-4 4z"/>',box:'<rect x="4" y="5" width="16" height="4"/><path d="M6 9v10h12V9M10 13h4"/>',live:'<circle cx="12" cy="12" r="4" fill="currentColor"/>',refresh:'<path d="M19 12a7 7 0 1 1-2-4.9M19 4v4h-4"/>',arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>'};
+const gl=(k,s=11,w=3.2)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${GL[k]}</svg>`;
+// Dec 22: solid status badges with a round icon capsule (approved in Figma)
+const ST=[[/^(confirmed|visit booked|verified|contact verified|completed|uploaded|accepted|available|available now)$/,'ok','check'],[/^live$/,'ok','live'],[/^(waiting for reply|requested|pending|in review|under review|due today|needs your answer)$/,'wa','clock'],[/^(wants a visit|new time suggested)$/,'wa','cal'],[/^from /,'in','cal'],[/^new$/,'in','mail'],[/^replied$/,'in','chat'],[/^in progress$/,'in','refresh'],[/^changes required$/,'er','alert'],[/^(cancelled|declined|rejected|no-show|unavailable)$/,'er','x'],[/^paused$/,'ne','pause'],[/^closed$/,'ne','box'],[/^draft$/,'ol','pencil'],[/^promoted$/,'br','bolt'],[/^cover$/,'br','star']];
+function badge(t,extra=''){const l=String(t).toLowerCase().trim();let c='ne',g='check';for(const [re,a,b] of ST)if(re.test(l)){c=a;g=b;break}
+ return `<span class="badge sb-${c} ${extra}"><i class="bi">${gl(g)}</i>${t}</span>`}
+// Dec 22: lead action rows (WhatsApp / Call / Upload) with a spot illustration
+const SPOT={wa:`<svg width="56" height="56" viewBox="0 0 64 64"><g transform="rotate(-18 32 32)"><rect x="17" y="10" width="30" height="46" rx="6" fill="#1F4D36"/><rect x="15" y="8" width="30" height="46" rx="6" fill="#2F7A52"/><rect x="18" y="13" width="24" height="34" rx="3" fill="#3E9466"/><circle cx="30" cy="30" r="8" fill="none" stroke="#FFFFFF" stroke-width="2.4"/><path d="M24.5 37.5l1.6-4.4" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/><path d="M27.5 27.5c.8 2.6 2.4 4.2 5 5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/></g></svg>`,call:`<svg width="56" height="56" viewBox="0 0 64 64"><path d="M14 44c-6 6 2 12 10 8" fill="none" stroke="#8A4B2E" stroke-width="2" stroke-linecap="round"/><path d="M12 22c0-6 5-10 10-10h4l4 10-6 4c2 6 6 10 12 12l4-6 10 4v4c0 5-4 10-10 10C24 50 12 38 12 22z" fill="#C9744A"/><path d="M15 24c1 12 10 22 22 24" fill="none" stroke="#E7A27C" stroke-width="2.4" stroke-linecap="round"/><rect x="22" y="12" width="7" height="10" rx="2" fill="#8A4B2E"/><rect x="42" y="36" width="10" height="7" rx="2" fill="#8A4B2E"/></svg>`,up:`<svg width="56" height="56" viewBox="0 0 64 64"><g transform="rotate(-8 32 32)"><rect x="12" y="14" width="30" height="38" rx="3" fill="#E9C77E"/><rect x="16" y="10" width="30" height="38" rx="3" fill="#F4DDA2"/><path d="M21 20h14M21 25h18M21 30h10" stroke="#D2A651" stroke-width="2" stroke-linecap="round"/></g><rect x="30" y="32" width="24" height="24" rx="7" fill="#C43A1C"/><path d="M42 50V39M37 43l5-5 5 5" stroke="#FFFFFF" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`};
+const lead=(k,t,sub,label)=>`<div class="lead lead-${k} btn" data-lead="${label||t}"><span class="lead-spot">${SPOT[k]}</span><span class="lead-tx"><span class="lead-t">${t}</span><span class="lead-s">${sub}</span></span><span class="lead-go">${gl('arrow',20,2)}</span></div>`;
 // leading-icon variant is not used: the reference puts the mark after the label
 const img=n=>`url(/kit/${n}.webp)`;
 const LOGO=(h=24,partner=false,color='#0D1116')=>{const w=Math.round(h*824/182);let s=window.__logo.replace('__W__',w).replace('__H__',h).replaceAll('fill="#0D1116" d=','fill="'+color+'" d=');
@@ -214,7 +214,7 @@ SC.s_confirmed=()=>page({top:topbar('Visit details',{line:true}),padTop:122,cta:
  <div class="note">${I('info',16)}<span>Agree rent and deposit directly with the broker. We don’t collect them.</span></div></div>`});
 const activityTop=(on,n=[3,3,5])=>`<div style="position:absolute;top:54px;left:0;right:0;background:var(--bg);z-index:20;padding:8px 20px 12px"><div class="t-title" style="margin-bottom:16px">Activity</div>${seg([['Saved',n[0]],['Enquiries',n[1]],['Visits',n[2]]],on)}</div>`;
 const actRow=(n,sub,b,ph,extra='')=>`<div class="card col g12"><div class="row g12"><div class="thumb" style="width:64px;height:64px;background-image:${img(ph)}"></div><div class="f1 col g4"><span class="t-card">${n}</span><span class="t-sec">${sub}</span><div class="row">${b}</div></div><span class="mut3">${I('right',20)}</span></div>${extra}</div>`;
-SC.s_saved=()=>page({app:'s',navOn:1,padTop:184,top:activityTop(0),body:`<div class="content col g12">${[['Ambattur Warehouse','2,000 sq. ft. · Ambattur','₹20,000','amb','Available now'],['Red Hills Storage','1,500 sq. ft. · Red Hills','₹18,000','storage','Available now'],['Guindy Commercial Space','2,400 sq. ft. · Guindy','₹35,000','gui','From 1 Jan 2027']].map(([n,m,p,ph,b])=>`<div class="card row g12" style="padding:12px"><div class="thumb" style="width:88px;height:88px;background-image:${img(ph)}"></div><div class="f1 col g4"><span class="t-card">${n}</span><span class="t-sec">${m}</span><span class="b6" style="font-size:15px">${p}<span class="mut" style="font-weight:400;font-size:13px"> a month</span></span><div class="row">${b==='Available now'?badge(b):`<span class="badge b-in">${b}${I('cal',14,'currentColor',2)}</span>`}</div></div><div class="ib" style="color:var(--o);align-self:flex-start;margin:-8px -8px 0 0">${I('heartF',22)}</div></div>`).join('')}</div>`});
+SC.s_saved=()=>page({app:'s',navOn:1,padTop:184,top:activityTop(0),body:`<div class="content col g12">${[['Ambattur Warehouse','2,000 sq. ft. · Ambattur','₹20,000','amb','Available now'],['Red Hills Storage','1,500 sq. ft. · Red Hills','₹18,000','storage','Available now'],['Guindy Commercial Space','2,400 sq. ft. · Guindy','₹35,000','gui','From 1 Jan 2027']].map(([n,m,p,ph,b])=>`<div class="card row g12" style="padding:12px"><div class="thumb" style="width:88px;height:88px;background-image:${img(ph)}"></div><div class="f1 col g4"><span class="t-card">${n}</span><span class="t-sec">${m}</span><span class="b6" style="font-size:15px">${p}<span class="mut" style="font-weight:400;font-size:13px"> a month</span></span><div class="row">${b==='Available now'?badge(b):`<span class="badge sb-in"><i class="bi">${gl('cal')}</i>${b}</span>`}</div></div><div class="ib" style="color:var(--o);align-self:flex-start;margin:-8px -8px 0 0">${I('heartF',22)}</div></div>`).join('')}</div>`});
 SC.s_enquiries=()=>page({app:'s',navOn:1,padTop:184,top:activityTop(1),body:`<div class="content col g12">
  ${actRow('Ambattur Warehouse','Sent to Arjun K. · 18 Dec',badge('Waiting for reply'),'amb',`<div class="hr"></div><div class="t-help">No reply yet. You can send Arjun a reminder.</div><div class="row g8">${btn('Remind Arjun','sec sm f1')}${btn('Cancel','sec sm f1')}</div>`)}
  ${actRow('Guindy Commercial Space','Sent to Meena R. · 16 Dec',badge('Visit booked'),'gui')}
@@ -278,7 +278,7 @@ SC.p_dash=()=>page({app:'p',navOn:0,padTop:54,body:`<div class="content col">
   <div class="row" style="align-items:flex-end;gap:8px;height:72px">${bars.map((h,i)=>`<div class="f1" style="height:${h*7}px;border-radius:4px 4px 2px 2px;background:${i===6?'var(--o)':'var(--apricot)'}"></div>`).join('')}</div>
   <div class="row" style="gap:8px">${['Su','Mo','Tu','We','Th','Fr','Sa'].map(d=>`<span class="f1 t-help mut3" style="text-align:center">${d}</span>`).join('')}</div></div>
  <div class="sec-h" style="margin:32px 0 12px"><span class="t-section">New enquiries</span><span class="b6 or" style="font-size:14px">See all</span></div>
- <div class="list">${[['PS','Priya Sharma','1,800 sq. ft. from 1 Jan','Today','Wants a visit'],['KR','Karthik R.','2,000 sq. ft. from 15 Jan','Today','New']].map(([a,n,s,d,b])=>`<div class="li" style="padding:12px 16px"><div class="av sm">${a}</div><div class="f1 col g4"><div class="row sp"><span class="t-card">${n}</span><span class="t-help mut3">${d}</span></div><span class="t-sec">${s}</span><div class="row">${b==='New'?badge('New'):`<span class="badge b-wa">${b}${I('cal',14,'currentColor',2)}</span>`}</div></div></div>`).join('')}</div></div>`});
+ <div class="list">${[['PS','Priya Sharma','1,800 sq. ft. from 1 Jan','Today','Wants a visit'],['KR','Karthik R.','2,000 sq. ft. from 15 Jan','Today','New']].map(([a,n,s,d,b])=>`<div class="li" style="padding:12px 16px"><div class="av sm">${a}</div><div class="f1 col g4"><div class="row sp"><span class="t-card">${n}</span><span class="t-help mut3">${d}</span></div><span class="t-sec">${s}</span><div class="row">${b==='New'?badge('New'):`<span class="badge sb-wa"><i class="bi">${gl('cal')}</i>${b}</span>`}</div></div></div>`).join('')}</div></div>`});
 const lcard=(st,name,meta,line,ph,acts,extra=[])=>`<div class="card np"><div class="row g12" style="padding:12px"><div class="thumb" style="width:88px;height:88px;background-image:${img(ph)}"></div><div class="f1 col g4"><div class="row g8">${badge(st)}${extra.map(e=>badge(e)).join('')}</div><span class="t-card">${name}</span><span class="t-sec">${meta.replace(' · ₹','<br>₹').replace('/month',' a month')}</span></div><div class="ib" style="align-self:flex-start;margin:-6px -6px 0 0;color:var(--t2)">${I('dots',20)}</div></div>
  <div class="row g8" style="padding:12px;border-top:1px solid var(--line)"><span class="t-help f1">${line}</span>${acts}</div></div>`;
 SC.p_listings=()=>page({app:'p',navOn:1,padTop:54,body:`<div class="content col">
@@ -301,7 +301,7 @@ SC.p_enq=()=>page({app:'p',top:topbar('Enquiry',{line:true,right:`<span style="m
  <div class="card" style="background:var(--surf);border-color:transparent;border-radius:4px 16px 16px 16px">We store packaged food for 3 months. Is the loading dock open on Sundays?</div>
  <div class="callout" style="background:var(--wa-bg);border-color:var(--wa-bd)"><span style="color:var(--wa)">${I('cal',20)}</span><div class="col"><span class="b6">Wants to visit Tue 22 Dec, 10:00 AM</span><span class="mut">Waiting for your answer</span></div></div>
  ${kv([['Use','Stock storage'],['Area needed','1,800 sq. ft.'],['Move in','1 Jan 2027'],['Rental period','6 months'],['Budget','Up to ₹20,000 a month'],['Reply by','WhatsApp']])}
- <div class="row g8">${btn('Call','sec sm f1',{icon:'phone',is:18})}${btn('WhatsApp','sec sm f1',{icon:'chat',is:18})}</div></div>`});
+ <div class="col" style="gap:10px">${lead('wa','Reply on WhatsApp','Priya prefers WhatsApp','WhatsApp')}${lead('call','Call Priya','Talk it through in a few minutes','Call')}</div></div>`});
 SC.p_visitreq=()=>page({app:'p',top:topbar('Visit request',{line:true}),padTop:122,cta:ctaBar(`${btn('Confirm visit','pri full',{icon:'check',is:20})}<div class="row g12">${btn('Suggest another time','sec f1')}${btn('Decline','dan-o',{style:'width:112px'})}</div>`,170),body:`<div class="content col g16">
  <div class="card col g12" style="border-color:var(--wa-bd)"><div class="row sp"><span class="t-over">SITE VISIT</span>${badge('Requested')}</div><div class="t-section">Tue 22 Dec, 10:00 AM</div><div class="row g8 t-sec" style="color:var(--ok)">${I('checkc',16)}Nothing else is booked then.</div></div>
  ${summary()}${kv([['Seeker','Priya Sharma'],['Business','Sharma Distributors'],['Needs','1,800 sq. ft. from 1 Jan'],['Note','See the loading dock']])}
@@ -313,7 +313,7 @@ SC.p_confirmed=()=>page({app:'p',top:topbar('Visit details',{line:true}),padTop:
  ${kv([['Needs','1,800 sq. ft. from 1 Jan'],['Note','See the loading dock']])}</div>`});
 const pActTop=on=>`<div style="position:absolute;top:54px;left:0;right:0;background:var(--bg);z-index:20;padding:8px 20px 12px"><div class="t-title" style="margin-bottom:16px">Activity</div>${seg([['Enquiries',2],['Visits',2]],on)}</div>`;
 SC.p_activity=()=>page({app:'p',navOn:2,padTop:184,top:pActTop(0),body:`<div class="content col g12"><div class="row g8"><span class="chip fill">New 2</span><span class="chip">In progress 1</span><span class="chip">Closed 1</span></div>
- ${[['PS','Priya Sharma','1,800 sq. ft. at Ambattur','Today','Wants a visit'],['KR','Karthik R.','2,000 sq. ft. at Ambattur','Today','New']].map(([a,n,s,d,b])=>`<div class="card row g12" style="align-items:flex-start"><div class="av">${a}</div><div class="f1 col g4"><div class="row sp"><span class="t-card">${n}</span><span class="t-help mut3">${d}</span></div><span class="t-sec">${s}</span><div class="row">${b==='New'?badge('New'):`<span class="badge b-wa">${b}${I('cal',14,'currentColor',2)}</span>`}</div></div></div>`).join('')}
+ ${[['PS','Priya Sharma','1,800 sq. ft. at Ambattur','Today','Wants a visit'],['KR','Karthik R.','2,000 sq. ft. at Ambattur','Today','New']].map(([a,n,s,d,b])=>`<div class="card row g12" style="align-items:flex-start"><div class="av">${a}</div><div class="f1 col g4"><div class="row sp"><span class="t-card">${n}</span><span class="t-help mut3">${d}</span></div><span class="t-sec">${s}</span><div class="row">${b==='New'?badge('New'):`<span class="badge sb-wa"><i class="bi">${gl('cal')}</i>${b}</span>`}</div></div></div>`).join('')}
  <div class="note" style="justify-content:center;margin-top:4px">${I('clock',16)}<span>You usually reply in 3 hours.</span></div></div>`});
 SC.p_activity_v=()=>page({app:'p',navOn:2,padTop:184,top:pActTop(1),body:`<div class="content col g12"><div class="row g8"><span class="chip fill">Upcoming 2</span><span class="chip">Past 1</span></div>
  <div class="card col g12"><div class="col"><span class="t-card">How did Imran’s visit go?</span><span class="t-sec">Thu 17 Dec · Ambattur Warehouse</span></div><div class="row g8">${[['thumb','Interested'],['clock','Undecided'],['x','No, thanks']].map(([i,t])=>btn(t,'sec xs f1')).join('')}</div></div>
@@ -490,7 +490,7 @@ SC.s_noresults=()=>page({padTop:54,body:`<div style="position:absolute;top:54px;
  <div class="content" style="padding-top:132px">${empty('search','No spaces match yet','No space in Perungudi is 5,000 sq. ft. or more for up to ₹15,000. Try a bigger budget or a nearby area.','Clear filters','Search all of Chennai')}</div>`});
 SC.s_gallery=()=>`<div class="phone" style="background:#0D1116;color:#fff">${sb(true)}<div class="row sp" style="position:absolute;top:58px;left:10px;right:10px;z-index:5"><div class="ib" style="color:#fff">${I('x')}</div><span class="b6" style="font-size:15px">2 / 5</span><div class="ib" style="color:#fff">${I('share',20)}</div></div>
  <div class="photo" style="position:absolute;left:0;right:0;top:230px;height:300px;background-image:${img('dock')}"></div>
- <div style="position:absolute;left:20px;right:20px;top:548px" class="col g4"><span class="b6">Loading dock</span><span style="font-size:14px;color:#B9B4AD">Ambattur Warehouse · Sample photo</span></div>
+ <div style="position:absolute;left:20px;right:20px;top:548px" class="col g4"><span class="b6">Loading dock</span><span style="font-size:14px;color:#5F5C57">Ambattur Warehouse · Sample photo</span></div>
  <div class="row g8" style="position:absolute;left:20px;right:20px;bottom:56px">${['amb_ext','dock','amb','amb_in2','power'].map((p,i)=>`<div class="thumb" style="width:60px;height:60px;border-radius:10px;background-image:${img(p)};${i===1?'outline:2px solid #fff;outline-offset:2px':'opacity:.6'}"></div>`).join('')}</div><div class="home-ind" style="background:#fff"></div></div>`;
 SC.s_report=()=>page({top:topbar('Report this listing',{line:true,back:'x'}),padTop:122,cta:ctaBar(btn('Send report','pri full'),110),body:`<div class="content col g24">${summary()}
  <div class="col g12"><span class="t-label">What’s wrong?</span><div class="list">${['Details are wrong or misleading','Space is no longer available','Photos don’t match the space','Partner asked for payment outside the agreement','Something else'].map((t,i)=>`<div class="li" style="padding:12px 16px"><span class="t-body f1">${t}</span><div class="radio ${i===1?'on':''}"></div></div>`).join('')}</div></div>
@@ -511,7 +511,7 @@ function sEnquiry({status,stage,callout='',acts='',extra=''}){
  <div class="card"><div class="tl">${[['Enquiry sent','Fri 18 Dec, 4:20 PM'],['Partner replied',stage>=2?'Sat 19 Dec, 9:05 AM':'Usually within 3 hours'],['Visit',stage>=3?'Tue 22 Dec, 10:00 AM':'Not booked yet']].map(([a,b],i)=>`<div class="r"><div class="m"><i class="${i<stage?'on':i===stage?'cur':''}"></i>${i<2?'<b></b>':''}</div><div class="col" style="padding-bottom:${i<2?14:0}px"><span class="t-label" style="font-weight:${i<stage?600:500}">${a}</span><span class="t-help">${b}</span></div></div>`).join('')}</div></div>
  ${kv([['Space needed',D.need],['Move in','1 Jan 2027'],['Rental period',D.dur],['Use','Storage'],['Reply by','WhatsApp']])}${extra}</div>`})}
 SC.s_enq_waiting=()=>sEnquiry({status:'Waiting for reply',stage:1,callout:`<div class="callout" style="background:var(--wa-bg);border-color:var(--wa-bd)"><span style="color:var(--wa)">${I('clock',20)}</span><div class="col"><span class="b6">No reply yet</span><span class="mut">Sent 18 hours ago. You can remind Arjun once a day.</span></div></div>`,acts:`<div class="row g12">${btn('Cancel enquiry','sec f1')}${btn('Remind Arjun','pri f1',{icon:'send',is:18})}</div>`});
-SC.s_enq_replied=()=>sEnquiry({status:'Replied',stage:2,callout:`<div class="col g8"><div class="row g8"><div class="av sm">AK</div><span class="t-label">Arjun K. · 9:05 AM</span></div><div class="card" style="background:var(--surf);border-color:transparent;border-radius:4px 16px 16px 16px">Yes, the loading dock is open on Sundays, 8 AM to 2 PM. 1,800 sq. ft. for 3 months works. Would you like to visit?</div></div>`,acts:`${btn('Request a visit','pri full',{icon:'cal',is:20})}<div class="row g12">${btn('WhatsApp','sec f1',{icon:'chat',is:18})}${btn('Call','sec f1',{icon:'phone',is:18})}</div>`});
+SC.s_enq_replied=()=>sEnquiry({status:'Replied',stage:2,callout:`<div class="col g8"><div class="row g8"><div class="av sm">AK</div><span class="t-label">Arjun K. · 9:05 AM</span></div><div class="card" style="background:var(--surf);border-color:transparent;border-radius:4px 16px 16px 16px">Yes, the loading dock is open on Sundays, 8 AM to 2 PM. 1,800 sq. ft. for 3 months works. Would you like to visit?</div></div>`,acts:`${btn('Request a visit','pri full',{icon:'cal',is:20})}${lead('wa','Chat on WhatsApp','Arjun usually replies within an hour','WhatsApp')}${lead('call','Call Arjun','9 AM to 7 PM, Monday to Saturday','Call')}`});
 SC.s_enq_cancelled=()=>sEnquiry({status:'Cancelled',stage:1,callout:`<div class="callout" style="background:var(--ne-bg);border-color:var(--ne-bd)"><span class="mut">${I('info',20)}</span><div class="col"><span class="b6">You cancelled this enquiry</span><span class="mut">Arjun was told. You can send a new one any time.</span></div></div>`,acts:btn('Send a new enquiry','sec full')});
 
 // ---------- visits ----------
@@ -609,13 +609,13 @@ SC.p_dash=()=>page({app:'p',navOn:0,padTop:54,body:`<div class="content col">
  <div class="card col g12" style="margin-top:12px"><div class="row sp"><span class="t-over">VISIT REQUEST</span>${badge('New')}</div>
   <div class="row g12"><div class="f1 col"><span class="t-section">Tue 22 Dec, 10:00 AM</span><span class="t-sec">Priya Sharma · Ambattur Warehouse</span></div><div class="thumb" style="width:64px;height:64px;background-image:${img('amb')}"></div></div>
   <div class="row g8">${btn('Other time','sec sm f1')}${btn('Confirm','pri sm f1')}</div></div>
- <div class="callout" style="margin-top:12px;background:var(--wa-bg);border-color:var(--wa-bd)"><span style="color:var(--wa)">${I('cal',20)}</span><div class="f1 col"><span class="b6">Is Ambattur still available?</span><span class="mut">Confirm it so your listing stays live.</span></div><span class="b6 or" style="align-self:center">Confirm</span></div>
+ <div class="callout" style="margin-top:12px;background:var(--wa-bg);border-color:var(--wa-bd)"><span style="color:var(--wa)">${I('cal',20)}</span><div class="f1 col"><span class="b6">Is Ambattur still available?</span><span class="mut">Confirm it so your listing stays live.</span></div><span class="b6" style="align-self:center">Check</span></div>
  <div class="sec-h" style="margin:32px 0 12px"><span class="t-section">Last 7 days</span><span class="t-help">14–20 Dec</span></div>
  <div class="card col g16"><div class="row">${[['148','Views'],['4','Enquiries'],['3','Visits']].map(([a,b],i)=>`<div class="f1 col" style="${i?'padding-left:16px;border-left:1px solid var(--line)':''}"><span style="font:600 24px/32px Poppins">${a}</span><span class="t-sec">${b}</span></div>`).join('')}</div>
   <div class="row" style="align-items:flex-end;gap:8px;height:72px">${bars.map((h,i)=>`<div class="f1" style="height:${h*7}px;border-radius:4px 4px 2px 2px;background:${i===6?'var(--o)':'var(--apricot)'}"></div>`).join('')}</div>
   <div class="row" style="gap:8px">${['Mo','Tu','We','Th','Fr','Sa','Su'].map(d=>`<span class="f1 t-help mut3" style="text-align:center">${d}</span>`).join('')}</div></div>
  <div class="sec-h" style="margin:32px 0 12px"><span class="t-section">New enquiries</span><span class="b6 or" style="font-size:14px">See all</span></div>
- <div class="list">${[['PS','Priya Sharma','1,800 sq. ft. from 1 Jan · 3 months','Today','Wants a visit'],['KR','Karthik R.','2,000 sq. ft. from 15 Jan · 6 months','Today','New']].map(([a,n,s,d,b])=>`<div class="li" style="padding:12px 16px"><div class="av sm">${a}</div><div class="f1 col g4"><div class="row sp"><span class="t-card">${n}</span><span class="t-help mut3">${d}</span></div><span class="t-sec">${s}</span><div class="row">${b==='New'?badge('New'):`<span class="badge b-wa">${b}${I('cal',14,'currentColor',2)}</span>`}</div></div></div>`).join('')}</div></div>`});
+ <div class="list">${[['PS','Priya Sharma','1,800 sq. ft. from 1 Jan · 3 months','Today','Wants a visit'],['KR','Karthik R.','2,000 sq. ft. from 15 Jan · 6 months','Today','New']].map(([a,n,s,d,b])=>`<div class="li" style="padding:12px 16px"><div class="av sm">${a}</div><div class="f1 col g4"><div class="row sp"><span class="t-card">${n}</span><span class="t-help mut3">${d}</span></div><span class="t-sec">${s}</span><div class="row">${b==='New'?badge('New'):`<span class="badge sb-wa"><i class="bi">${gl('cal')}</i>${b}</span>`}</div></div></div>`).join('')}</div></div>`});
 SC.p_notifs=()=>page({app:'p',top:topbar('Notifications',{line:true,right:`<span class="link" style="margin-right:10px;font-size:14px">Mark all read</span>`}),padTop:122,body:`<div class="content col g16"><span class="t-over">TODAY</span>${notifList([['cal','Priya Sharma asked to visit','Ambattur Warehouse · Tue 22 Dec, 10:00 AM','25 min ago',1],['chat','New enquiry from Karthik R.','2,000 sq. ft. at Ambattur from 15 Jan','3 hours ago',1,'in']])}
  <span class="t-over" style="margin-top:8px">EARLIER</span>${notifList([['warn','Padi Storage Unit needs changes','2 things to fix before it goes live','Yesterday',0],['checkc','Ambattur Warehouse is live','Seekers can now find and contact you','15 Dec',0,'ok'],['cal','Confirm Ambattur is still available','Every 14 days keeps your listing live','14 Dec',0]])}</div>`});
 SC.p_notifs_empty=()=>page({app:'p',top:topbar('Notifications',{line:true}),padTop:122,body:`<div class="content">${empty('bell','No notifications yet','New enquiries, visit requests and listing reviews will show up here.')}</div>`});
@@ -707,7 +707,7 @@ SC.p_avail_update=()=>page({app:'p',top:topbar('Update available area',{line:tru
 
 // ---------- activity: enquiries & visits ----------
 const pActTop2=on=>`<div style="position:absolute;top:54px;left:0;right:0;background:var(--bg);z-index:20;padding:8px 20px 12px"><div class="t-title" style="margin-bottom:16px">Activity</div>${seg([['Enquiries',4],['Visits',3]],on)}</div>`;
-const enqCard=([a,n,s,d,b])=>`<div class="card row g12" style="align-items:flex-start"><div class="av">${a}</div><div class="f1 col g4"><div class="row sp"><span class="t-card">${n}</span><span class="t-help mut3">${d}</span></div><span class="t-sec">${s}</span><div class="row">${b==='Wants a visit'?`<span class="badge b-wa">${b}${I('cal',14,'currentColor',2)}</span>`:badge(b)}</div></div></div>`;
+const enqCard=([a,n,s,d,b])=>`<div class="card row g12" style="align-items:flex-start"><div class="av">${a}</div><div class="f1 col g4"><div class="row sp"><span class="t-card">${n}</span><span class="t-help mut3">${d}</span></div><span class="t-sec">${s}</span><div class="row">${b==='Wants a visit'?`<span class="badge sb-wa"><i class="bi">${gl('cal')}</i>${b}</span>`:badge(b)}</div></div></div>`;
 const enqChips=on=>`<div class="row g8">${[['New',2],['In progress',1],['Closed',1]].map(([t,n],i)=>`<span class="chip ${i===on?'fill':''}">${t} ${n}</span>`).join('')}</div>`;
 SC.p_activity=()=>page({app:'p',navOn:2,padTop:184,top:pActTop2(0),body:`<div class="content col g12">${enqChips(0)}${[['PS','Priya Sharma','1,800 sq. ft. at Ambattur · 3 months','Today','Wants a visit'],['KR','Karthik R.','2,000 sq. ft. at Ambattur · 6 months','Today','New']].map(enqCard).join('')}<div class="note" style="justify-content:center;margin-top:4px">${I('clock',16)}<span>You usually reply in 3 hours.</span></div></div>`});
 SC.p_act_progress=()=>page({app:'p',navOn:2,padTop:184,top:pActTop2(0),body:`<div class="content col g12">${enqChips(1)}${enqCard(['DM','Divya M.','1,000 sq. ft. at Ambattur · 3 months','19 Dec','Visit booked'])}</div>`});
@@ -719,7 +719,7 @@ SC.p_enq=()=>page({app:'p',top:topbar('Enquiry',{line:true,right:`<span style="m
  <div class="card" style="background:var(--surf);border-color:transparent;border-radius:4px 16px 16px 16px">We store packaged food for 3 months. Is the loading dock open on Sundays?</div>
  <div class="callout" style="background:var(--wa-bg);border-color:var(--wa-bd)"><span style="color:var(--wa)">${I('cal',20)}</span><div class="col"><span class="b6">Wants to visit Tue 22 Dec, 10:00 AM</span><span class="mut">Waiting for your answer</span></div></div>
  ${kv([['Space','Ambattur Warehouse'],['Use','Stock storage'],['Area needed','1,800 sq. ft.'],['Move in','1 Jan 2027'],['Rental period','3 months'],['Budget','Up to ₹20,000 a month'],['Reply by','WhatsApp']])}
- <div class="row g8">${btn('Call','sec sm f1',{icon:'phone',is:18})}${btn('WhatsApp','sec sm f1',{icon:'chat',is:18})}</div></div>`});
+ <div class="col" style="gap:10px">${lead('wa','Reply on WhatsApp','Priya prefers WhatsApp','WhatsApp')}${lead('call','Call Priya','Talk it through in a few minutes','Call')}</div></div>`});
 SC.p_suggest=()=>page({app:'p',top:topbar('Suggest another time',{line:true}),padTop:122,cta:ctaBar(btn('Suggest Thu 24 Dec, 11:30 AM','pri full'),110),body:`<div class="content col g24"><div class="callout" style="background:var(--surf);border-color:var(--line)"><span class="mut">${I('cal',20)}</span><div class="col"><span class="b6">Priya asked for</span><span class="mut">${D.visit}</span></div></div>
  <div class="col g12"><span class="t-label">Pick a day</span>${calendar(24,[27])}</div><div class="col g12"><span class="t-label">Times on Thu 24 Dec</span>${times(1)}</div>
  <div class="fld"><div class="t-label">Note for Priya <span class="mut3" style="font-weight:400">(optional)</span></div><div class="inp ta">I’m at another site on Tuesday morning.</div></div></div>`});
@@ -809,6 +809,26 @@ OV.date=()=>`<div class="dim"></div><div class="sheet"><div class="grab"></div><
 OV.toast=()=>`<div class="toast" style="bottom:192px">${I('checkc',20,'#7BD88A')}<span class="f1">Visit confirmed. Priya has the full address.</span><span class="b6" style="color:#FFB59F">Undo</span></div>`;
 OV.del_account=()=>dialog('trash','er','Delete your account?','This removes your saved spaces, enquiries and visits. Partners you contacted keep the messages you sent. You can’t undo this.',btn('Delete account','dan full')+btn('Keep account','sec full'));
 
+// ---- Dec 22: screen variants added in Figma during the usability fixes ----
+const V=(h,p)=>{for(const [a,b] of p)h=h.split(a).join(b);return h};
+const _det=(o)=>V(SC.s_details(),o);
+SC.s_details_g=()=>_det([[img('amb'),img('gui')],[badge('Available now'),badge('From 1 Jan 2027')],['<span class="badge b-ne">Warehouse</span>','<span class="badge b-ne">Commercial</span>'],['Ambattur Warehouse','Guindy Commercial Space'],['Ambattur Industrial Estate, Chennai','Guindy Industrial Estate, Chennai'],['About 40 × 50 ft. The truck is 20 ft, drawn to scale. The real shape may differ.','About 40 × 60 ft. The truck is 20 ft, drawn to the same scale.'],['40 × 50 ft','40 × 60 ft'],['of 6,000 sq. ft.','of 4,800 sq. ft.'],['2,000 sq. ft.','2,400 sq. ft.'],['18 ft','14 ft'],['>AK<','>MR<'],['Arjun K.','Meena R.'],['Broker · replies in about 3 hours','Owner · replies in about 2 hours'],['₹20,000','₹35,000']]);
+SC.s_details_r=()=>_det([[img('amb'),img('storage')],['<span class="badge b-ne">Warehouse</span>','<span class="badge b-ne">Storage</span>'],['Ambattur Warehouse','Red Hills Storage'],['Ambattur Industrial Estate, Chennai','Red Hills, Chennai'],['About 40 × 50 ft. The truck is 20 ft, drawn to scale. The real shape may differ.','About 30 × 50 ft. The truck is 20 ft, drawn to the same scale.'],['40 × 50 ft','30 × 50 ft'],['of 6,000 sq. ft.','of 3,000 sq. ft.'],['2,000 sq. ft.','1,500 sq. ft.'],['18 ft','16 ft'],['>AK<','>RS<'],['Arjun K.','Ravi S.'],['Broker · replies in about 3 hours','Owner · replies in about 4 hours'],['₹20,000','₹18,000']]);
+SC.s_details_saved=()=>_det([[I('heart',20),`<span style="color:var(--o)">${I('heartF',20)}</span>`]]);
+OV.saved=()=>`<div class="toast" style="bottom:156px">${I('checkc',20,'#7BD88A')}<span class="f1">Saved. Tap to see your saved spaces.</span></div>`;
+const _rc={A:spaceCard('Ambattur Warehouse','2,000 sq. ft.','Ambattur','₹20,000','amb',['Available now','Promoted']),G:spaceCard('Guindy Commercial Space','2,400 sq. ft.','Guindy','₹35,000','gui',['From 1 Jan']),R:spaceCard('Red Hills Storage','1,500 sq. ft.','Red Hills','₹18,000','storage',['Available now'],{saved:true})};
+const _sortLab=t=>['<span class="row g4 t-label">Best match ','<span class="row g4 t-label">'+t+' '];
+SC.s_results_low=()=>V(SC.s_results(),[[_rc.A+_rc.G+_rc.R,_rc.R+_rc.A+_rc.G],_sortLab('Lowest rent')]);
+SC.s_results_large=()=>V(SC.s_results(),[[_rc.A+_rc.G+_rc.R,_rc.G+_rc.A+_rc.R],_sortLab('Largest space')]);
+SC.s_results_clear=()=>{let h=SC.s_results();h=h.replace(/<div class="row g8" style="margin-top:12px"><span class="chip on">[\s\S]*?Clear all<\/span><\/div>/,'');return h.replace('padding-top:132px','padding-top:84px')};
+SC.s_confirmed_g=()=>V(SC.s_confirmed(),[[D.visit,'Wed 23 Dec, 2:00 PM'],['Arjun confirmed your visit. Arrive 5 minutes early.','Meena confirmed your visit. Arrive 5 minutes early.'],['Plot 14, Ambattur Industrial Estate','Block B, Guindy Industrial Estate'],['I’d like to see the loading dock','Can I see the power backup?'],[img('amb'),img('gui')],['Ambattur Warehouse','Guindy Commercial Space'],['2,000 sq. ft. · Ambattur','2,400 sq. ft. · Guindy'],['₹20,000','₹35,000'],[img('av_ak'),'none'],['>AK<','>MR<'],['Arjun K.','Meena R.'],['>Broker<','>Owner<']]);
+SC.s_visit_pending_b=()=>V(SC.s_visit_pending(),[[D.visit,'Wed 23 Dec, 11:30 AM'],['Waiting for Arjun to confirm. Most partners answer within a day.','New time sent. Waiting for Arjun to confirm Wed 23 Dec, 11:30 AM.']]);
+SC.s_confirmed_b=()=>V(SC.s_confirmed(),[[D.visit,'Thu 24 Dec, 11:30 AM'],['Arjun confirmed your visit. Arrive 5 minutes early.','You accepted Arjun’s new time. Arrive 5 minutes early.']]);
+SC.p_enq_k=()=>V(SC.p_enq(),[[img('av_ps'),img('av_kr')],['>PS<','>KR<'],['Priya prefers WhatsApp','Karthik prefers WhatsApp'],['Call Priya','Call Karthik'],['Priya Sharma','Karthik R.'],['Sharma Distributors','D2C brand · OMR'],['We store packaged food for 3 months. Is the loading dock open on Sundays?','We ship online orders and need 2,000 sq. ft. for 6 months from mid January. Is there a loading dock?'],['Wants to visit Tue 22 Dec, 10:00 AM','No visit requested yet'],['Waiting for your answer','Reply to share details or invite a visit'],['Stock storage','Online order stock'],['1,800 sq. ft.','2,000 sq. ft.'],['1 Jan 2027','15 Jan 2027'],['3 months','6 months'],[btn('Answer visit','pri f1'),btn('Reply on WhatsApp','pri f1')]]);
+SC.p_visit_outcome_b=()=>V(SC.p_visit_outcome(),[['Came, interested','Came, not sure'],['Imran wants 1,500 sq. ft. for 12 months.','Imran is comparing other spaces.']]);
+SC.p_visit_outcome_c=()=>V(SC.p_visit_outcome(),[['Came, interested','Not interested'],['Imran wants 1,500 sq. ft. for 12 months.','Imran found it too far from his customers.']]);
+SC.p_l_review_a=()=>V(SC.p_l_review(),[[img('floor'),img('amb')],['Guindy Office Floor','Ambattur Warehouse'],['1,600 sq. ft. · ₹38,000 a month','2,000 sq. ft. · ₹20,000 a month']]);
+
 const SCREENS={
 'P-001':[()=>SC.splash(2,'p'),null,'Splash (keyframes)'],
 'P-002':[()=>SC.p_welcome(),null,'Welcome'],
@@ -896,7 +916,11 @@ const SCREENS={
 'P-084':[()=>SC.p_privacy(),null,'Privacy policy'],
 'P-085':[()=>SC.p_skeleton(),null,'Loading skeleton'],
 'P-086':[()=>SC.p_offline(),null,'Offline'],
-'P-087':[()=>SC.p_error(),null,'Something went wrong']
+'P-087':[()=>SC.p_error(),null,'Something went wrong'],
+'P-045A':[()=>SC.p_l_review_a(),null,'Under review · Ambattur'],
+'P-059K':[()=>SC.p_enq_k(),null,'Enquiry details · Karthik'],
+'P-070b':[()=>SC.p_visit_outcome_b(),null,'Completed visit outcome · Not sure'],
+'P-070c':[()=>SC.p_visit_outcome_c(),null,'Completed visit outcome · Not interested']
 };
 // Taps and where they lead, per screen. Keys are the visible label of the tapped element.
 // "~text" matches any tapped element whose label contains text. "@icon" matches an icon button.
@@ -916,20 +940,26 @@ const R = {
 'S-011':{'Send code':{go:'S-007',flow:'reset'}},
 'S-012':{'Save password':'S-013'},
 'S-013':{'Log in':{reset:'S-003'}},
-'S-014':{'Log in':'S-003','~Save spaces and book visits':'S-003','~Ambattur, Chennai':'S-019','.inp':'S-020','@sliders':'S-025','~Warehouse 1 space':'S-023','~spaces':'S-022','~Ambattur Warehouse':'S-027','~Guindy Commercial':'S-027','~Red Hills Storage':'S-027','See all':'S-022','Show spaces':'S-022'},
+'S-014':{'Log in':'S-003','~Save spaces and book visits':'S-003','~Ambattur, Chennai':'S-019','.inp':'S-020','@sliders':'S-025','~Warehouse 1 space':'S-023','~spaces':'S-022','~Ambattur Warehouse':'S-027','~Guindy Commercial':'S-027G','~Red Hills Storage':'S-027R','See all':'S-022','Show spaces':'S-022'},
 'S-015':{'Log in':'S-003','Create an account':'S-005'},
 'S-016':{'Log in':'S-003','Create account':'S-005','Language':'S-065','Help and support':'S-066','Terms and conditions':'S-067','Privacy policy':'S-068'},
 'S-017':{'Log in':'S-003','Create an account':'S-005','Keep browsing':'<'},
-'S-018':{'@bell':'S-032','~Ambattur, Chennai':'S-019','.inp':'S-020','@sliders':'S-025','~Visit Guindy':'S-048','~Warehouse 1 space':'S-023','~spaces':'S-022','~Ambattur Warehouse':'S-027','~Guindy Commercial':'S-027','~Red Hills Storage':'S-027','See all':'S-022','Show spaces':'S-022'},
+'S-018':{'@bell':'S-032','~Ambattur, Chennai':'S-019','.inp':'S-020','@sliders':'S-025','~Visit Guindy':'S-048G','~Warehouse 1 space':'S-023','~spaces':'S-022','~Ambattur Warehouse':'S-027','~Guindy Commercial':'S-027G','~Red Hills Storage':'S-027R','See all':'S-022','Show spaces':'S-022'},
 'S-019':{'~Use my current location':'S-077','~space':'<'},
 'S-020':{'.inp':{go:'S-021',replace:1},'~Ambattur warehouse':'S-022','~Storage near Red Hills':'S-022','~Guindy office':'S-022','Warehouse':'S-023','~':(e)=>e.classList.contains('chip')?'S-022':null},
 'S-021':{'~Ambattur Warehouse 2,000':'S-027','~Ambattur Storage Bay':'S-027','~See all results':'S-022','~Ambattur Chennai':'S-022','~Ambattur Industrial Estate':'S-022'},
-'S-022':{'@sliders':'S-025','Best match':'S-026','Clear all':'S-024','.inp':'S-020','~Ambattur Warehouse':'S-027','~Guindy Commercial':'S-027','~Red Hills Storage':'S-027'},
+'S-022':{'@sliders':'S-025','Best match':'S-026','Clear all':{go:'S-022b',replace:1},'.inp':'S-020','~Ambattur Warehouse':'S-027','~Guindy Commercial':'S-027G','~Red Hills Storage':'S-027R'},
+'S-022L':{'@sliders':'S-025','Lowest rent':'S-026','Clear all':{go:'S-022b',replace:1},'.inp':'S-020','~Ambattur Warehouse':'S-027','~Guindy Commercial':'S-027G','~Red Hills Storage':'S-027R'},
+'S-022S':{'@sliders':'S-025','Largest space':'S-026','Clear all':{go:'S-022b',replace:1},'.inp':'S-020','~Ambattur Warehouse':'S-027','~Guindy Commercial':'S-027G','~Red Hills Storage':'S-027R'},
+'S-022b':{'@sliders':'S-025','Best match':'S-026','.inp':'S-020','~Ambattur Warehouse':'S-027','~Guindy Commercial':'S-027G','~Red Hills Storage':'S-027R'},
 'S-023':{'@sliders':'S-025','Best match':'S-026','~Ambattur Warehouse':'S-027','~Madhavaram':'S-027'},
 'S-024':{'Clear filters':{go:'S-022',replace:1},'Search all of Chennai':{go:'S-022',replace:1},'.inp':'S-020','@sliders':'S-025'},
 'S-025':{'Show 3 spaces':'<','Reset':null},
-'S-026':{'~':(e)=>e.closest('.sheet')&&e.querySelector&&e.querySelector('.radio')?'<':null},
-'S-027':{'@share':'S-029','.photo':'S-028','Send enquiry':(e,st)=>st.guest?'S-017':'S-034','~Request a visit':(e,st)=>st.guest?'S-017':'S-042','~Report this listing':'S-030','Message':(e,st)=>st.guest?'S-017':'S-034','Call':null},
+'S-026':{'~Lowest rent':(e)=>e.closest('.sheet')?{back:1,then:{go:'S-022L',replace:1}}:null,'~Largest space':(e)=>e.closest('.sheet')?{back:1,then:{go:'S-022S',replace:1}}:null,'~':(e)=>e.closest('.sheet')&&e.querySelector&&e.querySelector('.radio')?'<':null},
+'S-027':{'@share':'S-029','.photo':'S-028','Send enquiry':(e,st)=>st.guest?'S-017':'S-034','~Request a visit':(e,st)=>st.guest?'S-017':'S-042','~Report this listing':'S-030','Message':(e,st)=>st.guest?'S-017':'S-034','Call':null,'@heart':(e,st)=>st.guest?'S-017':{go:'S-027S',replace:1}},
+'S-027G':{'@share':'S-029','.photo':'S-028','Send enquiry':(e,st)=>st.guest?'S-017':'S-034','~Request a visit':(e,st)=>st.guest?'S-017':'S-042','~Report this listing':'S-030','Message':(e,st)=>st.guest?'S-017':'S-034','Call':null},
+'S-027R':{'@share':'S-029','.photo':'S-028','Send enquiry':(e,st)=>st.guest?'S-017':'S-034','~Request a visit':(e,st)=>st.guest?'S-017':'S-042','~Report this listing':'S-030','Message':(e,st)=>st.guest?'S-017':'S-034','Call':null},
+'S-027S':{'@share':'S-029','.photo':'S-028','Send enquiry':(e,st)=>st.guest?'S-017':'S-034','~Request a visit':(e,st)=>st.guest?'S-017':'S-042','~Report this listing':'S-030','Message':(e,st)=>st.guest?'S-017':'S-034','Call':null,'@heart':{go:'S-027',replace:1},'@heartF':{go:'S-027',replace:1},'~Saved. Tap':{tab:'S-053'}},
 'S-028':{},
 'S-029':{'~WhatsApp':'<','~Copy link':'<','~Email':'<','~Message':'<','~More':'<'},
 'S-030':{'Send report':{go:'S-031',replace:1}},
@@ -946,17 +976,20 @@ const R = {
 'S-042':{'~Request Tue 22 Dec':{go:'S-043',replace:1}},
 'S-043':{'View visit':{go:'S-044',replace:1},'Back to the space':'<'},
 'S-044':{'Change time':'S-045','Cancel request':'S-049'},
-'S-045':{'~Ask for':'<'},
+'S-045':{'~Ask for':{back:1,then:{go:'S-044b',replace:1}}},
 'S-046':{'~Accept Thu 24 Dec':'S-047','Pick another time':'S-045'},
-'S-047':{'~Accept Thu 24 Dec':{back:1,then:{go:'S-048',replace:1}},'Pick another time':{back:1,then:'S-045'}},
+'S-047':{'~Accept Thu 24 Dec':{back:1,then:{go:'S-048b',replace:1}},'Pick another time':{back:1,then:'S-045'}},
 'S-048':{'Change time':'S-045','Directions':null,'Cancel visit':'S-049'},
+'S-048G':{'Change time':'S-045','Cancel visit':'S-049'},
+'S-048b':{'Change time':'S-045','Cancel visit':'S-049'},
+'S-044b':{'Change time':'S-045','Cancel request':'S-049'},
 'S-049':{'Cancel visit':{back:1,then:{go:'S-051',replace:1}},'Change time instead':{back:1,then:'S-045'},'Keep visit':'<'},
 'S-050':{'Request another time':'S-042','See similar spaces':'S-022'},
 'S-051':{'Request a new visit':'S-042'},
 'S-052':{'Send another enquiry':'S-034'},
-'S-053':{'~Saved':null,'~Enquiries':{tab:'S-054'},'~Visits':{tab:'S-055'},'~Ambattur Warehouse':'S-027','~Red Hills Storage':'S-027','~Guindy Commercial':'S-027'},
-'S-054':{'~Saved':{tab:'S-053'},'~Visits':{tab:'S-055'},'Remind Arjun':'S-038','Cancel':'S-039','~Sent to Arjun':'S-037','~Sent to Meena':'S-048','~Ravi S. replied':'S-041'},
-'S-055':{'~Saved':{tab:'S-053'},'~Enquiries':{tab:'S-054'},'Past 2':{tab:'S-056'},'Accept':'S-047','Other time':'S-045','Change time':'S-045','Cancel request':'S-049','~Red Hills Storage':'S-046','~Ambattur Warehouse':'S-044','~Guindy Commercial':'S-048'},
+'S-053':{'~Saved':null,'~Enquiries':{tab:'S-054'},'~Visits':{tab:'S-055'},'~Ambattur Warehouse':'S-027','~Red Hills Storage':'S-027R','~Guindy Commercial':'S-027G'},
+'S-054':{'~Saved':{tab:'S-053'},'~Visits':{tab:'S-055'},'Remind Arjun':'S-038','Cancel':'S-039','~Sent to Arjun':'S-037','~Sent to Meena':'S-048G','~Ravi S. replied':'S-041'},
+'S-055':{'~Saved':{tab:'S-053'},'~Enquiries':{tab:'S-054'},'Past 2':{tab:'S-056'},'Accept':'S-047','Other time':'S-045','Change time':'S-045','Cancel request':'S-049','~Red Hills Storage':'S-046','~Ambattur Warehouse':'S-044','~Guindy Commercial':'S-048G'},
 'S-056':{'~Saved':{tab:'S-053'},'~Enquiries':{tab:'S-054'},'Upcoming 3':{tab:'S-055'},'~Oragadam':'S-052','~Velachery':'S-051'},
 'S-057':{'Browse spaces':'home'},'S-058':{'Browse spaces':'home'},'S-059':{'Browse spaces':'home'},
 'S-060':{'~Priya Sharma':'S-062','Personal information':'S-062','Change password':'S-063','Notification settings':'S-064','~Language':'S-065','Help and support':'S-066','Terms and conditions':'S-067','Privacy policy':'S-068','Log out':'S-061','Delete account':'S-079','~Have space to share?':{partner:1}},
@@ -986,8 +1019,8 @@ const R = {
 'P-016':{'Add your first space':{login:1,set:{first:1},then:'P-018'},'Go to dashboard':{login:1,set:{first:1}}},
 'P-017':{'~Add your first space':'P-018','@bell':'P-021','~Add verification documents':'P-077','.av':'P-073'},
 'P-018':{'Start listing':{go:'P-028',replace:1}},
-'P-019':{'@bell':'P-020','.av':'P-073','Confirm':(e)=>e.closest('.callout')?'P-051':'P-066','Other time':'P-063','~Tue 22 Dec, 10:00 AM':'P-062','~Is Ambattur still available?':'P-051','See all':{tab:'P-056'},'~Priya Sharma':'P-059','~Karthik R.':'P-059'},
-'P-020':{'~Priya Sharma asked':'P-062','~New enquiry from Karthik':'P-059','~Padi Storage Unit needs':'P-047','~is live':'P-046','~Confirm Ambattur':'P-051','Mark all read':null},
+'P-019':{'@bell':'P-020','.av':'P-073','Confirm':(e)=>e.closest('.callout')?'P-051':'P-066','Other time':'P-063','~Tue 22 Dec, 10:00 AM':'P-062','~Is Ambattur still available?':'P-051','See all':{tab:'P-056'},'~Priya Sharma':'P-059','~Karthik R.':'P-059K'},
+'P-020':{'~Priya Sharma asked':'P-062','~New enquiry from Karthik':'P-059K','~Padi Storage Unit needs':'P-047','~is live':'P-046','~Confirm Ambattur':'P-051','Mark all read':null},
 'P-022':{'.fab':'P-028','@dots':'P-023','Draft 1':{tab:'P-024'},'Fix now':'P-048','Edit':'P-050','Resume':'P-054','Continue':'P-025','~Padi Storage Unit':'P-047','~Ambattur Warehouse':'P-046','~Avadi':'P-054','~Guindy Office Floor':'P-045','~Red Hills Yard':'P-025'},
 'P-023':{'Edit listing':{back:1,then:'P-050'},'Update availability':{back:1,then:'P-052'},'Preview as seeker':{back:1,then:'P-042'},'Share link':'<','Pause listing':{back:1,then:'P-053'},'Delete listing':{back:1,then:'P-055'}},
 'P-024':{'.fab':'P-028','All 5':{tab:'P-022'},'Continue':'P-025','~Red Hills Yard':'P-025','@dots':'P-023'},
@@ -1010,8 +1043,9 @@ const R = {
 'P-041':{'Submit for review':{go:'P-044',replace:1},'Save and exit':{draft:1},'Preview as seeker':'P-042','Edit':(e)=>{const t=(e.closest('.card')||{}).innerText||'';return t.startsWith('Property')?'P-028':t.startsWith('Location')?'P-029':t.startsWith('Area')?'P-030':t.startsWith('Rent')?'P-031':t.startsWith('Facilities')?'P-033':'P-040'}},
 'P-042':{'Close':'<'},
 'P-043':{'Save and exit':{draft:1},'Discard changes':{tab:'P-022'},'Keep editing':'<'},
-'P-044':{'View listing':{go:'P-045',replace:1,set:{first:0}},'Back to Listings':{tab:'P-022',set:{first:0}}},
+'P-044':{'View listing':{go:'P-045A',replace:1,set:{first:0}},'Back to Listings':{tab:'P-022',set:{first:0}}},
 'P-045':{'Edit listing':'P-050','~Availability':'P-052','Preview as seeker':'P-042','@dots':'P-023'},
+'P-045A':{'Edit listing':'P-050','~Availability':'P-052','Preview as seeker':'P-042','@dots':'P-023'},
 'P-046':{'Pause':'P-053','Update availability':'P-052','Edit listing':'P-050','~Availability':'P-052','Preview as seeker':'P-042','@dots':'P-023'},
 'P-047':{'Fix and resubmit':'P-048','Edit listing':'P-050','~Availability':'P-052','Preview as seeker':'P-042','@dots':'P-023'},
 'P-048':{'Resubmit for review':{go:'P-044',replace:1},'Upload new letter':null},
@@ -1022,10 +1056,11 @@ const R = {
 'P-053':{'Pause listing':{back:1,then:{go:'P-054',replace:1}},'Keep live':'<'},
 'P-054':{'Resume listing':{go:'P-046',replace:1},'Edit listing':'P-050','~Availability':'P-052','Preview as seeker':'P-042','@dots':'P-023'},
 'P-055':{'Delete listing':{tab:'P-022'},'Keep listing':'<'},
-'P-056':{'~Visits':{tab:'P-068'},'In progress 1':{tab:'P-057'},'Closed 1':{tab:'P-058'},'~Priya Sharma':'P-059','~Karthik R.':'P-059'},
+'P-056':{'~Visits':{tab:'P-068'},'In progress 1':{tab:'P-057'},'Closed 1':{tab:'P-058'},'~Priya Sharma':'P-059','~Karthik R.':'P-059K'},
 'P-057':{'~Visits':{tab:'P-068'},'New 2':{tab:'P-056'},'Closed 1':{tab:'P-058'},'~Divya M.':'P-065'},
 'P-058':{'~Visits':{tab:'P-068'},'New 2':{tab:'P-056'},'In progress 1':{tab:'P-057'},'~Imran K.':'P-070'},
 'P-059':{'Not suitable':'P-060','Answer visit':'P-062','Call':null,'WhatsApp':null},
+'P-059K':{'Not suitable':'P-060'},
 'P-060':{'Mark not suitable':{back:1,then:{tab:'P-058'}},'Cancel':'<'},
 'P-061':{'View listings':{tab:'P-027'}},
 'P-062':{'~Confirm visit':{go:'P-066',replace:1},'Suggest another time':'P-063','Decline':'P-064'},
@@ -1035,7 +1070,7 @@ const R = {
 'P-066':{'Undo':{go:'P-062',replace:1}},
 'P-067':{'Cancel visit':{tab:'P-068'},'Suggest another time':{back:1,then:'P-063'}},
 'P-068':{'~Enquiries':{tab:'P-056'},'Past 1':{tab:'P-069'},'~Divya M.':'P-065','~Priya Sharma':'P-062'},
-'P-069':{'~Enquiries':{tab:'P-056'},'Upcoming 2':{tab:'P-068'},'Came, interested':'P-070','Came, not sure':'P-070','Not interested':'P-070','Didn’t come':'P-071'},
+'P-069':{'~Enquiries':{tab:'P-056'},'Upcoming 2':{tab:'P-068'},'Came, interested':'P-070','Came, not sure':'P-070b','Not interested':'P-070c','Didn’t come':'P-071'},
 'P-070':{'Message Imran':null},
 'P-071':{'Offer a new time':'P-063'},
 'P-072':{'View enquiries':{tab:'P-056'}},
@@ -1062,6 +1097,9 @@ const FAQ={'How do I contact a partner?':'Open a space and tap Send enquiry. The
 const faq=e=>{const li=e.closest('.li');if(!li)return null;const nx=li.nextElementSibling;if(nx&&nx.dataset.faq){nx.remove();return null}const q=(li.innerText||'').trim();const a=FAQ[q];if(!a)return null;li.insertAdjacentHTML('afterend',`<div data-faq="1" class="t-sec" style="padding:0 16px 14px 16px;font-size:14px;line-height:20px">${a}</div>`);return null};
 const login1={login:1};
 const EXTRA={
+'P-070b':{'Message Imran':toast('Opening WhatsApp chat with Imran K.'),'Add a private note':null},
+'P-070c':{'Message Imran':toast('Opening WhatsApp chat with Imran K.'),'Add a private note':null},
+'P-059K':{'Reply on WhatsApp':toast('Opening WhatsApp chat with Karthik R.'),'~Reply on WhatsApp':toast('Opening WhatsApp chat with Karthik R.'),'~Call Karthik':toast('Calling Karthik R.')},
 'S-004':{'Continue with Google':login1,'Continue with Facebook':login1},
 'S-006':{'Continue with Google':login1,'Continue with Facebook':login1},
 'S-010':{'.otp':{go:'S-008',replace:1}},'S-009':{'.otp':{go:'S-008',replace:1}},
@@ -1069,7 +1107,7 @@ const EXTRA={
 'S-017':{'Keep browsing':'<'},
 'S-020':{'Clear':e=>{const c=e.closest('.scroll')||document;c.querySelectorAll('.li').forEach(l=>{if(/sq\. ft\.|₹|office/i.test(l.innerText)&&l.querySelector('svg'))l.remove()});return null}},
 'S-032':{'Mark all read':markRead},'P-020':{'Mark all read':markRead},
-'S-045':{'~Ask for':{back:1}},
+'S-045':{'~Ask for':{back:1,then:{go:'S-044b',replace:1}}},
 'S-052':{'Still interested':'S-034','Not for me':'S-022'},
 'S-070':{'Try again':'home','See saved spaces':{tab:'S-053'}},
 'S-071':{'Try again':'home','Go to Home':'home'},
@@ -1077,9 +1115,11 @@ const EXTRA={
 'S-074':{'~Choose':'<'},
 'S-075':{'~Use':'<'},
 'S-028':{'.thumb':gal},
-'S-048':{'Directions':toast('Opening directions to Guindy Commercial Space.')},
-'S-041':{'WhatsApp':toast('Opening WhatsApp chat with Arjun K.'),'Call':toast('Calling Arjun K.')},
-'P-059':{'WhatsApp':toast('Opening WhatsApp chat with Priya Sharma.'),'Call':toast('Calling Priya Sharma.')},
+'S-048':{'Directions':toast('Opening directions to Ambattur Warehouse.')},
+'S-048G':{'Directions':toast('Opening directions to Guindy Commercial Space.')},
+'S-048b':{'Directions':toast('Opening directions to Ambattur Warehouse.')},
+'S-041':{'~Chat on WhatsApp':toast('Opening WhatsApp chat with Arjun K.'),'~Call Arjun':toast('Calling Arjun K.')},
+'P-059':{'~Reply on WhatsApp':toast('Opening WhatsApp chat with Priya Sharma.'),'~Call Priya':toast('Calling Priya Sharma.')},
 'P-065':{'~Add to calendar':toast('Visit added to your calendar.')},
 'P-070':{'Message Imran':toast('Opening WhatsApp chat with Imran K.')},
 'P-071':{'Message Rahul':toast('Opening WhatsApp chat with Rahul.')},
