@@ -1150,7 +1150,7 @@ const iconOf=el=>{const h=el.innerHTML;for(const k in ICONS)if(h.includes(ICONS[
 export function startKit(opts){
  const {app,v,vo,onScreen,openPartner,debug}=opts;
  const st={guest:0,first:0,flow:''};
- let stack=[];let timer=0;
+ let stack=[];let timer=0;let splash=[];
  const home=()=>TABS[app].Home(st);
   function paint(id,anim=true){
   clearTimeout(timer);
@@ -1217,9 +1217,9 @@ export function startKit(opts){
  const onBlur=ev=>{const f=ev.target.closest&&ev.target.closest('.inp');if(f&&!f.classList.contains('err'))f.classList.remove('focus')};
  v.addEventListener('click',onClick);v.addEventListener('focusin',onFocus);v.addEventListener('focusout',onBlur);
  // start: splash, then Welcome (or ?screen=ID)
- const q=new URLSearchParams(location.search).get('screen');
+ const q=opts.start;
  if(q&&SCREENS[q]){if(app==='s'&&/^S-0(1[4-7])/.test(q))st.guest=1;tab(q)}
- else{stack=['splash'];v.innerHTML=SC.splash(0,app);setTimeout(()=>{v.innerHTML=SC.splash(1,app)},350);setTimeout(()=>{v.innerHTML=SC.splash(2,app)},800);setTimeout(()=>tab(app==='s'?'S-002':'P-002'),1900)}
+ else{stack=['splash'];v.innerHTML=SC.splash(0,app);splash=[setTimeout(()=>{v.innerHTML=SC.splash(1,app)},350),setTimeout(()=>{v.innerHTML=SC.splash(2,app)},800),setTimeout(()=>tab(app==='s'?'S-002':'P-002'),1900)]}
  if(debug)window.__spacely={go:id=>go(id),tab,back,get current(){return cur()},state:st,screens:Object.keys(SCREENS)};
- return{back,setHeight(){},reset(){tab(app==='s'?'S-002':'P-002')},destroy(){v.removeEventListener('click',onClick);clearTimeout(timer)},get current(){return cur()}}
+ return{back,setHeight(){},reset(){tab(app==='s'?'S-002':'P-002')},destroy(){v.removeEventListener('click',onClick);v.removeEventListener('focusin',onFocus);v.removeEventListener('focusout',onBlur);clearTimeout(timer);splash.forEach(clearTimeout)},get current(){return cur()}}
 }

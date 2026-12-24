@@ -1,0 +1,10 @@
+.th09{--bg:#fff;--sf:#f1f0ea;--sf2:#dcdad0;--ln:#d6d4ca;--ln2:#c4c1b4;--ol:#77756a;--ink0:#141414;--t20:#55534a;--t30:#605e54;--fill:#141414;--on-fill:#fff;--acc:#ffcc00;--on-acc:#141414;--acs:#fff2b8;--hot:#d0021b;--er:#b8001a;--ers:#fbdfe2;--ok:#00613a;
+  --top:#ffcc00;--on-top:#141414;--top2:#141414;--shade:20,20,20;--fh:"Overpass";--fb:"Overpass";--w5:600;--w6:700;--hw:800;--hW:900;--hls:-.02em;--kb:1.02;--kh:1.06;--logo-a:#141414;
+  --r-btn:8px;--r-inp:8px;--r-chip:8px;--r-badge:5px;--r-thumb:8px;--r-card:12px;--r-sheet:16px;--r-ctl:8px;--r-cbx:4px;--r-seg:8px;--r-bar:2px;--bw:2px;--ln-b:2px;--navbg:#141414;--on-nav:#ffcc00;--nav2:#dcdad0;--nav-on:#ffcc00;--bars:#dcdad0;--bar-on:#ffcc00;--isw:2.3;--sec-ln:#141414}
+.th09 .tx{padding-top:.08em}
+.th09 .home{padding-top:0}.th09 .sgn{padding-top:58px;padding-bottom:20px}.th09 .pcs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 12px;margin-top:18px}.th09 .pcs i{width:100%;height:68px;border-radius:12px;background:#141414;color:#ffcc00;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 3px #141414,inset 0 0 0 5px #ffcc00}.th09 .pcs .kn0{gap:5px}
+.th09 .brd{background:#141414;color:#fff;--ink:#fff;--t2:#fff;padding:14px 20px 4px}.th09 .bh,.th09 .br0{display:grid;grid-template-columns:1fr 62px 76px;gap:10px;align-items:center}.th09 .bh{color:#d8d6cc;padding-bottom:6px}.th09 .bh :last-child,.th09 .br0>:last-child{text-align:right}
+.th09 .br0{border-top:1px solid #45443e;min-height:62px}.th09 .br0 .fh{color:#ffcc00}.th09 .bf0{display:flex;align-items:center;justify-content:space-between;height:52px;border-top:1px solid #45443e}
+.th09 .vis0{border:2px solid #141414;border-radius:12px;padding:12px;margin-top:20px}
+.th09 .wi0 i{background:#141414;color:#ffcc00;border-radius:16px;box-shadow:inset 0 0 0 4px #141414,inset 0 0 0 7px #ffcc00}
+.th09 .card-spec{border-top-width:4px}.th09 .task0 .sig,.th09 .tk19 .a19{background:#141414;color:#ffcc00}.th09 .agd0 .ev{border-color:#ffcc00;border-left-width:6px}

@@ -1,0 +1,14 @@
+.th07{--bg:#fff1e5;--card:#fffaf5;--sf:#f7e3d3;--sf2:#ead2bf;--ln:#e0c8b5;--ln2:#d5bba6;--ol:#8f7a6b;--ink0:#33302e;--t20:#66594f;--t30:#6b5e54;--fill:#8c1d40;--on-fill:#fff;--acc:#0d5c63;--on-acc:#fff;--acs:#dfe9e4;--on-acs:#0b3f44;--hot:#8c1d40;--er:#b00020;--ers:#f8d9d3;
+  --top:#fff1e5;--on-top:#33302e;--top2:#66594f;--fh:"Newsreader";--fb:"Libre Franklin";--hw:600;--hW:600;--hls:-.015em;--hlh:1.12;--kh:1.12;--kb:.97;--ok:#0d5c63;
+  --r-btn:2px;--r-inp:2px;--r-chip:2px;--r-badge:2px;--r-thumb:0px;--r-card:0px;--r-sheet:0px;--r-cbx:2px;--r-bar:0px;--r-seg:2px;--navbg:#fff1e5;--nav-on:#8c1d40;--on-nav:#8c1d40;--bars:#d5bba6;--logo-a:#8c1d40;--sel:#0d5c63;--ot:#8c1d40;--isw:1.6}
+.th07 .z12.fb{font-size:12px!important}
+.th07 .mst{border-bottom:1px solid #33302e}.th07 .mst>*{flex:1!important}.th07 .mst .logo0{display:flex;justify-content:center}.th07 .mst>:last-child{display:flex;justify-content:flex-end;text-align:right}
+.th07 .dl{display:flex;justify-content:space-between;padding:7px 0;border-bottom:3px double #33302e}
+.th07 .lead{padding:16px 0 18px}.th07 .lead .z30{font-size:36px!important;line-height:1.04!important}.th07 .lead .pic{height:196px;margin:12px 0 10px}.th07 .lead .std{margin-bottom:6px;font-family:"Newsreader"!important;font-size:18px!important}
+.th07 .cols{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;margin:18px 0;position:relative}.th07 .cols::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--ln2)}.th07 .cols .pic{height:104px;margin-bottom:8px}.th07 .cols .hc-s{right:0!important;top:0!important;width:30px!important;height:30px!important}.th07 .cols .z15{margin-top:2px}
+.th07 .vis0{border-top:1px solid #33302e;border-bottom:1px solid #33302e;padding:14px 0}
+.th07 .sct{display:grid;grid-template-columns:1fr 1fr;column-gap:24px;border-top:3px solid #8c1d40}.th07 .sct .tx{display:flex!important;align-items:center;height:46px;border-bottom:1px solid var(--ln2)}
+.th07 .h1{font-size:32px!important;line-height:1.08!important}.th07 .ct.col.g12>.cd+.cd{border-top:1px solid #a4907f}
+.th07 .wt.b,.th07 .at16{border-bottom:1px solid #33302e}.th07.TP>.panel{border-top:3px double #33302e}
+.th07 .task0 .sig{background:none}.th07 .wt0 .tx{font-size:104px!important;line-height:.86!important}
+.th07 .card-photo .pic{height:200px}

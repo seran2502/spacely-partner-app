@@ -1,0 +1,168 @@
+/* Version switcher: outside the app screen, neutral so it never looks like part of a version. */
+.vs {
+  position: fixed;
+  z-index: 10;
+  right: 24px;
+  bottom: 24px;
+  width: 320px;
+  max-width: calc(100vw - 32px);
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: flex-end;
+  gap: 12px;
+  color: #17181a;
+  font: 15px/20px system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+.vs button {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.vs__bar {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 0 0 1px #8a8d93, 0 6px 20px rgba(0, 0, 0, 0.14);
+}
+.vs__step {
+  width: 44px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+}
+.vs__open {
+  min-width: 148px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-weight: 600 !important;
+}
+.vs__swatch {
+  display: flex;
+  flex: none;
+  width: 36px;
+  height: 24px;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px #8a8d93;
+}
+.vs__swatch i {
+  flex: 1;
+}
+.vs__panel {
+  width: 100%;
+  max-height: min(680px, calc(100dvh - 120px));
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px #8a8d93, 0 12px 36px rgba(0, 0, 0, 0.18);
+}
+.vs__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 4px 6px 16px;
+  border-bottom: 1px solid #dfe0e3;
+}
+.vs__head h2 {
+  font-size: 17px;
+  line-height: 24px;
+}
+.vs__head button {
+  height: 44px;
+  padding: 0 12px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.vs__list {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.vs__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 16px;
+  cursor: pointer;
+}
+.vs__item + .vs__item {
+  border-top: 1px solid #ececee;
+}
+.vs__item:hover {
+  background: #f4f4f5;
+}
+.vs__item:has(:checked) {
+  background: #17181a;
+  color: #fff;
+}
+.vs__item input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.vs__text {
+  display: flex;
+  flex-direction: column;
+}
+.vs__text span {
+  font-size: 13px;
+  line-height: 18px;
+}
+.vs :focus-visible,
+.vs__item:has(:focus-visible) {
+  outline: 3px solid #1d5fa8;
+  outline-offset: -3px;
+}
+.vs__item:has(:checked):has(:focus-visible) {
+  outline-color: #ffd54a;
+}
+/* Phones: a small button at the right edge, and the list as a sheet. */
+.vs--compact {
+  right: 0;
+  bottom: auto;
+  top: 42%;
+  width: auto;
+}
+.vs--compact .vs__bar {
+  border-radius: 8px 0 0 8px;
+}
+.vs--compact .vs__open {
+  min-width: 0;
+  width: 24px;
+  height: 64px;
+}
+/* Narrow on purpose: it stays inside the page margin, so it never covers something to tap. */
+.vs--compact .vs__open .vs__swatch {
+  flex-direction: column;
+  width: 14px;
+  height: 48px;
+  border-radius: 4px;
+}
+.vs--compact .vs__panel {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-height: 58dvh;
+  border-radius: 16px 16px 0 0;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+@media (min-width: 601px) and (max-width: 1080px) {
+  .vs__step {
+    display: none;
+  }
+  .vs__open {
+    min-width: 0;
+    padding: 0 14px;
+  }
+}

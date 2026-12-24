@@ -1,0 +1,1 @@
+var e=e=>({k1:e,k2:e,k3:`#8d8d8d`,k4:`#d6d6d6`,k5:`#ededed`,k6:`#ffffff`,a1:`#d6d6d6`,a2:`#8d8d8d`,a3:`#ededed`,r1:e,r2:e,r3:`#d6d6d6`});export{e as t};

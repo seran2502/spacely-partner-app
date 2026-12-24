@@ -17,6 +17,50 @@ The browser opens straight into the app. On phones it fills the screen; on table
 
 52 screens are included. Demo progress (logged-in state, saved spaces, enquiries, visits, listings) is kept in the browser's local storage. Log out to start again.
 
+## 20 versions
+
+The app can be shown in 20 different designs. They share the same screens, words and taps; colours, type, shapes, cards, navigation, home page and dashboard change.
+
+Use the version button to switch: at the bottom right on a computer (the arrows go to the next or previous one), at the right edge on a phone. The open screen stays open. The choice is kept in the address and in the browser.
+
+| Address | Version | Look |
+|---|---|---|
+| `?v=00` | Original | The design this app had before. It opens first. |
+| `?v=01` | Paper | Minimal. Black on white, thin rules, no boxes. |
+| `?v=02` | Swiss Red | Poster grid. Red, black, white and very large type. |
+| `?v=03` | Night Shift | Dark. Warm black, one orange and large photos. |
+| `?v=04` | Block | Bold. Thick outlines, hard shadows, pink, yellow and blue. |
+| `?v=05` | Pebble | Soft. Round shapes in lavender, peach and mint. |
+| `?v=06` | Harbour | Immersive. Full photos behind frosted glass, deep teal. |
+| `?v=07` | Broadsheet | Editorial. Salmon newsprint, serif headlines, columns. |
+| `?v=08` | Cobalt | Map first. One strong blue in several shades. |
+| `?v=09` | Signage | Road sign. Yellow and black, spaces on a departure board. |
+| `?v=10` | Waybill | Paperwork. Kraft paper, typewriter labels, tickets. |
+| `?v=11` | Tonal | Android feel. Tonal sage greens, rounded search, two columns. |
+| `?v=12` | Cupertino | iPhone feel. Grouped lists, large titles, system blue. |
+| `?v=13` | Chettinad | Local. Floor-tile maroon, mustard and teal, arched doors. |
+| `?v=14` | Quick | Fast compare. Type rail on the left, compact cards in green. |
+| `?v=15` | Lilac | Minimal. Pale lilac, plum text, search as one sentence. |
+| `?v=16` | Seventies | Retro. Brown, orange and mustard bands, round lettering. |
+| `?v=17` | Bento | Tiles. Calm colour blocks of different sizes. |
+| `?v=18` | Gallery | Premium. Aubergine and blush, tall photos, thin capitals. |
+| `?v=19` | Pop | Playful. Magenta and tangerine, big rails like a food app. |
+| `?v=20` | Clear | Easy to read. Larger text, very strong contrast, few choices. |
+
+Add `switcher=0` to the address to hide the button, for example `?v=07&switcher=0`. `?v=07&screen=P-019` opens one screen.
+
+### Where it lives
+
+- `src/versions/NN-name/`: one folder per version. `theme.css` holds the colours, corner sizes, fonts and own rules; `index.js` holds the home page and says which kind of card, navigation, details page and dashboard it uses.
+- `src/versions/index.js`: the list in the switcher. A version is only downloaded when it is chosen.
+- `src/skin/`: what all versions share. `data/screens.json` has the screens without a style, `render.js` dresses them, `engine.js` runs them (taps, typing, going back), `parts.js` has the cards and dashboards.
+- `src/hooks/useVersion.ts`, `src/components/VersionSwitcher.tsx`: the choice and the button.
+- `public/versions/`: fonts and photos.
+
+`src/skin`, `src/versions` and `public/versions` are the same in both apps, except for `src/skin/data/screens.json`. Change both when you change one.
+
+To add a version, copy a folder in `src/versions`, change its id and colours, and add a line to `src/versions/index.js` and `src/versions/all.js`. To open the app in another version first, change `ORIGINAL` in the last lines of `initial()` in `src/hooks/useVersion.ts` to its id.
+
 ## Run it
 
 Requires Node.js 20.19 or newer.
