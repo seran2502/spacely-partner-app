@@ -1,0 +1,14 @@
+.th01{--bg:#fff;--card:#fff;--sf:#f5f5f3;--sf2:#e8e8e5;--ln:#e3e3e0;--ln2:#d9d9d6;--ol:#8a8a86;--ink0:#111;--t20:#5e5e5a;--t30:#6c6c68;
+  --fill:#111;--on-fill:#fff;--acc:#111;--on-acc:#fff;--acs:#f0f0ed;--hot:#111;--er:#b3261e;--ers:#f7e9e8;--top:#fff;--on-top:#111;--top2:#5e5e5a;
+  --fh:"Hanken Grotesk";--fb:"Hanken Grotesk";--hw:500;--hW:500;--hls:-.02em;
+  --r-btn:4px;--r-inp:0px;--r-chip:4px;--r-badge:3px;--r-thumb:0px;--r-card:0px;--r-sheet:0px;--r-cbx:2px;--bars:#d9d9d6;--isw:1.5}
+.th01 .ttl{font-size:40px!important;margin:18px 0 20px}
+.th01 .inp,.th01 .srch,.th01 .ws,.th01 .hm-s{box-shadow:inset 0 -1px 0 #111!important;padding-left:0!important}
+.th01 .inp.fc{box-shadow:inset 0 -2px 0 #111!important}.th01 .inp.er{box-shadow:inset 0 -2px 0 var(--er)!important}
+.th01 .idx{margin:26px 0 18px}.th01 .idx>div{display:flex;align-items:center;justify-content:space-between;height:48px;border-bottom:1px solid var(--ln)}
+.th01 .vis0{padding:14px 0 4px}.th01 .vis0 .dt,.th01 .bgA.sq{background:none!important;color:var(--ink0)!important;--ink:var(--ink0);--t2:var(--t20);box-shadow:inset 0 0 0 1px #111}
+.th01 .badge.sb-wa{background:none!important;--ink:var(--ink0);color:var(--ink0)!important;box-shadow:inset 0 0 0 1px #111}
+.th01 .nx18,.th01 .vr18,.th01 .nx19{background:none!important;box-shadow:inset 0 0 0 1px var(--ln2)}
+.th01 .task0 .sig,.th01 .tk19 .a19{background:none;width:32px}
+.th01.TP .bgW.panel{border-top:1px solid var(--ln)}.th01 .wt.b{border-bottom:1px solid var(--ln)}
+.th01 .wt0 .tx{font-weight:500!important}

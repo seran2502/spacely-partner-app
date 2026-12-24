@@ -1,0 +1,10 @@
+.th18{--bg:#fbf5f2;--card:#fffdfb;--sf:#f3e4e0;--sf2:#e4cdc7;--ln:#ecdad4;--ln2:#d9c0b8;--ol:#97757c;--ink0:#3b1f33;--t20:#6d5262;--t30:#725867;--fill:#3b1f33;--on-fill:#fbf0ec;--acc:#e9cfc6;--on-acc:#3b1f33;--acs:#f3e4e0;--hot:#a33a55;--er:#a3243d;--ers:#f6dbdc;
+  --top:#3b1f33;--on-top:#fbf0ec;--top2:#dcc3c8;--shade:35,16,30;--sbh:#fff;--fh:"Marcellus";--fb:"Mulish";--hw:400;--hW:400;--hls:0;--hlh:1.16;--kh:1.1;--w6:700;--logo-a:#d9a77a;--logo-b:currentColor;--ind:#3b1f33;
+  --r-btn:0px;--r-inp:0px;--r-chip:0px;--r-badge:0px;--r-thumb:0px;--r-card:0px;--r-sheet:0px;--r-cbx:0px;--r-seg:0px;--r-bar:0px;--navbg:#fbf5f2;--nav-on:#b98a5e;--on-nav:#3b1f33;--bars:#e0c6bd;--bar-on:#8a5a34;--isw:1.4}
+.th18 .home{padding-top:0}.th18 .cov{height:470px;background:center/cover;padding-top:58px;position:relative;--ink:#fff;color:#fff}.th18 .cp{position:absolute;left:0;right:0;bottom:44px}.th18 .cp .z30{font-size:44px!important}
+.th18 .srw{margin-top:-28px;position:relative}.th18 .srw .ws{height:56px;box-shadow:0 6px 20px rgba(59,31,51,.12)!important}
+.th18 .txt{gap:26px;margin:16px calc(-1*var(--pad)) 10px}.th18 .txt .tx{height:44px;line-height:44px!important;white-space:nowrap}
+.th18 .vis0{border-top:1px solid var(--ln2);border-bottom:1px solid var(--ln2);padding:16px 0}
+.th18 .gal{display:flex;flex-direction:column;gap:34px;margin-top:26px}.th18 .gal .pic{height:380px;margin-bottom:12px}.th18 .ml0{margin:26px 0 0;width:max-content}
+.th18 .card-photo .pic{height:270px}.th18 .btn{letter-spacing:.02em!important}.th18 .h1{font-size:32px!important}.th18 .big0 .z90{font-size:132px!important;color:#8a5a34}.th18 .num{font-weight:400}
+.th18 .task0 .sig{background:none;width:32px}

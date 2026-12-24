@@ -1,0 +1,7 @@
+.th15{--bg:#f8f5fc;--card:#fff;--sf:#eee7f7;--sf2:#ddd0ed;--ln:#e6ddf1;--ln2:#d3c4e6;--ol:#8d79a6;--ink0:#2e1a47;--t20:#645379;--t30:#6b5b80;--fill:#4b2e6f;--on-fill:#fff;--acc:#d9c8f0;--on-acc:#2e1a47;--acs:#eee7f7;--hot:#a8326e;--er:#a32148;--ers:#f7dfe8;
+  --top:#f8f5fc;--on-top:#2e1a47;--top2:#645379;--shade:46,26,71;--fh:"Outfit";--fb:"Outfit";--w4:400;--w5:400;--w6:500;--hw:400;--hW:400;--hls:-.015em;--kh:1.08;--kb:1.03;--logo-a:#4b2e6f;
+  --r-btn:28px;--r-inp:14px;--r-chip:20px;--r-badge:12px;--r-thumb:14px;--r-card:6px;--r-sheet:30px;--r-seg:26px;--bars:#d9c8f0;--isw:1.4;--r-box:14px}
+.th15 .snt{font:300 38px/1.24 "Outfit";letter-spacing:-.02em;margin:22px 0 26px}.th15 .snt u{font-weight:500;text-decoration-thickness:1.5px;text-underline-offset:7px;text-decoration-color:#a98fcb;white-space:nowrap}
+.th15 .vis0{margin-top:26px;padding:14px 0;border-top:1px solid var(--ln2);border-bottom:1px solid var(--ln2)}.th15 .vis0 .dt{border-radius:27px;min-width:54px}
+.th15 .card-photo .pic{height:250px}.th15 .oth{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}.th15 .oth .tx{display:flex!important;align-items:center;height:48px;border-bottom:1px solid var(--ln2)}
+.th15 .h1{font-size:32px!important}.th15 .wt0 .tx{font-weight:300!important}.th15 .task0 .sig{background:none;width:34px}.th15 .foc0{background:#eee7f7;border-radius:28px;padding:22px}

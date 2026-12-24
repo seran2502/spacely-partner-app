@@ -1,0 +1,8 @@
+.th20{--bg:#fff;--card:#fff;--sf:#eaf1f9;--sf2:#c6d8ec;--ln:#9fb4cb;--ln2:#8aa2bd;--ol:#3d5876;--ink0:#001a3a;--t20:#2b4159;--t30:#33495f;--fill:#002d62;--on-fill:#fff;--acc:#ffe36e;--on-acc:#001a3a;--acs:#fff5c2;--on-acs:#001a3a;--hot:#b3140a;--er:#96110a;--ers:#fbe1de;--ok:#0a4a26;--on-ok:#fff;
+  --top:#002d62;--on-top:#fff;--top2:#eaf1f9;--shade:0,26,58;--fh:"Atkinson Hyperlegible Next";--fb:"Atkinson Hyperlegible Next";--w5:600;--w6:700;--hw:700;--hW:800;--hls:-.005em;--kb:1.11;--kh:1.1;--logo-a:#ff8a80;--logo-b:currentColor;--ot:#00408a;
+  --r-btn:12px;--r-inp:10px;--r-chip:10px;--r-badge:6px;--r-thumb:10px;--r-card:14px;--r-sheet:20px;--bw:1.6px;--navbg:#fff;--on-nav:#001a3a;--nav2:#2b4159;--nav-on:#ffe36e;--on-navon:#001a3a;--isw:2.5;--ind:#001a3a;--bars:#7fa3cc;--sel:#001a3a}
+.th20 .btn{min-height:56px;height:auto!important}.th20 .lk{text-decoration-thickness:2px}
+.th20 .ttl{margin:10px 0 16px}.th20 .big3{display:flex;flex-direction:column;gap:12px}.th20 .big3>div{display:flex;align-items:center;gap:16px;min-height:84px;border-radius:14px;padding:12px 18px;box-shadow:inset 0 0 0 2px #002d62;color:#001a3a}.th20 .big3>.p{background:#002d62;color:#fff;--ink:#fff}.th20 .big3>div:last-child{background:#ffe36e}
+.th20 .typ>div{display:flex;align-items:center;gap:14px;min-height:58px;border-bottom:1.6px solid var(--ln)}
+.th20 .foc0{box-shadow:inset 0 0 0 2px #002d62}.th20 .nav.v16 .tx{font-size:14px!important}.th20.welcome{--top:#c6d8ec;--on-top:#001a3a;--logo-a:#b3140a;--logo-b:#001a3a}
+.th20 .card-box .fx{white-space:normal}.th20 .card-box .ln1{flex-wrap:wrap}

@@ -1,0 +1,23 @@
+// The 20 versions a person can switch between. Each one lives in its own folder and is only loaded when it is chosen.
+export const VERSIONS = [
+  { id: '01', slug: '01-paper', name: 'Paper', note: 'Minimal. Black on white, thin rules, no boxes.', swatch: ['#ffffff', '#111111', '#d9d9d6'], load: () => import('./01-paper/index.js') },
+  { id: '02', slug: '02-swiss', name: 'Swiss Red', note: 'Poster grid. Red, black, white and very large type.', swatch: ['#e4002b', '#111111', '#ffffff'], load: () => import('./02-swiss/index.js') },
+  { id: '03', slug: '03-night', name: 'Night Shift', note: 'Dark. Warm black, one orange and large photos.', swatch: ['#14110e', '#ffa43a', '#2a241e'], load: () => import('./03-night/index.js') },
+  { id: '04', slug: '04-block', name: 'Block', note: 'Bold. Thick outlines, hard shadows, pink, yellow and blue.', swatch: ['#ff90c2', '#ffd83d', '#7cb7ff'], load: () => import('./04-block/index.js') },
+  { id: '05', slug: '05-pebble', name: 'Pebble', note: 'Soft. Round shapes in lavender, peach and mint.', swatch: ['#efeafd', '#5b45c9', '#ffd3b8'], load: () => import('./05-pebble/index.js') },
+  { id: '06', slug: '06-harbour', name: 'Harbour', note: 'Immersive. Full photos behind frosted glass, deep teal.', swatch: ['#0f4c52', '#e6f1f0', '#f7b267'], load: () => import('./06-harbour/index.js') },
+  { id: '07', slug: '07-broadsheet', name: 'Broadsheet', note: 'Editorial. Salmon newsprint, serif headlines, columns.', swatch: ['#fff1e5', '#8c1d40', '#0d5c63'], load: () => import('./07-broadsheet/index.js') },
+  { id: '08', slug: '08-cobalt', name: 'Cobalt', note: 'Map first. One strong blue in several shades.', swatch: ['#1f3fe0', '#dfe5ff', '#0b1a66'], load: () => import('./08-cobalt/index.js') },
+  { id: '09', slug: '09-signage', name: 'Signage', note: 'Road sign. Yellow and black, spaces on a departure board.', swatch: ['#ffcc00', '#141414', '#ffffff'], load: () => import('./09-signage/index.js') },
+  { id: '10', slug: '10-waybill', name: 'Waybill', note: 'Paperwork. Kraft paper, typewriter labels, tickets.', swatch: ['#e8d9bd', '#2b2118', '#c2410c'], load: () => import('./10-waybill/index.js') },
+  { id: '11', slug: '11-tonal', name: 'Tonal', note: 'Android feel. Tonal sage greens, rounded search, two columns.', swatch: ['#386a20', '#e7efdd', '#bcebcf'], load: () => import('./11-tonal/index.js') },
+  { id: '12', slug: '12-cupertino', name: 'Cupertino', note: 'iPhone feel. Grouped lists, large titles, system blue.', swatch: ['#f2f2f7', '#0064d2', '#ffffff'], load: () => import('./12-cupertino/index.js') },
+  { id: '13', slug: '13-chettinad', name: 'Chettinad', note: 'Local. Floor-tile maroon, mustard and teal, arched doors.', swatch: ['#7a1f2b', '#e0a526', '#0f5e5a'], load: () => import('./13-chettinad/index.js') },
+  { id: '14', slug: '14-quick', name: 'Quick', note: 'Fast compare. Type rail on the left, compact cards in green.', swatch: ['#0c6b3f', '#c8f16b', '#f1f7f0'], load: () => import('./14-quick/index.js') },
+  { id: '15', slug: '15-lilac', name: 'Lilac', note: 'Minimal. Pale lilac, plum text, search as one sentence.', swatch: ['#f6f2fb', '#4b2e6f', '#c9b6e4'], load: () => import('./15-lilac/index.js') },
+  { id: '16', slug: '16-seventies', name: 'Seventies', note: 'Retro. Brown, orange and mustard bands, round lettering.', swatch: ['#4a2618', '#e2692a', '#f0b13b'], load: () => import('./16-seventies/index.js') },
+  { id: '17', slug: '17-bento', name: 'Bento', note: 'Tiles. Calm colour blocks of different sizes.', swatch: ['#fbe3d6', '#dcebf7', '#1d2433'], load: () => import('./17-bento/index.js') },
+  { id: '18', slug: '18-gallery', name: 'Gallery', note: 'Premium. Aubergine and blush, tall photos, thin capitals.', swatch: ['#3b1f33', '#f3e4e0', '#b98a5e'], load: () => import('./18-gallery/index.js') },
+  { id: '19', slug: '19-pop', name: 'Pop', note: 'Playful. Magenta and tangerine, big rails like a food app.', swatch: ['#d1127a', '#ff9a3c', '#fff0f7'], load: () => import('./19-pop/index.js') },
+  { id: '20', slug: '20-clear', name: 'Clear', note: 'Easy to read. Larger text, very strong contrast, few choices.', swatch: ['#ffffff', '#002d62', '#ffe36e'], load: () => import('./20-clear/index.js') },
+]

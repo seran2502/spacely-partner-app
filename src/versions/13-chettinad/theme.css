@@ -1,0 +1,10 @@
+.th13{--bg:#fdf6e8;--card:#fffdf7;--sf:#f5e8cd;--sf2:#e6d3aa;--ln:#eadbbb;--ln2:#d8c49a;--ol:#93794c;--ink0:#3a1016;--t20:#69474a;--t30:#6f4f50;--fill:#7a1f2b;--on-fill:#fff6e4;--acc:#e0a526;--on-acc:#2e0b10;--acs:#f9e7bb;--on-acs:#3a1016;--hot:#b3283a;--er:#a3172b;--ers:#f7dcd6;--ok:#0f5e5a;--on-ok:#fff;
+  --top:#7a1f2b;--on-top:#fff6e4;--top2:#f0d9b8;--shade:58,16,22;--sbh:#fff6e4;--logo-a:#e0a526;--logo-b:#fff6e4;--fh:"Catamaran";--fb:"Catamaran";--kb:1.04;--kh:1.12;--w5:600;--w6:700;--hw:800;--hW:800;--hls:-.015em;--hlh:1.16;--blh:1.4;
+  --r-btn:8px;--r-inp:8px;--r-chip:8px;--r-badge:5px;--r-thumb:10px;--r-card:12px;--r-sheet:24px;--r-cbx:4px;--navbg:#fffdf7;--nav-on:#e0a526;--on-nav:#7a1f2b;--bars:#e6d3aa;--bar-on:#0f5e5a;--ind:#3a1016;--icon:#0f5e5a;--sel:#7a1f2b}
+.th13 .home{padding-top:0}.th13 .dor{padding-top:58px}.th13 .ttl{margin:6px 0 12px}.th13 .dor .ws{margin-bottom:20px;box-shadow:none!important}.th13 .tile{display:block}
+.th13 .arc{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px 12px;margin:22px 0}.th13 .arc i{width:100%;height:104px;border-radius:60px 60px 10px 10px;background:#0f5e5a;display:flex;align-items:flex-end;justify-content:center;padding-bottom:12px;box-shadow:inset 0 0 0 4px #fdf6e8,inset 0 0 0 5.5px #0f5e5a,0 0 0 1.5px #0f5e5a}
+.th13 .arc .kn0:nth-child(3n+2) i{background:#e0a526;box-shadow:inset 0 0 0 4px #fdf6e8,inset 0 0 0 5.5px #bd8413,0 0 0 1.5px #bd8413}.th13 .arc .kn0:nth-child(3n) i{background:#c96a5c;box-shadow:inset 0 0 0 4px #fdf6e8,inset 0 0 0 5.5px #7a1f2b,0 0 0 1.5px #7a1f2b}
+.th13 .vis0{background:#f9e7bb;border-radius:12px;padding:12px}.th13 .vis0 .dt{background:#7a1f2b;color:#fff6e4}
+.th13 .wt.b,.th13 .st16{border-radius:0;border-bottom:4px solid #e0a526}.th13 .big0 .z90{color:#7a1f2b;font-size:128px!important}.th13 .h1{font-size:32px!important}
+.th13 .card-box .pic{margin:8px 8px 0;border-radius:90px 90px 8px 8px;height:190px}.th13 .card-box .hc-t{left:50%;transform:translateX(-50%)}.th13 .card-box .hc-s{top:auto!important;bottom:6px}
+.th13.welcome{--top:#f5e8cd;--on-top:#3a1016;--logo-a:#a92c3b;--logo-b:#3a1016}

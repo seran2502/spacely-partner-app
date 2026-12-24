@@ -1,0 +1,10 @@
+.th03{--bg:#14110e;--card:#241f1a;--field:#1e1a16;--sf:#2a241e;--sf2:#3a322a;--ln:#352e27;--ln2:#4a4138;--ol:#8b7d6d;--ink0:#fbf3e8;--t20:#c9bcab;--t30:#b1a392;--fill:#ffa43a;--on-fill:#1a1206;--acc:#ffa43a;--on-acc:#1a1206;--acs:#4a3214;--on-acs:#ffe3bd;
+  --hot:#ff7350;--on-hot:#1a1206;--er:#ff8f7a;--ers:#46211a;--on-er:#1a0a06;--top:#241c14;--on-top:#fbf3e8;--top2:#d8c9b5;--shade:10,8,6;--sw:#4a4138;--land:#1e1a16;--knob:#fbf3e8;--sheet:#1e1a16;--panel:#14110e;
+  --fh:"Sofia Sans";--fb:"Sofia Sans";--kb:1.05;--kh:1.08;--hw:700;--hW:800;--hls:-.01em;--r-btn:26px;--r-inp:26px;--r-chip:20px;--r-badge:12px;--r-thumb:14px;--r-card:22px;--r-sheet:28px;--r-seg:26px;
+  --navbg:#2a241e;--nav-on:#ffa43a;--on-navon:#1a1206;--nav2:#d3c6b5;--bars:#5a4c3f;--sel:#ffa43a;--tag:#ffa43a;--on-tag:#1a1206;--logo-b:currentColor;--seg:#4a4138;--segln:#ffa43a;--ind:#fbf3e8}
+.th03 .rail{margin-top:14px}.th03 .rail .ch{gap:8px;background:var(--sf);box-shadow:none!important;height:44px!important;padding:0 16px}
+.th03 .big{margin-top:18px}.th03 .big .card{width:308px}.th03 .big .pic{height:396px}
+.th03 .vis0{margin-top:20px;background:var(--sf);border-radius:22px;padding:12px 14px 12px 12px}
+.th03 .btn.sec{background:var(--sf);box-shadow:none}.th03 .phone .badge.sb-er{color:#1a0a06}
+.th03 .sld0>div{box-shadow:none}
+.th03 .inp.fc{box-shadow:inset 0 0 0 2px #ffa43a!important}

@@ -1,0 +1,13 @@
+/* The versions running as an app: no drawn status bar or home bar, real scrolling, keyboard focus. */
+#v .phone,#vo .phone{position:absolute;left:0;top:-54px;width:393px;height:calc(100% + 54px + max(0px,22px - env(safe-area-inset-bottom,0px)));min-height:0}
+#v .phone>.scroll,#vo .phone>.scroll{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:none}
+#v .scroll::-webkit-scrollbar{display:none}
+#v :is(.hs,.slide,.sld0,.hm-fs,.tabs19,.k18){overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+#v :is(.hs,.slide,.sld0,.hm-fs,.tabs19,.k18)::-webkit-scrollbar{display:none}
+#v .sb,#v .home-ind,#vo .sb,#vo .home-ind{display:none}
+#v .phone,#v .tap{-webkit-tap-highlight-color:transparent}
+#v .tap,#v .btn,#v .nav>div,#v [role=switch],#v [role=checkbox],#v [role=radio]{cursor:pointer;user-select:none;-webkit-user-select:none}
+#v [role=textbox]{outline:none;cursor:text;min-width:20px}
+#v .btn:active,#v .tap:active{opacity:.82}
+#v :focus-visible:not([role=textbox]){outline:3px solid var(--ink0);outline-offset:2px;box-shadow:0 0 0 2px var(--bg)}
+#v .scroll>.home{min-height:100%}
