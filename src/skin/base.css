@@ -1,4 +1,4 @@
-/* What the 20 versions share: roles for colour and type, and the shared cards, dashboards, tab bars and
+/* What the 45 versions share: roles for colour and type, and the shared cards, dashboards, tab bars and
    welcome pages. A version sets the variables below in its own theme.css and adds its own rules after. */
 .phone{
   /* defaults; every version sets its own palette */
@@ -172,6 +172,7 @@
 .phone .chr0{padding:14px 0 0}.phone .sld0{display:flex;gap:12px;overflow:hidden;margin:0 calc(-1*var(--pad));padding:0 var(--pad)}.phone .sld0>div{width:178px;flex:none;border-radius:var(--r-card);background:var(--card);box-shadow:inset 0 0 0 max(1px,var(--bw)) var(--ln);padding:14px;display:flex;flex-direction:column;align-items:flex-start;gap:4px}.phone .sld0 .btn{margin-top:auto}.phone .sld0 .tx{min-width:0}
 
 /* ---- welcome and sign-in */
+.phone.wel-photo{isolation:isolate}.phone.wel-photo>.wp0{z-index:-1}
 .phone .wp0{position:absolute;left:0;right:0;top:0;height:600px;background:center/cover}
 .phone .wt0{position:absolute;left:20px;right:12px;top:128px}.phone .wt0 .tx{line-height:.98!important}
 .phone .wl0{position:absolute;left:14px;right:14px;top:112px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}.phone .wl0 i{height:176px;border-radius:var(--r-card);background:var(--sf2) center/cover}

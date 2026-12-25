@@ -17,9 +17,9 @@ The browser opens straight into the app. On phones it fills the screen; on table
 
 52 screens are included. Demo progress (logged-in state, saved spaces, enquiries, visits, listings) is kept in the browser's local storage. Log out to start again.
 
-## 20 versions
+## 45 versions
 
-The app can be shown in 20 different designs. They share the same screens, words and taps; colours, type, shapes, cards, navigation, home page and dashboard change.
+The app can be shown in 45 different designs. They share the same screens, words and taps; colours, type, shapes, cards, navigation, home page and dashboard change.
 
 Use the version button to switch: at the bottom right on a computer (the arrows go to the next or previous one), at the right edge on a phone. The open screen stays open. The choice is kept in the address and in the browser.
 
@@ -46,14 +46,41 @@ Use the version button to switch: at the bottom right on a computer (the arrows 
 | `?v=18` | Gallery | Premium. Aubergine and blush, tall photos, thin capitals. |
 | `?v=19` | Pop | Playful. Magenta and tangerine, big rails like a food app. |
 | `?v=20` | Clear | Easy to read. Larger text, very strong contrast, few choices. |
+| `?v=21` | Brutalist | News page. Bare links, black rules and very large type. |
+| `?v=22` | Neumorphic | Smart-home panel. Keys pressed in or raised from one grey. |
+| `?v=23` | Clay | Like a lesson. Soft modelled shapes, one step at a time. |
+| `?v=24` | Skeuomorphic | Truck dashboard. Real dials, metal and keys. |
+| `?v=25` | Futuristic | AI assistant. Search is a conversation. |
+| `?v=26` | Illustrated | Food delivery feel. Drawings and rows that slide. |
+| `?v=27` | Maximalist | Busy shop window. Patterns, uneven columns, side menu. |
+| `?v=28` | Retro-futuristic | Fifties TV. Starbursts and screen-shaped photos. |
+| `?v=29` | Bauhaus | Portfolio. Circle, square and triangle, full-page menu. |
+| `?v=30` | Memphis | Social feed. Squiggles, dots and confetti. |
+| `?v=31` | Organic | Fitness feel. Leaf shapes, rings, one calm column. |
+| `?v=32` | Gradient | Travel. A dawn sky, areas as places to go. |
+| `?v=33` | 3D | Logistics. A container yard and blocks you press. |
+| `?v=34` | Liquid Glass | Marketplace. Clear glass over full photos. |
+| `?v=35` | Spatial | Real estate. Dark windows floating over a map table. |
+| `?v=36` | Motion | Booking. Full-screen spaces, moving type, swipe to change. |
+| `?v=37` | Modular | Online tool. Equal blocks on one grid, tabs on top. |
+| `?v=38` | Corporate | Business software. Two columns, tables and a path. |
+| `?v=39` | Gamified | Game. A path with stops to complete. |
+| `?v=40` | Cyberpunk | Trading screen at night. Side menu, neon rents. |
+| `?v=41` | Data-driven | Analytics. Charts first, then a table to compare. |
+| `?v=42` | Human-centred | Health-care calm. People first, plain words, big targets. |
+| `?v=43` | Light | To-do app. Bright white, thin lines, lists. |
+| `?v=44` | Card Stack | Banking. Spaces as cards in a wallet. |
+| `?v=45` | Flat | Messaging. Solid colour, list beside the talk. |
 
 Add `switcher=0` to the address to hide the button, for example `?v=07&switcher=0`. `?v=07&screen=P-019` opens one screen.
+
+[docs/VERSIONS.md](docs/VERSIONS.md) shows which version uses each design style, layout, navigation type and category.
 
 ### Where it lives
 
 - `src/versions/NN-name/`: one folder per version. `theme.css` holds the colours, corner sizes, fonts and own rules; `index.js` holds the home page and says which kind of card, navigation, details page and dashboard it uses.
 - `src/versions/index.js`: the list in the switcher. A version is only downloaded when it is chosen.
-- `src/skin/`: what all versions share. `data/screens.json` has the screens without a style, `render.js` dresses them, `engine.js` runs them (taps, typing, going back), `parts.js` has the cards and dashboards.
+- `src/skin/`: what all versions share. `data/screens.json` has the screens without a style, `render.js` dresses them, `engine.js` runs them (taps, typing, going back), `parts.js` has the cards and dashboards, `navs.js` has the navigation patterns.
 - `src/hooks/useVersion.ts`, `src/components/VersionSwitcher.tsx`: the choice and the button.
 - `public/versions/`: fonts and photos.
 

@@ -14,7 +14,7 @@ body {
 body {
   background: #fff3ec;
 }
-/* The 20 versions: the desk around the phone is a darker shade of the screen itself. */
+/* The 45 versions: the desk around the phone is a darker shade of the screen itself. */
 :root:not([data-version='00']) body {
   background: color-mix(in srgb, var(--page, #fff3ec) 86%, #6b6b70);
 }

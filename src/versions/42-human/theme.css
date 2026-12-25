@@ -1,0 +1,7 @@
+.th42{--bg:#fbf9f7;--card:#fff;--sf:#f0f4f3;--sf2:#d8e3e1;--ln:#e6e9e6;--ln2:#d0d8d5;--ol:#70827f;--ct:13.5px;--ink0:#15302f;--t20:#475d5b;--t30:#4d6361;--fill:#14666b;--on-fill:#fff;--acc:#fbcbb7;--on-acc:#431a08;--acs:#fde8de;--on-acs:#431a08;--sel:#a8451d;--hot:#c03d2c;--er:#a92b1c;--ers:#fbe1dd;--ok:#d3eadd;--on-ok:#0f4028;
+  --top:#fde3d7;--on-top:#15302f;--top2:#54433b;--shade:21,48,47;--fh:"Rethink Sans";--fb:"Rethink Sans";--kb:1.07;--kh:1.06;--w5:500;--w6:700;--hw:700;--hW:700;--hls:-.02em;--blh:1.44;--logo-a:#c03d2c;--ot:#0f5a5f;
+  --r-btn:18px;--r-inp:16px;--r-chip:16px;--r-badge:9px;--r-thumb:18px;--r-card:24px;--r-sheet:32px;--r-cbx:7px;--navbg:#fff;--nav-on:#fbcbb7;--on-navon:#431a08;--bars:#b6d6d4;--isw:2.2}
+.th42 .btn{min-height:54px;height:auto!important}.th42 .btn.xs{min-height:44px}
+.th42 .ttl{font-size:36px!important;line-height:1.08!important;margin:16px 30px 20px 0}.th42 .prs{background:#fde3d7;border-radius:28px;padding:20px;margin-bottom:18px;--t2:#54433b}.th42 .prs .btn{margin-top:18px}.th42 .prs .row{align-items:flex-start}.th42 .fc0{width:62px;height:62px;border-radius:50%;background:#14666b;color:#fff;--ink:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.th42 .home .ws{height:58px}.th42 .st0{margin:28px 0 8px}.th42 .nds>div{display:flex;align-items:center;gap:16px;min-height:78px;border-bottom:1px solid var(--ln)}
+.th42 .card-photo .pic{height:230px}.th42 .card-photo .fx{white-space:normal}.th42 .foc0{background:#fde3d7;--t2:#54433b;border-radius:28px}.th42 .task0{min-height:84px}

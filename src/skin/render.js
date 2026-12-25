@@ -1,8 +1,9 @@
-// Draws one screen in one of the 20 versions.
+// Draws one screen in one of the versions.
 // A screen is neutral HTML from data/screens.*.json: colours, type and icons are roles, and photos cards,
 // the home page, the partner dashboard, icons and drawings are filled in here from the version.
 import art from './data/art.json'
 import { CARDS, DASH, WELCOME, midCard, mapCard } from './parts.js'
+import { navigate } from './navs.js'
 
 const MORE = new Set(['amb_bay', 'padi_ent', 'storage', 'units', 'amb_l', 'gui_l', 'shed_l', 'storage_l'])
 let base = '/'
@@ -101,10 +102,10 @@ function logo(h, partner) {
 
 const el = html => { const t = document.createElement('template'); t.innerHTML = html; return t.content }
 
-/** Returns the finished .phone element for a neutral screen. */
-export function draw(v, app, html) {
+/** Returns the finished .phone element for a neutral screen. place: { section, guest }, used by some navigation patterns. */
+export function draw(v, app, html, place = {}) {
   const root = el(html.replace(/rgba\(32, ?47, ?62,/g, 'rgba(var(--shade),').replace(/@@\/([\w-]+\.\w+)/g, (_, n) => asset(n)).replace(/(#fff|rgb\(255, ?255, ?255\)) (\d+)%/g, 'var(--bg) $2%')).firstElementChild
-  const p = v.parts, guest = root.dataset.home === '1', u = kit(v, { guest })
+  const p = v.parts, guest = root.dataset.home === '1' || !!place.guest, u = kit(v, { guest })
   if (p.grid && root.querySelector('.hm-ls [data-card=big]')) root.classList.add('grid2')
   root.classList.add('th' + v.id, 'nav-' + p.nav, 'det-' + p.detail, 'sect-' + (p.sect || 'line'), 'auth-' + p.auth, 'ico-' + v.art.icons, 'ill-' + v.art.ill)
   const each = (q, f) => root.querySelectorAll(q).forEach(f)
@@ -122,7 +123,7 @@ export function draw(v, app, html) {
   }
   if (root.classList.contains('TP') && root.querySelector(':scope>.panel.pBot .btn') && root.querySelector('[data-ill^=sc_welcome]')) {
     root.classList.add('welcome', 'wel-' + p.welcome)
-    root.querySelector('[data-ill^=sc_welcome]').outerHTML = WELCOME[p.welcome](u, app)
+    root.querySelector('[data-ill^=sc_welcome]').outerHTML = (v.welcome || WELCOME[p.welcome])(u, app)
   }
   if (root.classList.contains('TP') && root.querySelector(':scope>.panel.pTop')) root.classList.add('auth')
 
@@ -130,6 +131,7 @@ export function draw(v, app, html) {
     const d = e.dataset, more = e.innerHTML, o = { sv: !!d.sv, boost: !!d.boost }, s = u.space(d.k)
     e.outerHTML = d.card === 'big' ? CARDS[p.card](u, s, { ...o, more }) : d.card === 'mid' ? midCard(u, s, o) : mapCard(u, s)
   })
+  navigate(root, p.nav, u, app, { ...place, guest })
   each('[data-ni]', e => {
     const n = e.dataset.ni, on = e.parentElement.classList.contains('on')
     e.outerHTML = v.art.icons === 'flat' ? u.sym(n, 28) : u.ic(on && !v.art.navLine ? n + 'F' : n, 25)

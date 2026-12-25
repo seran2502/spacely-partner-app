@@ -1,0 +1,13 @@
+.th32{--dawn:linear-gradient(168deg,#a9d3f2 0%,#d6d3ee 34%,#ffc9c9 66%,#ffd9ae 100%);--sun:linear-gradient(100deg,#c23a63,#b5432a);
+  --bg:#fffaf6;--card:#fff;--sf:#fdefe6;--sf2:#f6dccd;--ln:#f3e2d7;--ln2:#e5cdbf;--ol:#8d7a86;--ct:13.5px;--ink0:#2b1d3f;--t20:#5b4c68;--t30:#635470;--fill:#b83a55;--on-fill:#fff;--acc:#ffd0b0;--on-acc:#46200c;--acs:#ffe8d8;--on-acs:#46200c;--sel:#b83a55;--hot:#c7304f;--er:#ad1f34;--ers:#ffdfe2;--ok:#24618c;--on-ok:#fff;
+  --top:#d6d3ee;--on-top:#2b1d3f;--top2:#45365a;--shade:43,29,63;--fh:"Plus Jakarta Sans";--fb:"Plus Jakarta Sans";--kb:.97;--w5:500;--w6:700;--hw:700;--hW:800;--hls:-.03em;--logo-a:#c7304f;--ot:#a22a47;
+  --r-btn:26px;--r-inp:18px;--r-chip:20px;--r-badge:10px;--r-thumb:16px;--r-card:26px;--r-sheet:32px;--navbg:#a9d3f2;--on-nav:#2b1d3f;--nav2:#45365a;--nav-on:#b83a55;--bars:linear-gradient(180deg,#f7a9a0,#a9d3f2);--bar-on:var(--sun);--ln-nav:0;--panel:#fffaf6}
+.th32 .fb.z12{font-size:12px!important}
+.th32 .btn.pri,.th32 .fab{background:var(--sun)!important}.th32 .TP,.th32.TP{background:var(--dawn)!important}.th32 .nav.v16{box-shadow:none}
+.th32 .home{padding-top:0}.th32 .dwn{padding-top:58px;padding-bottom:26px;background:var(--dawn);border-radius:0 0 34px 34px}.th32 .ttl{font-size:46px!important;line-height:1!important;margin:18px 0 20px}
+.th32 .trp{background:rgba(255,255,255,.94);border-radius:26px;padding:6px 16px 16px;box-shadow:0 14px 34px rgba(150,70,90,.18)}.th32 .trp>div{display:flex;align-items:center;gap:14px;min-height:66px;border-bottom:1px solid var(--ln)}.th32 .trp .btn{margin-top:14px}
+.th32 .vis0{background:var(--acs);border-radius:24px;padding:14px;margin-top:20px}.th32 .vis0 .dt{background:#fff;color:#2b1d3f}
+.th32 .dst{margin:0 0 20px;padding:0 20px}.th32 .dst>div{width:150px;height:206px;border-radius:26px;background:center/cover;display:flex;flex-direction:column;justify-content:flex-end;padding:14px;color:#fff;--ink:#fff}
+.th32 .chp{display:flex;flex-wrap:wrap;gap:8px}.th32 .chp span[data-go]{display:flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:22px;background:var(--sf)}
+.th32 .wt.b{border-radius:0 0 30px 30px}.th32 .wt.b.bgW{background:var(--bg)!important}.th32 .wt0 .tx{background:linear-gradient(120deg,#7d2a5c,#b5432a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.th32 .chr0 .b{border-radius:12px 12px 4px 4px!important}.th32 .sld0>div{box-shadow:none;background:var(--sf)}.th32 .sld0>div:nth-child(2){background:#dcebf7}

@@ -1,6 +1,7 @@
 // Runs the screens as an app: draws one screen, finds what a tap means, and keeps the way back.
 import { R, TABS, AUTO, FAQ } from './routes.js'
 import { draw, fit } from './render.js'
+import { TOP_NAVS } from './navs.js'
 import art from './data/art.json'
 
 const TAP = '.btn,.li,.ch,.lk,.ib,.ib18,.rd,.fab,.ws,.srch,.hm-s,.hm-f,.hm-c,.hm-l,.hl-x,.hl-b,.hl-g,.o,.vis0,.tk19,.ac19,.ut>div,.sgp span,.rr,.cd,.inp,.shx,.sys19>div,.sys19 .tx,.r,.sw,.cbx,.radio,.av,.lr16,.pin,.ac,.sq,.opt,.row,.nx18,.f1.col,.col.ctr,.ph,.photo'
@@ -31,7 +32,7 @@ export function startApp({ app, v, vo, version, screens, onScreen, openPartner, 
   function paint(id, anim = true) {
     clearTimeout(timer)
     if (anim) vo.replaceChildren(...v.childNodes)
-    const el = draw(V, app, screens[id][2])
+    const el = draw(V, app, screens[id][2], { section: screens[id][1], guest: st.guest || /^S-01[4-7]/.test(id) })
     v.replaceChildren(el)
     // the visit just asked for keeps the day and time that were chosen
     if (st.visit && /^S-04[34]$/.test(id)) rewrite(el, st.visit)
@@ -84,6 +85,8 @@ export function startApp({ app, v, vo, version, screens, onScreen, openPartner, 
       } else if (meaning(e, id) !== undefined && !e.querySelector('[role=button]')) button(e, label(e) ? '' : { back: 'Back', x: 'Close', msg: 'Chats', chat: 'Chats', phone: 'Call', dots: 'More', target: 'My location', locf: 'My location', bell: 'Notifications', share: 'Share', search: 'Search', heart: 'Save space' }[iconOf(e)] || (e.parentElement.nextElementSibling?.matches('[style*="repeat(7"]') ? (e.previousElementSibling ? 'Next month' : 'Previous month') : 'Open'))
     })
     el.querySelectorAll('.nav.v16>div').forEach(e => { button(e, ''); if (e.classList.contains('on')) e.setAttribute('aria-current', 'page') })
+    el.querySelectorAll('[data-menu]').forEach(e => button(e, e.dataset.menu === 'open' ? '' : 'Close menu'))
+    el.querySelector('[data-menu=open]')?.setAttribute('aria-expanded', 'false')
     if (top) [...el.children].forEach(c => { if (c !== top && !c.contains(top)) c.inert = !c.matches('.dim,.hm-dim') })
   }
   function button(e, name) {
@@ -91,6 +94,36 @@ export function startApp({ app, v, vo, version, screens, onScreen, openPartner, 
     e.tabIndex = 0
     e.classList.add('tap')
     if (name) e.setAttribute('aria-label', name)
+  }
+
+  // ---------- menus and swipes
+  const menuOpen = () => phone()?.classList.contains('menu-open')
+  function menu(open) {
+    const p = phone()
+    p.classList.toggle('menu-open', open)
+    p.querySelector('[data-menu=open]').setAttribute('aria-expanded', open)
+    ;[...p.children].forEach(c => { if (!c.matches('.nav')) c.inert = open })
+    p.querySelector(open ? '[data-menu=close]' : '[data-menu=open]').focus({ preventScroll: true })
+  }
+  let from = null
+  const onDown = ev => {
+    from = null
+    if (V.parts.nav !== 'swipe' || !phone()?.querySelector(':scope>.nav') || phone().querySelector('.dim,.sheet')) return
+    // rows that slide keep their own sideways drag
+    for (let e = ev.target; e && e !== v; e = e.parentElement) if (e.scrollWidth > e.clientWidth + 4 && /auto|scroll/.test(getComputedStyle(e).overflowX)) return
+    from = { x: ev.clientX, y: ev.clientY, id: ev.pointerId }
+  }
+  let swiped = 0
+  const onUp = ev => {
+    if (!from || from.id !== ev.pointerId) return
+    const dx = ev.clientX - from.x, dy = ev.clientY - from.y
+    from = null
+    if (Math.abs(dx) < 56 || Math.abs(dx) < Math.abs(dy) * 1.8) return
+    const tabs = [...phone().querySelectorAll('.nav.v16>div')], next = tabs[tabs.findIndex(t => t.classList.contains('on')) + (dx < 0 ? 1 : -1)]
+    if (!next) return
+    swiped = ev.timeStamp
+    shared(next)
+    if (!calm()) phone().animate([{ transform: `translateX(${dx < 0 ? 60 : -60}px)`, opacity: 0.4 }, { transform: 'none', opacity: 1 }], { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' })
   }
 
   // ---------- moving around
@@ -106,7 +139,7 @@ export function startApp({ app, v, vo, version, screens, onScreen, openPartner, 
   function say(text) {
     const p = phone()
     p.querySelectorAll('.tst').forEach(t => t.remove())
-    const bar = p.querySelector('.cta,.nav')
+    const bar = p.querySelector(TOP_NAVS.has(V.parts.nav) || V.parts.nav === 'rail' ? '.cta' : '.cta,.nav')
     p.insertAdjacentHTML('beforeend', `<div class="tst bgK cW tx z15 fb W5" role="status" style="bottom:${bar ? p.offsetHeight - bar.offsetTop + 12 : 56}px;padding:10px 16px!important"><span class="f1">${text}</span></div>`)
     const t = p.lastElementChild
     if (!calm()) t.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 160, easing: 'ease-out' })
@@ -261,14 +294,23 @@ export function startApp({ app, v, vo, version, screens, onScreen, openPartner, 
     for (let e = el; e && e !== v; e = e.parentElement) { const f = find(e); if (f !== undefined && act(f, e)) return true }
     return shared(el)
   }
-  const onClick = ev => { if (ev.target.closest('[role=textbox]')) return; if (tapped(ev.target)) ev.preventDefault() }
+  const onClick = ev => {
+    if (ev.target.closest('[role=textbox]')) return
+    if (ev.timeStamp - swiped < 60) return
+    const m = ev.target.closest('[data-menu]')
+    if (m || (menuOpen() && !ev.target.closest('.nav'))) { menu(m?.dataset.menu === 'open'); return }
+    if (tapped(ev.target)) ev.preventDefault()
+  }
   const onKey = ev => {
     if (ev.target.closest('[role=textbox]')) { if (ev.key === 'Enter' && !ev.target.closest('.ta')) { ev.preventDefault(); ev.target.blur() } return }
-    if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.matches('[tabindex]')) { ev.preventDefault(); tapped(ev.target) }
+    if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.matches('[tabindex]')) { ev.preventDefault(); if (ev.target.dataset.menu) menu(ev.target.dataset.menu === 'open'); else tapped(ev.target) }
+    if (ev.key === 'Escape' && menuOpen()) { ev.preventDefault(); menu(false); return }
     if (ev.key === 'Escape' && v.querySelector('.dim,.hm-dim')) { ev.preventDefault(); if (!back()) tab(home()) }
   }
   v.addEventListener('click', onClick)
   v.addEventListener('keydown', onKey)
+  v.addEventListener('pointerdown', onDown)
+  v.addEventListener('pointerup', onUp)
 
   if (start && screens[start]) { if (/^S-01[4-7]/.test(start)) st.guest = 1; stack = [start]; paint(start, false) }
   else { const first = app === 's' ? 'S-001' : 'P-001'; stack = [first]; paint(first, false); timer = setTimeout(() => !dead && tab(app === 's' ? 'S-002' : 'P-002'), 1300) }
@@ -278,7 +320,7 @@ export function startApp({ app, v, vo, version, screens, onScreen, openPartner, 
     /** Redraws the same screen in another version. */
     setVersion(next) { V = next; const y = phone()?.querySelector('.scroll')?.scrollTop || 0; paint(cur()); const s = phone().querySelector('.scroll'); if (s) s.scrollTop = y },
     reset() { tab(app === 's' ? 'S-002' : 'P-002') },
-    destroy() { dead = true; clearTimeout(timer); v.removeEventListener('click', onClick); v.removeEventListener('keydown', onKey); v.replaceChildren(); vo.replaceChildren() },
+    destroy() { dead = true; clearTimeout(timer); v.removeEventListener('click', onClick); v.removeEventListener('keydown', onKey); v.removeEventListener('pointerdown', onDown); v.removeEventListener('pointerup', onUp); v.replaceChildren(); vo.replaceChildren() },
     get current() { return cur() },
   }
   if (debug) window.__spacely = { ...api, go, tab, find, meaning, state: st, get current() { return cur() }, screens: Object.keys(screens) }
