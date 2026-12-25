@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { VERSIONS } from '../versions/index.js'
 
-/** The design the app had before the 20 versions. */
+/** The design the app had before the 45 versions. */
 export const ORIGINAL = '00'
 const KEY = 'spacely.version'
 const known = (id: string | null) => (id && (id === ORIGINAL || VERSIONS.some(v => v.id === id)) ? id : null)

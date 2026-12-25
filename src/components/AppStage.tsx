@@ -28,7 +28,7 @@ export function AppStage({ fit, version }: Props) {
   const screenRef = useRef<HTMLDivElement>(null)
   const outgoingRef = useRef<HTMLDivElement>(null)
   const engine = useRef<Engine | null>(null)
-  /** Set while one of the 20 versions runs; they can change place without a restart. */
+  /** Set while one of the 45 versions runs; they can change place without a restart. */
   const skin = useRef<SkinEngine | null>(null)
   const screen = useRef<string | undefined>(new URLSearchParams(location.search).get('screen') ?? undefined)
 
