@@ -55,7 +55,7 @@ export function kit(v, { guest = false } = {}) {
     ill: (n, W, H = W) => {
       if (v.art.ill === 'line') return `<span class="pict" style="width:${W}px;height:${H}px">${u.ic(PICT[n] ? n : ILL_LINE[n] || 'box', Math.min(W, H), Math.max(1, w * 24 / Math.min(W, H) * 1.1))}</span>`
       const [x, y, bw, bh] = art.bb[n], k = Math.min(W / bw, H / bh), r = a => a.toFixed(1)
-      return `<span class="pict" style="width:${W}px;height:${H}px"><img alt="" src="${drawing(v, n)}" style="position:absolute;max-width:none;left:${r((W - bw * k) / 2 - x * k)}px;top:${r(H - bh * k - y * k)}px;width:${r(200 * k)}px;height:${r(200 * k)}px"></span>`
+      return `<span class="pict" data-p="${n}" style="width:${W}px;height:${H}px"><img alt="" src="${drawing(v, n)}" style="position:absolute;max-width:none;left:${r((W - bw * k) / 2 - x * k)}px;top:${r(H - bh * k - y * k)}px;width:${r(200 * k)}px;height:${r(200 * k)}px"></span>`
     },
     /** Text in a type step: size, h = heading font, w = weight, c = colour role. */
     t: (text, z, { h = 0, w: wt = h ? 6 : 4, c = '', cls = '', tag = 'span', go = '' } = {}) =>

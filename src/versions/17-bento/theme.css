@@ -7,3 +7,10 @@
 .th17 .cx{background:#dceddb;padding:12px 8px;align-items:center}.th17 .c1{background:#fbe3d6;padding:12px}.th17 .vx{flex-direction:row;align-items:center;min-height:64px}.th17 .vx .vis0{width:100%}.th17 .vis0 .dt{background:#fff;color:#1d2433}
 .th17 .c2x{background:#dcebf7}.th17 .c3x{background:#e8e1f5}.th17 .c4x{background:#f8ecc4}.th17 .t0.w2{height:112px}.th17 .t0.w2 .pict{align-self:flex-end}
 .th17 .tile0.k1{background:#fbe3d6}.th17 .tile0.k2{background:#f8ecc4}.th17 .tile0.k3{background:#e8e1f5}.th17 .tile0.k4{background:#dcebf7}.th17 .tile0.k5{background:#dceddb}
+
+.th17 .mk{display:block;flex:none}.th17 .t0.w2 .mk{align-self:flex-end}.th17 .cx{justify-content:center;gap:8px}
+.th17 .i2{fill:var(--i2,#f9cdb1);stroke:none}.th17 .btn .i2{display:none}
+.th17 .ib18 i{right:10px;top:9px;width:10px;height:10px;box-shadow:0 0 0 2px var(--dotr,var(--bg))}.th17 .tk19 .ib18 i,.th17 .TP .ib18 i{--dotr:var(--top)}
+.th17 .mpx,.th17 .cx{height:112px}.th17 .mpx{min-height:112px}
+.th17 .sq>.mk~.tx,.th17 .sq.col>.a~.tx.z14{font-size:13px}
+.th17{--ct:13.5px}
