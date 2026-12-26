@@ -70,7 +70,7 @@ export function addWayBack(phone, id, title) {
         // spread-out rows: the two stay together on the left
         pair = document.createElement('div')
         pair.className = 'fl-pair'
-        if (!back.matches('.rd')) pair.style.gap = '0'
+        if (!back.matches('.rd,.float')) pair.style.gap = '0'
         back.replaceWith(pair)
         pair.append(back, home)
       } else back.after(home)
