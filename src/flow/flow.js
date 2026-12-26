@@ -187,6 +187,9 @@ export function addPhotos(phone, id, { space, url, seen, original }) {
 function gallery(phone, list, { space, url, seen, original }) {
   const big = [...phone.querySelectorAll('.photo,.ph')].find(e => e.offsetHeight >= 200)
   if (!big) return
+  // the way out of the photos is the same Back arrow as on every other page
+  const close = [...phone.querySelectorAll('.ib,.ib18,.rd')].find(e => isBack(e))
+  if (close) close.innerHTML = svg(BACK, close.querySelector('svg')?.getAttribute('width') || 22)
   const small = [...phone.querySelectorAll('.thumb,.ph')].filter(e => e !== big)
   const strip = small[0]?.parentElement
   const looks = small.map(e => ({ c: e.className, s: e.style.cssText }))
