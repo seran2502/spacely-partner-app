@@ -24,6 +24,12 @@ export interface EngineOptions {
   debug?: boolean
 }
 
+/** Where the person is and how they got there. Handed over when another design takes over. */
+export interface Trail {
+  stack: string[]
+  state: Record<string, unknown>
+}
+
 export interface Engine {
   /** Goes back one screen. Returns false when there is nowhere to go back to. */
   back(): boolean
@@ -33,4 +39,5 @@ export interface Engine {
   reset(): void
   destroy(): void
   readonly current: string
+  readonly trail: Trail
 }

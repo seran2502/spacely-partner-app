@@ -1,8 +1,10 @@
 // Runs the screens as an app: draws one screen, finds what a tap means, and keeps the way back.
 import { R, TABS, AUTO, FAQ } from './routes.js'
-import { draw, fit } from './render.js'
+import { draw, fit, asset } from './render.js'
 import { TOP_NAVS } from './navs.js'
 import art from './data/art.json'
+import { push, beforeLogin, spaceAt, toSpace, carry, signedOut, addWayBack, addPhotos, galleryOf, flowTap } from '../flow/flow.js'
+import { forSpace, isSpacePage, nameOf, PAGE_OF } from '../flow/spaces.js'
 
 const TAP = '.btn,.li,.ch,.lk,.ib,.ib18,.rd,.fab,.ws,.srch,.hm-s,.hm-f,.hm-c,.hm-l,.hl-x,.hl-b,.hl-g,.o,.vis0,.tk19,.ac19,.ut>div,.sgp span,.rr,.cd,.inp,.shx,.sys19>div,.sys19 .tx,.r,.sw,.cbx,.radio,.av,.lr16,.pin,.ac,.sq,.opt,.row,.nx18,.f1.col,.col.ctr,.ph,.photo'
 const norm = s => (s || '').replace(/\s+/g, ' ').trim()
@@ -17,12 +19,32 @@ const iconOf = e => {
   return SHAPES.find(([, d]) => html.includes(d))?.[0] || ''
 }
 
-export function startApp({ app, v, vo, version, screens, onScreen, openPartner, start, debug }) {
+const BADGE = /<span class="badge [^>]*>(?:(?!<\/i>).)*<\/i>[^<]*<\/span>/s
+/** Adds the pages of the two spaces that were only cards, and the photo viewer of the Partner app. */
+function withSpaces(screens, app) {
+  if (app !== 's') return screens
+  const [, group, html] = screens['S-027'], trust = screens['S-027R'][2].match(/<span[^>]*>Verified<\/span><span[^>]*>[^<]*<\/span>/)?.[0]
+  const page = k => {
+    let h = forSpace(html, k).replace(`data-k="${k}"`, 'data-k="amb"')
+    // not free yet: the calendar badge of the other space that is free later
+    const later = screens['S-027G'][2].match(BADGE)?.[0]
+    if (k === 'mad' && later) h = h.replace(BADGE, later.replace(/From 1(&nbsp;| )Jan 2027/, 'From 15&nbsp;Jan'))
+    if (k === 'mad' && trust) h = h.replace(/<span[^>]*>Phone and email verified<\/span><span[^>]*>Property papers are not verified\.<\/span>/, trust)
+    return [`Space details, ${nameOf(k)}`, group, h]
+  }
+  return { ...screens, 'S-027M': page('mad'), 'S-027C': page('bay') }
+}
+
+export function startApp({ app, v, vo, version, screens: drawn, onScreen, openPartner, start, trail, debug }) {
   let V = version
-  const st = { guest: 0, first: 0, flow: '' }
+  const screens = withSpaces(drawn, app)
+  const st = { guest: 0, first: 0, flow: '', want: '', ...trail?.state }
+  /** The space the open screen is about, and the photo last looked at of each. */
+  let space = ''
+  const seen = {}
   const typed = {}
   const saved = new Set(art.saved)
-  let stack = [], timer = 0, dead = false
+  let stack = [], timer = 0, tick = 0, dead = false
   const cur = () => stack[stack.length - 1]
   const phone = () => v.querySelector('.phone')
   const home = () => TABS[app].Home(st)
@@ -32,19 +54,36 @@ export function startApp({ app, v, vo, version, screens, onScreen, openPartner, 
   function paint(id, anim = true) {
     clearTimeout(timer)
     if (anim) vo.replaceChildren(...v.childNodes)
-    const el = draw(V, app, screens[id][2], { section: screens[id][1], guest: st.guest || /^S-01[4-7]/.test(id) })
+    space = spaceAt(id, space)
+    const el = draw(V, app, htmlOf(id), { section: screens[id][1], guest: st.guest || /^S-01[4-7]/.test(id) })
     v.replaceChildren(el)
     // the visit just asked for keeps the day and time that were chosen
     if (st.visit && /^S-04[34]$/.test(id)) rewrite(el, st.visit)
     fit(el)
+    addPhotos(el, id, { space: space || 'amb', url: n => `url(${asset(n + '.webp')})`, seen })
+    addWayBack(el, id, isSpacePage(id) ? nameOf(space) : '')
     prepare(id, el)
     if (anim && !calm()) {
       v.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 150, easing: 'ease-out' })
       vo.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 150, fill: 'forwards' }).onfinish = () => vo.replaceChildren()
     } else vo.replaceChildren()
+    if (/^(S-007|P-006)$/.test(id)) countDown([...el.querySelectorAll('.row')].find(r => /^New code in/.test(label(r))))
     const a = AUTO[id]
     if (a) timer = setTimeout(() => act(a.to), a.after)
     onScreen?.(id)
+  }
+
+  /** The screen for the chosen space. Log in, share and report keep that space's own page behind them. */
+  function htmlOf(id) {
+    const own = screens[id][2]
+    if (!space || space === 'amb') return own
+    if (!/^S-(017|029|031)$/.test(id)) return isSpacePage(id) ? own : forSpace(own, space)
+    const page = document.createElement('template'), top = document.createElement('template')
+    page.innerHTML = screens[PAGE_OF[space]][2]
+    top.innerHTML = own
+    const phone = top.content.firstElementChild
+    for (const part of ['.scroll', '.cta']) phone.querySelector(`:scope>${part}`)?.replaceWith(page.content.querySelector(part))
+    return forSpace(phone.outerHTML, space)
   }
 
   // Names and roles for keyboard and screen reader, and fields that can be typed in.
@@ -55,8 +94,8 @@ export function startApp({ app, v, vo, version, screens, onScreen, openPartner, 
       button(h, on ? 'Remove from saved' : 'Save space')
       h.setAttribute('aria-pressed', on)
     })
-    el.querySelectorAll('.inp').forEach((f, i) => {
-      const box = f.matches('.ta') ? f : f.querySelector(':scope>.f1')
+    el.querySelectorAll('.inp,.srch').forEach((f, i) => {
+      const box = f.matches('.ta') ? f : f.querySelector(':scope>.f1,:scope>.ph')
       if (!box || find(f, id) !== undefined) return
       box.contentEditable = 'plaintext-only'
       if (box.contentEditable !== 'plaintext-only') box.contentEditable = 'true'
@@ -68,6 +107,7 @@ export function startApp({ app, v, vo, version, screens, onScreen, openPartner, 
       box.addEventListener('input', () => { typed[key] = box.textContent })
       box.addEventListener('focus', () => f.classList.add('fc'))
       box.addEventListener('blur', () => f.classList.remove('fc'))
+      if (box.matches('.ph')) hint(box, f, id)
     })
     const top = el.querySelector('.sheet,.dlg,.hm-sh,.sys19')
     el.querySelectorAll(`[data-go],${TAP}`).forEach(e => {
@@ -84,10 +124,24 @@ export function startApp({ app, v, vo, version, screens, onScreen, openPartner, 
         if (name && find(e, id)) button(name, '')
       } else if (meaning(e, id) !== undefined && !e.querySelector('[role=button]')) button(e, label(e) ? '' : { back: 'Back', x: 'Close', msg: 'Chats', chat: 'Chats', phone: 'Call', dots: 'More', target: 'My location', locf: 'My location', bell: 'Notifications', share: 'Share', search: 'Search', heart: 'Save space' }[iconOf(e)] || (e.parentElement.nextElementSibling?.matches('[style*="repeat(7"]') ? (e.previousElementSibling ? 'Next month' : 'Previous month') : 'Open'))
     })
+    if (/^P-03[78]$/.test(id)) el.querySelectorAll('.ph>span.cW').forEach(e => button(e, 'Remove photo'))
     el.querySelectorAll('.nav.v16>div').forEach(e => { button(e, ''); if (e.classList.contains('on')) e.setAttribute('aria-current', 'page') })
     el.querySelectorAll('[data-menu]').forEach(e => button(e, e.dataset.menu === 'open' ? '' : 'Close menu'))
     el.querySelector('[data-menu=open]')?.setAttribute('aria-expanded', 'false')
     if (top) [...el.children].forEach(c => { if (c !== top && !c.contains(top)) c.inert = !c.matches('.dim,.hm-dim') })
+  }
+  /** A field that shows a hint until something is typed. A search field also narrows the list below it. */
+  function hint(box, field, id) {
+    const words = box.textContent
+    box.style.flex = '1'
+    box.setAttribute('aria-label', words)
+    box.addEventListener('focus', () => { if (box.textContent === words) box.textContent = '' })
+    box.addEventListener('blur', () => { if (!label(box)) box.textContent = words })
+    if (!field.matches('.srch')) return
+    box.addEventListener('input', () => {
+      const want = label(box).toLowerCase()
+      phone().querySelectorAll('.scroll .li,.scroll .row').forEach(r => { if (!r.contains(field) && find(r, id)) r.style.display = norm(r.textContent).toLowerCase().includes(want) ? '' : 'none' })
+    })
   }
   function button(e, name) {
     e.setAttribute('role', 'button')
@@ -127,14 +181,22 @@ export function startApp({ app, v, vo, version, screens, onScreen, openPartner, 
   }
 
   // ---------- moving around
-  function go(id, replace) { if (replace) stack.pop(); stack.push(id); paint(id) }
+  function go(id, replace) { if (replace) stack.pop(); push(stack, id); paint(id) }
   function back() { if (stack.length < 2) return false; stack.pop(); paint(cur()); return true }
-  function tab(id) { stack = [id]; paint(id) }
+  /** Back from the phone or the browser: from another tab to Home first, then out of the app. */
+  function leave() { if (back()) return true; if (signedOut(cur()) || cur() === home()) return false; tab(home()); return true }
+  function tab(id) { stack = [id]; space = ''; paint(id) }
   function login(then) {
     st.guest = 0; st.flow = ''
-    const wait = app === 's' ? 'S-069' : 'P-085'
+    const wait = app === 's' ? 'S-069' : 'P-085', kept = beforeLogin(stack), want = st.want
+    st.want = ''
     stack = [wait]; paint(wait)
-    timer = setTimeout(() => { tab(home()); if (then) go(then) }, 650)
+    timer = setTimeout(() => {
+      tab(home())
+      // a guest who had to log in goes on with the space they had chosen
+      if (kept) { stack = kept; kept.forEach(id => { space = spaceAt(id, space) }); if (want) go(want); else paint(cur()) }
+      if (then) go(then)
+    }, 650)
   }
   function say(text) {
     const p = phone()
@@ -146,11 +208,13 @@ export function startApp({ app, v, vo, version, screens, onScreen, openPartner, 
     setTimeout(() => t.remove(), 2600)
   }
   function act(t, el) {
-    if (typeof t === 'function') t = t(st, el)
+    if (typeof t === 'function') { st.want = ''; t = t(st, el) }
     if (t === null || t === undefined) return false
     if (t === 'done') return true
     if (t === '<') { if (!back()) tab(home()); return true }
     if (t === 'home') { tab(home()); return true }
+    if (t === 'space') { paint(toSpace(stack, space)); return true }
+    if (t === 'newcode') { countDown(el.closest('.row')); say('We sent a new code.'); return true }
     if (t === 'read') { v.querySelectorAll('.scroll i.bgH').forEach(d => d.remove()); el.style.visibility = 'hidden'; return true }
     if (t === 'faq') return faq(el)
     if (typeof t === 'string') { go(t); return true }
@@ -183,7 +247,7 @@ export function startApp({ app, v, vo, version, screens, onScreen, openPartner, 
     const map = R[id]
     if (!map || !e.matches(TAP)) return undefined
     const text = label(e)
-    if (e.matches('.ib,.ib18,.rd') && map['@' + iconOf(e)] !== undefined) return map['@' + iconOf(e)]
+    if ((e.matches('.ib,.ib18,.rd') || (e.matches('.hl-g') && !text)) && map['@' + iconOf(e)] !== undefined) return map['@' + iconOf(e)]
     if (text.length < 190) {
       if (map[text] !== undefined) return map[text]
       for (const k in map) if (k[0] === '.' && e.matches(k)) return map[k]
@@ -253,7 +317,7 @@ export function startApp({ app, v, vo, version, screens, onScreen, openPartner, 
   function shared(el) {
     const heart = el.closest('[data-save]')
     if (heart) {
-      if (st.guest) { go('S-017'); return true }
+      if (st.guest) { st.want = ''; go('S-017'); return true }
       const k = heart.dataset.save, on = !saved.has(k)
       on ? saved.add(k) : saved.delete(k)
       v.querySelectorAll(`[data-save="${k}"]`).forEach(h => { h.firstElementChild.classList.toggle('on', on); h.setAttribute('aria-pressed', on) })
@@ -267,7 +331,7 @@ export function startApp({ app, v, vo, version, screens, onScreen, openPartner, 
       const i = iconOf(ib)
       if (i === 'back' || i === 'x') { if (!back()) tab(home()); return true }
       if (ib.closest('.cd,.sheet') && ib.parentElement.nextElementSibling?.matches('[style*="repeat(7"]')) { say('Only December 2026 is in this sample.'); return true }
-      if (i === 'heart') { if (st.guest) go('S-017'); else { const on = ib.classList.toggle('cH'); ib.querySelector('svg').setAttribute('fill', on ? 'currentColor' : 'none'); say(on ? 'Saved. Find it in Activity.' : 'Removed from saved.') } return true }
+      if (i === 'heart') { if (st.guest) { st.want = ''; go('S-017') } else { const on = ib.classList.toggle('cH'); ib.querySelector('svg').setAttribute('fill', on ? 'currentColor' : 'none'); say(on ? 'Saved. Find it in Activity.' : 'Removed from saved.') } return true }
     }
     if (el.closest('.dim,.hm-dim')) { if (!back()) tab(home()); return true }
     const mark = el.closest('.sw,.cbx') || el.closest('.li,.row')?.querySelector('.sw,.cbx')
@@ -284,12 +348,44 @@ export function startApp({ app, v, vo, version, screens, onScreen, openPartner, 
         return true
       }
     }
+    const cross = el.closest('.ph>span.cW')
+    if (cross && /^P-03[78]$/.test(cur())) return removePhoto(cross.parentElement)
     if (day(el)) return true
     const c = el.closest('.ch,.sgp span,.r') || [el, el.parentElement, el.parentElement?.parentElement, el.parentElement?.parentElement?.parentElement].find(e => e?.matches?.('.sq,.opt,.col.ctr') && group(e))
     if (c && choose(c)) { retitle(); return true }
     return false
   }
+  /** Takes a photo out of the listing. When it was the cover, the next one becomes the cover. */
+  function removePhoto(photo) {
+    const next = photo.parentElement.querySelector(':scope>div>.ph.sq')
+    if (next && !photo.parentElement.style.display) { photo.style.backgroundImage = next.style.backgroundImage; next.remove() } else photo.remove()
+    const count = [...v.querySelectorAll('.tx')].find(e => /^\d+ of 12 photos$/.test(label(e)))
+    if (count) count.textContent = count.textContent.replace(/^\d+/, n => n - 1)
+    say('Photo removed.')
+    return true
+  }
+  /** "New code in 0:24" counts down, then becomes a button. */
+  function countDown(row) {
+    const text = row?.firstElementChild
+    if (!text) return
+    clearInterval(tick)
+    let left = 24
+    const face = () => { text.className = 'c2 tx z15 fb W4 ml'; text.removeAttribute('role'); text.removeAttribute('tabindex'); text.innerHTML = `New code in <b class="ink cI tx z15 fb W6">0:${String(left).padStart(2, '0')}</b>` }
+    face()
+    tick = setInterval(() => {
+      if (!text.isConnected) return clearInterval(tick)
+      if (--left > 0) return face()
+      clearInterval(tick)
+      text.className = 'lk tx z15 fb W6'
+      text.textContent = 'Send a new code'
+      button(text, '')
+    }, 1000)
+  }
   function tapped(el) {
+    const f = flowTap(el)
+    if (f === 'home') { tab(home()); return true }
+    if (f === 'back') { if (!back()) tab(home()); return true }
+    if (f === 'photos') { go(galleryOf(app)); return true }
     if (el.closest('.sgp span,.sw,.cbx,.radio,[data-save]') && !R[cur()]?.[label(el)]) return shared(el)
     for (let e = el; e && e !== v; e = e.parentElement) { const f = find(e); if (f !== undefined && act(f, e)) return true }
     return shared(el)
@@ -312,17 +408,20 @@ export function startApp({ app, v, vo, version, screens, onScreen, openPartner, 
   v.addEventListener('pointerdown', onDown)
   v.addEventListener('pointerup', onUp)
 
-  if (start && screens[start]) { if (/^S-01[4-7]/.test(start)) st.guest = 1; stack = [start]; paint(start, false) }
+  const way = carry(trail?.stack, id => !!screens[id])
+  if (trail && way.length) { stack = way; way.forEach(id => { space = spaceAt(id, space) }); paint(cur(), false) }
+  else if (start && screens[start]) { if (/^S-01[4-7]/.test(start)) st.guest = 1; stack = [start]; paint(start, false) }
   else { const first = app === 's' ? 'S-001' : 'P-001'; stack = [first]; paint(first, false); timer = setTimeout(() => !dead && tab(app === 's' ? 'S-002' : 'P-002'), 1300) }
   const api = {
-    back,
+    back: leave,
     setHeight() { const p = phone(); if (p) fit(p) },
     /** Redraws the same screen in another version. */
     setVersion(next) { V = next; const y = phone()?.querySelector('.scroll')?.scrollTop || 0; paint(cur()); const s = phone().querySelector('.scroll'); if (s) s.scrollTop = y },
     reset() { tab(app === 's' ? 'S-002' : 'P-002') },
-    destroy() { dead = true; clearTimeout(timer); v.removeEventListener('click', onClick); v.removeEventListener('keydown', onKey); v.removeEventListener('pointerdown', onDown); v.removeEventListener('pointerup', onUp); v.replaceChildren(); vo.replaceChildren() },
+    destroy() { dead = true; clearTimeout(timer); clearInterval(tick); v.removeEventListener('click', onClick); v.removeEventListener('keydown', onKey); v.removeEventListener('pointerdown', onDown); v.removeEventListener('pointerup', onUp); v.replaceChildren(); vo.replaceChildren() },
     get current() { return cur() },
+    get trail() { return { stack: [...stack], state: { guest: st.guest, first: st.first, flow: st.flow } } },
   }
-  if (debug) window.__spacely = { ...api, go, tab, find, meaning, state: st, get current() { return cur() }, screens: Object.keys(screens) }
+  if (debug) window.__spacely = { ...api, pop: back, go, tab, find, meaning, state: st, get current() { return cur() }, get stack() { return [...stack] }, screens: Object.keys(screens) }
   return api
 }
