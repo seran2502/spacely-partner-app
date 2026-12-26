@@ -9,7 +9,7 @@ const MORE = new Set(['amb_bay', 'padi_ent', 'storage', 'units', 'amb_l', 'gui_l
 let base = '/'
 /** Folder that holds kit/ and versions/. */
 export const setAssetBase = b => { base = b }
-const asset = n => `${base}${MORE.has(n.replace('.webp', '')) ? 'versions/photos' : 'kit'}/${n}`
+export const asset = n => `${base}${MORE.has(n.replace('.webp', '')) ? 'versions/photos' : 'kit'}/${n}`
 
 // Line pictograms for the versions without coloured drawings (24 grid).
 const PICT = {
@@ -67,7 +67,7 @@ export function kit(v, { guest = false } = {}) {
         ...s, k, size: s.sz.toLocaleString('en-IN'), away: s.km + ' away', near: s.km,
         free: s.av[1] === 'Available now' ? 'Free now' : s.av[1].replace('From', 'Free from'),
         per: '₹' + (Math.abs(per - Math.round(per)) < 0.05 ? Math.round(per) : per.toFixed(1)) + ' per sq.&nbsp;ft.',
-        photo: u.photo(art.photo[k] || s.ph), go: { gui: 'S-027G', red: 'S-027R' }[k] || 'S-027',
+        photo: u.photo(art.photo[k] || s.ph), go: { gui: 'S-027G', red: 'S-027R', mad: 'S-027M', bay: 'S-027C' }[k] || 'S-027',
       }
     },
     heart: (on, s = 22) => `<svg class="hrt0 ${on ? 'on' : ''}" width="${s}" height="${s}" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.300l-7.600-7.500a4.950 4.950 0 0 1 7-7l.6.6.6-.6a4.950 4.950 0 0 1 7 7z"/></svg>`,

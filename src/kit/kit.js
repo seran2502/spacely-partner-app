@@ -1,6 +1,8 @@
 // Spacely Phase 1B screen kit. Generated from the approved preview kit; edit the kit, then regenerate.
 // @ts-nocheck
 window.__logo="<svg class=\"lg\" width=\"__W__\" height=\"__H__\" viewBox=\"0 0 824 182\" style=\"display:block;overflow:visible\"><g class=\"mk\"><path d=\"M62 22H147L85 114H0Z\" fill=\"#FF5B37\" class=\"ma\"/><path d=\"M127 67H192L130 158.500H42L66 123H89Z\" fill=\"#0D1116\" class=\"mb\"/></g><path class=\"lt\" fill=\"#0D1116\" d=\"M246 112.6H271.5Q272.1 118 275.3 120.9Q278.5 123.8 283.7 123.8Q289.1 123.8 292.1 121.3Q295.2 118.9 295.2 114.5Q295.2 110.9 292.8 108.5Q290.3 106.1 286.7 104.6Q283.2 103 276.6 101.1Q267 98.1 261 95.2Q255 92.2 250.6 86.5Q246.3 80.7 246.3 71.5Q246.3 57.7 256.2 49.9Q266.2 42.2 282.2 42.2Q298.4 42.2 308.4 49.9Q318.4 57.7 319.1 71.6H293.1Q292.8 66.8 289.6 64.1Q286.4 61.4 281.3 61.4Q277 61.4 274.3 63.7Q271.7 66 271.7 70.3Q271.7 75.1 276.1 77.8Q280.6 80.4 290.2 83.5Q299.7 86.7 305.7 89.7Q311.6 92.6 316 98.2Q320.3 103.9 320.3 112.7Q320.3 121.1 316 128Q311.8 134.8 303.6 138.9Q295.5 143 284.4 143Q273.6 143 265.1 139.5Q256.5 136 251.4 129.1Q246.3 122.2 246 112.6Z\"/><path class=\"lt\" fill=\"#0D1116\" d=\"M383.1 62.6Q392.8 62.6 400.7 67.5Q408.5 72.4 413.1 81.6Q417.6 90.7 417.6 102.7Q417.6 114.8 413.1 124Q408.5 133.2 400.7 138.1Q392.8 143.1 383.1 143.1Q375 143.1 368.8 139.8Q362.5 136.4 359 131.1V179.3H335V63.8H359V74.8Q362.5 69.4 368.7 66Q374.9 62.6 383.1 62.6ZM376 83.5Q368.8 83.5 363.9 88.7Q358.9 93.9 358.9 102.9Q358.9 111.9 363.9 117Q368.8 122.2 376 122.2Q383.1 122.2 388.2 117Q393.2 111.7 393.2 102.7Q393.2 93.8 388.3 88.6Q383.3 83.5 376 83.5Z\"/><path class=\"lt\" fill=\"#0D1116\" d=\"M460 62.6Q468.3 62.6 474.5 66Q480.7 69.4 484.1 74.8V63.8H508.1V142H484.1V130.9Q480.6 136.4 474.4 139.8Q468.1 143.1 459.9 143.1Q450.3 143.1 442.5 138.1Q434.6 133.2 430.1 124Q425.5 114.8 425.5 102.7Q425.5 90.7 430.1 81.6Q434.6 72.4 442.5 67.5Q450.3 62.6 460 62.6ZM467 83.5Q459.9 83.5 454.9 88.6Q449.9 93.8 449.9 102.7Q449.9 111.7 454.9 117Q459.9 122.2 467 122.2Q474.2 122.2 479.1 117Q484.1 111.9 484.1 102.9Q484.1 93.9 479.1 88.7Q474.2 83.5 467 83.5Z\"/><path class=\"lt\" fill=\"#0D1116\" d=\"M560 62.6Q574.7 62.6 584.6 70.3Q594.5 78.1 597.6 92.1H572Q568.8 83.1 559.6 83.1Q553 83.1 549 88.2Q545.1 93.3 545.1 102.9Q545.1 112.4 549 117.5Q553 122.6 559.6 122.6Q568.8 122.6 572 113.7H597.6Q594.5 127.4 584.5 135.3Q574.6 143.1 560 143.1Q548.5 143.1 539.6 138.2Q530.7 133.3 525.7 124.2Q520.7 115.1 520.7 102.9Q520.7 90.7 525.7 81.6Q530.7 72.4 539.6 67.5Q548.5 62.6 560 62.6Z\"/><path class=\"lt\" fill=\"#0D1116\" d=\"M683.7 108.6H629.4Q630 115.9 634.1 119.8Q638.2 123.6 644.3 123.6Q653.2 123.6 656.7 116.1H682.3Q680.3 123.8 675.2 129.9Q670.1 136.1 662.3 139.6Q654.6 143.1 645.1 143.1Q633.6 143.1 624.6 138.2Q615.6 133.3 610.6 124.2Q605.6 115.1 605.6 102.9Q605.6 90.7 610.5 81.6Q615.5 72.4 624.5 67.5Q633.5 62.6 645.1 62.6Q656.5 62.6 665.3 67.4Q674.1 72.2 679.1 81Q684.1 89.8 684.1 101.6Q684.1 105 683.7 108.6ZM659.5 95.3Q659.5 89.1 655.3 85.5Q651.1 81.8 644.8 81.8Q638.8 81.8 634.6 85.3Q630.5 88.9 629.5 95.3Z\"/><path class=\"lt\" fill=\"#0D1116\" d=\"M720.7 38.2V142H696.7V38.2Z\"/><path class=\"lt\" fill=\"#0D1116\" d=\"M818 63.8 768.9 179.2H743.1L761.1 139.3L729.2 63.8H756L774.1 112.7L792.1 63.8Z\"/></svg>";window.__mark="<g class=\"mk\"><path d=\"M62 22H147L85 114H0Z\" fill=\"#FF5B37\" class=\"ma\"/><path d=\"M127 67H192L130 158.500H42L66 123H89Z\" fill=\"#0D1116\" class=\"mb\"/></g>";
+import { push, beforeLogin, spaceAt, toSpace, carry, signedOut, addWayBack, addPhotos, galleryOf, flowTap } from '../flow/flow.js'
+import { forSpace, isSpacePage, nameOf, PAGE_OF } from '../flow/spaces.js'
 // ---- lib.js
 // Spacely refined preview kit (Phase 1, isolated; not app code)
 const P = {
@@ -490,7 +492,7 @@ SC.s_noresults=()=>page({padTop:54,body:`<div style="position:absolute;top:54px;
  <div class="content" style="padding-top:132px">${empty('search','No spaces match yet','No space in Perungudi is 5,000 sq. ft. or more for up to ₹15,000. Try a bigger budget or a nearby area.','Clear filters','Search all of Chennai')}</div>`});
 SC.s_gallery=()=>`<div class="phone" style="background:#0D1116;color:#fff">${sb(true)}<div class="row sp" style="position:absolute;top:58px;left:10px;right:10px;z-index:5"><div class="ib" style="color:#fff">${I('x')}</div><span class="b6" style="font-size:15px">2 / 5</span><div class="ib" style="color:#fff">${I('share',20)}</div></div>
  <div class="photo" style="position:absolute;left:0;right:0;top:230px;height:300px;background-image:${img('dock')}"></div>
- <div style="position:absolute;left:20px;right:20px;top:548px" class="col g4"><span class="b6">Loading dock</span><span style="font-size:14px;color:#5F5C57">Ambattur Warehouse · Sample photo</span></div>
+ <div style="position:absolute;left:20px;right:20px;top:548px" class="col g4"><span class="b6">Loading dock</span><span style="font-size:14px;color:#BDB9B2">Ambattur Warehouse · Sample photo</span></div>
  <div class="row g8" style="position:absolute;left:20px;right:20px;bottom:56px">${['amb_ext','dock','amb','amb_in2','power'].map((p,i)=>`<div class="thumb" style="width:60px;height:60px;border-radius:10px;background-image:${img(p)};${i===1?'outline:2px solid #fff;outline-offset:2px':'opacity:.6'}"></div>`).join('')}</div><div class="home-ind" style="background:#fff"></div></div>`;
 SC.s_report=()=>page({top:topbar('Report this listing',{line:true,back:'x'}),padTop:122,cta:ctaBar(btn('Send report','pri full'),110),body:`<div class="content col g24">${summary()}
  <div class="col g12"><span class="t-label">What’s wrong?</span><div class="list">${['Details are wrong or misleading','Space is no longer available','Photos don’t match the space','Partner asked for payment outside the agreement','Something else'].map((t,i)=>`<div class="li" style="padding:12px 16px"><span class="t-body f1">${t}</span><div class="radio ${i===1?'on':''}"></div></div>`).join('')}</div></div>
@@ -812,6 +814,7 @@ OV.del_account=()=>dialog('trash','er','Delete your account?','This removes your
 // ---- Dec 22: screen variants added in Figma during the usability fixes ----
 const V=(h,p)=>{for(const [a,b] of p)h=h.split(a).join(b);return h};
 const _det=(o)=>V(SC.s_details(),o);
+SC.s_details_of=k=>forSpace(k==='mad'?V(SC.s_details(),[[badge('Available now'),badge('From 15 Jan')]]):SC.s_details(),k,{original:true});
 SC.s_details_g=()=>_det([[img('amb'),img('gui')],[badge('Available now'),badge('From 1 Jan 2027')],['<span class="badge b-ne">Warehouse</span>','<span class="badge b-ne">Commercial</span>'],['Ambattur Warehouse','Guindy Commercial Space'],['Ambattur Industrial Estate, Chennai','Guindy Industrial Estate, Chennai'],['About 40 × 50 ft. The truck is 20 ft, drawn to scale. The real shape may differ.','About 40 × 60 ft. The truck is 20 ft, drawn to the same scale.'],['40 × 50 ft','40 × 60 ft'],['of 6,000 sq. ft.','of 4,800 sq. ft.'],['2,000 sq. ft.','2,400 sq. ft.'],['18 ft','14 ft'],['>AK<','>MR<'],['Arjun K.','Meena R.'],['Broker · replies in about 3 hours','Owner · replies in about 2 hours'],['₹20,000','₹35,000']]);
 SC.s_details_r=()=>_det([[img('amb'),img('storage')],['<span class="badge b-ne">Warehouse</span>','<span class="badge b-ne">Storage</span>'],['Ambattur Warehouse','Red Hills Storage'],['Ambattur Industrial Estate, Chennai','Red Hills, Chennai'],['About 40 × 50 ft. The truck is 20 ft, drawn to scale. The real shape may differ.','About 30 × 50 ft. The truck is 20 ft, drawn to the same scale.'],['40 × 50 ft','30 × 50 ft'],['of 6,000 sq. ft.','of 3,000 sq. ft.'],['2,000 sq. ft.','1,500 sq. ft.'],['18 ft','16 ft'],['>AK<','>RS<'],['Arjun K.','Ravi S.'],['Broker · replies in about 3 hours','Owner · replies in about 4 hours'],['₹20,000','₹18,000']]);
 SC.s_details_saved=()=>_det([[I('heart',20),`<span style="color:var(--o)">${I('heartF',20)}</span>`]]);
@@ -875,6 +878,7 @@ const SCREENS={
 'P-043':[()=>SC.p_add3(),()=>OV.unsaved(),'Leave without saving'],
 'P-044':[()=>SC.p_submitted(),null,'Listing submitted'],
 'P-045':[()=>SC.p_l_review(),null,'Under review'],
+'P-104':[()=>SC.s_gallery(),null,'Photos'],
 'P-046':[()=>SC.p_l_live(),null,'Live'],
 'P-047':[()=>SC.p_l_changes(),null,'Changes required'],
 'P-048':[()=>SC.p_l_fix(),null,'Fix and resubmit'],
@@ -926,6 +930,9 @@ const SCREENS={
 // "~text" matches any tapped element whose label contains text. "@icon" matches an icon button.
 // Values: a screen id, "<" (back), "home" (current home tab), "reset" (start again), a function
 // (el, st) => value, or {go, replace, flow, set} objects.
+const backSaying=m=>({back:1,then:()=>toast(m)()});
+const member=go=>(e,st)=>{if(!st.guest)return go;st.want=go;return 'S-017'};// a guest logs in first and then goes on to the same page
+const callPartner=(e,st)=>st.guest?'S-017':toast('Calling the partner.')();
 const R = {
 // ---------------- SPACELY ----------------
 'S-002':{'Browse spaces':{tab:'S-014',set:{guest:1}},'Log in':'S-003','Create an account':'S-005'},
@@ -940,31 +947,31 @@ const R = {
 'S-011':{'Send code':{go:'S-007',flow:'reset'}},
 'S-012':{'Save password':'S-013'},
 'S-013':{'Log in':{reset:'S-003'}},
-'S-014':{'Log in':'S-003','~Save spaces and book visits':'S-003','~Ambattur, Chennai':'S-019','.inp':'S-020','@sliders':'S-025','~Warehouse 1 space':'S-023','~spaces':'S-022','~Ambattur Warehouse':'S-027','~Guindy Commercial':'S-027G','~Red Hills Storage':'S-027R','See all':'S-022','Show spaces':'S-022'},
+'S-014':{'Log in':'S-003','~Save spaces and book visits':'S-003','~Ambattur, Chennai':'S-019','.inp':'S-020','@sliders':'S-025','~Warehouse 1 space':'S-023','~1 space':'S-022','~spaces':'S-022','~Ambattur Warehouse':'S-027','~Guindy Commercial':'S-027G','~Red Hills Storage':'S-027R','See all':'S-022','Show spaces':'S-022'},
 'S-015':{'Log in':'S-003','Create an account':'S-005'},
 'S-016':{'Log in':'S-003','Create account':'S-005','Language':'S-065','Help and support':'S-066','Terms and conditions':'S-067','Privacy policy':'S-068'},
 'S-017':{'Log in':'S-003','Create an account':'S-005','Keep browsing':'<'},
-'S-018':{'@bell':'S-032','~Ambattur, Chennai':'S-019','.inp':'S-020','@sliders':'S-025','~Visit Guindy':'S-048G','~Warehouse 1 space':'S-023','~spaces':'S-022','~Ambattur Warehouse':'S-027','~Guindy Commercial':'S-027G','~Red Hills Storage':'S-027R','See all':'S-022','Show spaces':'S-022'},
+'S-018':{'@bell':'S-032','~Ambattur, Chennai':'S-019','.inp':'S-020','@sliders':'S-025','~Visit Guindy':'S-048G','~Warehouse 1 space':'S-023','~1 space':'S-022','~spaces':'S-022','~Ambattur Warehouse':'S-027','~Guindy Commercial':'S-027G','~Red Hills Storage':'S-027R','See all':'S-022','Show spaces':'S-022'},
 'S-019':{'~Use my current location':'S-077','~space':'<'},
 'S-020':{'.inp':{go:'S-021',replace:1},'~Ambattur warehouse':'S-022','~Storage near Red Hills':'S-022','~Guindy office':'S-022','Warehouse':'S-023','~':(e)=>e.classList.contains('chip')?'S-022':null},
-'S-021':{'~Ambattur Warehouse 2,000':'S-027','~Ambattur Storage Bay':'S-027','~See all results':'S-022','~Ambattur Chennai':'S-022','~Ambattur Industrial Estate':'S-022'},
+'S-021':{'~Ambattur Warehouse 2,000':'S-027','~Ambattur Storage Bay':'S-027C','~See all results':'S-022','~Ambattur Chennai':'S-022','~Ambattur Industrial Estate':'S-022'},
 'S-022':{'@sliders':'S-025','Best match':'S-026','Clear all':{go:'S-022b',replace:1},'.inp':'S-020','~Ambattur Warehouse':'S-027','~Guindy Commercial':'S-027G','~Red Hills Storage':'S-027R'},
 'S-022L':{'@sliders':'S-025','Lowest rent':'S-026','Clear all':{go:'S-022b',replace:1},'.inp':'S-020','~Ambattur Warehouse':'S-027','~Guindy Commercial':'S-027G','~Red Hills Storage':'S-027R'},
 'S-022S':{'@sliders':'S-025','Largest space':'S-026','Clear all':{go:'S-022b',replace:1},'.inp':'S-020','~Ambattur Warehouse':'S-027','~Guindy Commercial':'S-027G','~Red Hills Storage':'S-027R'},
 'S-022b':{'@sliders':'S-025','Best match':'S-026','.inp':'S-020','~Ambattur Warehouse':'S-027','~Guindy Commercial':'S-027G','~Red Hills Storage':'S-027R'},
-'S-023':{'@sliders':'S-025','Best match':'S-026','~Ambattur Warehouse':'S-027','~Madhavaram':'S-027'},
+'S-023':{'@sliders':'S-025','Best match':'S-026','~Ambattur Warehouse':'S-027','~Madhavaram':'S-027M'},
 'S-024':{'Clear filters':{go:'S-022',replace:1},'Search all of Chennai':{go:'S-022',replace:1},'.inp':'S-020','@sliders':'S-025'},
 'S-025':{'Show 3 spaces':'<','Reset':null},
 'S-026':{'~Lowest rent':(e)=>e.closest('.sheet')?{back:1,then:{go:'S-022L',replace:1}}:null,'~Largest space':(e)=>e.closest('.sheet')?{back:1,then:{go:'S-022S',replace:1}}:null,'~':(e)=>e.closest('.sheet')&&e.querySelector&&e.querySelector('.radio')?'<':null},
-'S-027':{'@share':'S-029','.photo':'S-028','Send enquiry':(e,st)=>st.guest?'S-017':'S-034','~Request a visit':(e,st)=>st.guest?'S-017':'S-042','~Report this listing':'S-030','Message':(e,st)=>st.guest?'S-017':'S-034','Call':null,'@heart':(e,st)=>st.guest?'S-017':{go:'S-027S',replace:1}},
-'S-027G':{'@share':'S-029','.photo':'S-028','Send enquiry':(e,st)=>st.guest?'S-017':'S-034','~Request a visit':(e,st)=>st.guest?'S-017':'S-042','~Report this listing':'S-030','Message':(e,st)=>st.guest?'S-017':'S-034','Call':null},
-'S-027R':{'@share':'S-029','.photo':'S-028','Send enquiry':(e,st)=>st.guest?'S-017':'S-034','~Request a visit':(e,st)=>st.guest?'S-017':'S-042','~Report this listing':'S-030','Message':(e,st)=>st.guest?'S-017':'S-034','Call':null},
-'S-027S':{'@share':'S-029','.photo':'S-028','Send enquiry':(e,st)=>st.guest?'S-017':'S-034','~Request a visit':(e,st)=>st.guest?'S-017':'S-042','~Report this listing':'S-030','Message':(e,st)=>st.guest?'S-017':'S-034','Call':null,'@heart':{go:'S-027',replace:1},'@heartF':{go:'S-027',replace:1},'~Saved. Tap':{tab:'S-053'}},
-'S-028':{},
-'S-029':{'~WhatsApp':'<','~Copy link':'<','~Email':'<','~Message':'<','~More':'<'},
+'S-027':{'@share':'S-029','.photo':'S-028','Send enquiry':member('S-034'),'~Request a visit':member('S-042'),'~Report this listing':'S-030','Message':member('S-034'),'Call':callPartner,'@heart':(e,st)=>st.guest?'S-017':{go:'S-027S',replace:1}},
+'S-027G':{'@share':'S-029','.photo':'S-028','Send enquiry':member('S-034'),'~Request a visit':member('S-042'),'~Report this listing':'S-030','Message':member('S-034'),'Call':callPartner},
+'S-027R':{'@share':'S-029','.photo':'S-028','Send enquiry':member('S-034'),'~Request a visit':member('S-042'),'~Report this listing':'S-030','Message':member('S-034'),'Call':callPartner},
+'S-027S':{'@share':'S-029','.photo':'S-028','Send enquiry':member('S-034'),'~Request a visit':member('S-042'),'~Report this listing':'S-030','Message':member('S-034'),'Call':callPartner,'@heart':{go:'S-027',replace:1},'@heartF':{go:'S-027',replace:1},'~Saved. Tap':{tab:'S-053'}},
+'S-028':{'@share':'S-029'},
+'S-029':{'~WhatsApp':backSaying('Opening WhatsApp.'),'~Copy link':backSaying('Link copied.'),'~Email':backSaying('Opening your email app.'),'~Message':backSaying('Opening messages.'),'~More':'<'},
 'S-030':{'Send report':{go:'S-031',replace:1}},
-'S-031':{'Back to the space':'<'},
-'S-032':{'~Arjun K. replied':'S-041','~Visit confirmed':'S-048','~Ravi S. suggested':'S-046','~A saved space':'S-053','~Your enquiry was sent':'S-037','Mark all read':null},
+'S-031':{'Back to the space':'space'},
+'S-032':{'~Arjun K. replied':'S-041','~Visit confirmed':'S-048','~Ravi S. suggested':'S-046','~A saved space':'S-053','~Your enquiry was sent':'S-037','Mark all read':(e)=>markRead(e)},
 'S-033':{'Browse spaces':'home'},
 'S-034':{'Send enquiry':{go:'S-036',replace:1},'~1 Jan 2027':'S-074'},
 'S-035':{'Send enquiry':{go:'S-036',replace:1}},
@@ -974,7 +981,7 @@ const R = {
 'S-040':{'Send a new enquiry':'S-034'},
 'S-041':{'Request a visit':'S-042','WhatsApp':null,'Call':null},
 'S-042':{'~Request Tue 22 Dec':{go:'S-043',replace:1}},
-'S-043':{'View visit':{go:'S-044',replace:1},'Back to the space':'<'},
+'S-043':{'View visit':{go:'S-044',replace:1},'Back to the space':'space'},
 'S-044':{'Change time':'S-045','Cancel request':'S-049'},
 'S-045':{'~Ask for':{back:1,then:{go:'S-044b',replace:1}}},
 'S-046':{'~Accept Thu 24 Dec':'S-047','Pick another time':'S-045'},
@@ -995,9 +1002,9 @@ const R = {
 'S-060':{'~Priya Sharma':'S-062','Personal information':'S-062','Change password':'S-063','Notification settings':'S-064','~Language':'S-065','Help and support':'S-066','Terms and conditions':'S-067','Privacy policy':'S-068','Log out':'S-061','Delete account':'S-079','~Have space to share?':{partner:1}},
 'S-061':{'Log out':{reset:'S-002'},'Cancel':'<'},
 'S-079':{'Delete account':{reset:'S-002'},'Keep account':'<'},
-'S-062':{'Save changes':'S-073','Change photo':null},
-'S-063':{'Save password':'<','Forgot password?':'S-011'},
-'S-065':{'Save':'<'},
+'S-062':{'Save changes':'S-073','Change photo':()=>toast('Opening your photos.')()},
+'S-063':{'Save password':backSaying('Password saved.'),'Forgot password?':'S-011'},
+'S-065':{'Save':backSaying('Language saved.')},
 'S-066':{},
 'S-073':{},
 'S-074':{'~Choose Fri 1 Jan':'<'},
@@ -1020,9 +1027,9 @@ const R = {
 'P-017':{'~Add your first space':'P-018','@bell':'P-021','~Add verification documents':'P-077','.av':'P-073'},
 'P-018':{'Start listing':{go:'P-028',replace:1}},
 'P-019':{'@bell':'P-020','.av':'P-073','Confirm':(e)=>e.closest('.callout')?'P-051':'P-066','Other time':'P-063','~Tue 22 Dec, 10:00 AM':'P-062','~Is Ambattur still available?':'P-051','See all':{tab:'P-056'},'~Priya Sharma':'P-059','~Karthik R.':'P-059K'},
-'P-020':{'~Priya Sharma asked':'P-062','~New enquiry from Karthik':'P-059K','~Padi Storage Unit needs':'P-047','~is live':'P-046','~Confirm Ambattur':'P-051','Mark all read':null},
+'P-020':{'~Priya Sharma asked':'P-062','~New enquiry from Karthik':'P-059K','~Padi Storage Unit needs':'P-047','~is live':'P-046','~Confirm Ambattur':'P-051','Mark all read':(e)=>markRead(e)},
 'P-022':{'.fab':'P-028','@dots':'P-023','Draft 1':{tab:'P-024'},'Fix now':'P-048','Edit':'P-050','Resume':'P-054','Continue':'P-025','~Padi Storage Unit':'P-047','~Ambattur Warehouse':'P-046','~Avadi':'P-054','~Guindy Office Floor':'P-045','~Red Hills Yard':'P-025'},
-'P-023':{'Edit listing':{back:1,then:'P-050'},'Update availability':{back:1,then:'P-052'},'Preview as seeker':{back:1,then:'P-042'},'Share link':'<','Pause listing':{back:1,then:'P-053'},'Delete listing':{back:1,then:'P-055'}},
+'P-023':{'Edit listing':{back:1,then:'P-050'},'Update availability':{back:1,then:'P-052'},'Preview as seeker':{back:1,then:'P-042'},'Share link':backSaying('Link copied.'),'Pause listing':{back:1,then:'P-053'},'Delete listing':{back:1,then:'P-055'}},
 'P-024':{'.fab':'P-028','All 5':{tab:'P-022'},'Continue':'P-025','~Red Hills Yard':'P-025','@dots':'P-023'},
 'P-025':{'Continue at step 4':{back:1,then:'P-031'},'Start a new listing':{back:1,then:'P-028'}},
 'P-026':{'.fab':'P-028','@dots':'P-023','Fix now':'P-048','Edit':'P-050','Resume':'P-054','Continue':'P-025','~Padi Storage Unit':'P-047','~Ambattur Warehouse':'P-046','~Avadi':'P-054','~Guindy Office Floor':'P-045','~Red Hills Yard':'P-025','All 5':{tab:'P-022'},'Draft 1':{tab:'P-024'}},
@@ -1048,11 +1055,11 @@ const R = {
 'P-045A':{'Edit listing':'P-050','~Availability':'P-052','Preview as seeker':'P-042','@dots':'P-023'},
 'P-046':{'Pause':'P-053','Update availability':'P-052','Edit listing':'P-050','~Availability':'P-052','Preview as seeker':'P-042','@dots':'P-023'},
 'P-047':{'Fix and resubmit':'P-048','Edit listing':'P-050','~Availability':'P-052','Preview as seeker':'P-042','@dots':'P-023'},
-'P-048':{'Resubmit for review':{go:'P-044',replace:1},'Upload new letter':null},
+'P-048':{'Resubmit for review':{go:'P-044',replace:1},'Upload new letter':()=>toast('Letter added.')()},
 'P-049':{'Contact support':'P-082','Delete listing':'P-055'},
-'P-050':{'Save changes':'<','@back':'P-043','~Location':'P-029','~Facilities':'P-033','~Photos':'P-037','~Ownership':'P-040'},
+'P-050':{'Save changes':backSaying('Changes saved.'),'@back':'P-043','~Location':'P-029','~Facilities':'P-033','~Photos':'P-037','~Ownership':'P-040'},
 'P-051':{'Yes, still available':{go:'P-046',replace:1},'Update area':{go:'P-052',replace:1},'It’s taken':{go:'P-054',replace:1}},
-'P-052':{'Save':'<'},
+'P-052':{'Save':backSaying('Availability saved.')},
 'P-053':{'Pause listing':{back:1,then:{go:'P-054',replace:1}},'Keep live':'<'},
 'P-054':{'Resume listing':{go:'P-046',replace:1},'Edit listing':'P-050','~Availability':'P-052','Preview as seeker':'P-042','@dots':'P-023'},
 'P-055':{'Delete listing':{tab:'P-022'},'Keep listing':'<'},
@@ -1071,16 +1078,16 @@ const R = {
 'P-067':{'Cancel visit':{tab:'P-068'},'Suggest another time':{back:1,then:'P-063'}},
 'P-068':{'~Enquiries':{tab:'P-056'},'Past 1':{tab:'P-069'},'~Divya M.':'P-065','~Priya Sharma':'P-062'},
 'P-069':{'~Enquiries':{tab:'P-056'},'Upcoming 2':{tab:'P-068'},'Came, interested':'P-070','Came, not sure':'P-070b','Not interested':'P-070c','Didn’t come':'P-071'},
-'P-070':{'Message Imran':null},
+'P-070':{},
 'P-071':{'Offer a new time':'P-063'},
 'P-072':{'View enquiries':{tab:'P-056'}},
 'P-073':{'~Arjun K.':'P-075','Business information':'P-076','~Verification':'P-077','Change password':'P-079','Notification settings':'P-080','~Language':'P-081','Help and support':'P-082','Terms and conditions':'P-083','Privacy policy':'P-084','Log out':'P-074'},
 'P-074':{'Log out':{reset:'P-002'},'Cancel':'<'},
-'P-075':{'Save changes':'<'},'P-076':{'Save changes':'<'},
+'P-075':{'Save changes':backSaying('Changes saved.'),'Change photo':()=>toast('Opening your photos.')()},'P-076':{'Save changes':backSaying('Changes saved.')},
 'P-077':{'Upload document':'P-078'},
-'P-078':{'Submit for checking':'<'},
-'P-079':{'Save password':'<','Forgot password?':'P-005'},
-'P-081':{'Save':'<'},
+'P-078':{'Submit for checking':backSaying('Sent for checking.'),'~Add the back side':()=>toast('Opening your photos.')()},
+'P-079':{'Save password':backSaying('Password saved.'),'Forgot password?':'P-005'},
+'P-081':{'Save':backSaying('Language saved.')},
 };
 // Tab bar targets: [seeker, partner] by label; partner Home/Listings/Activity change in first-time mode
 const TABS={
@@ -1090,15 +1097,14 @@ const TABS={
 // Screens that are toasts: they close by themselves
 const AUTO={'S-038':{after:2600,to:'<'},'S-073':{after:2200,to:'<'},'P-066':{after:2600,to:{go:'P-065',replace:1}}};
 // Extra taps found by the tap-by-tap check
-const markRead=e=>{const v=document.getElementById('v');v.querySelectorAll('.udot').forEach(d=>d.remove());v.querySelectorAll('.row[style*="FFF9F6"]').forEach(r=>{r.style.background='';r.querySelectorAll('.b6').forEach(b=>b.classList.remove('b6'))});e.style.opacity='.4';return null};
-const toast=m=>()=>{const ph=document.querySelector('#v .phone');if(!ph)return null;ph.querySelectorAll('.toast[data-t]').forEach(t=>t.remove());const hasNav=ph.querySelector('.nav,.cta');ph.insertAdjacentHTML('beforeend',`<div class="toast" data-t="1" style="bottom:${hasNav?ph.querySelector('.cta')?ph.querySelector('.cta').offsetHeight+16:114:58}px">${I('checkc',20,'#7BD88A')}<span class="f1">${m}</span></div>`);const t=ph.querySelector('.toast[data-t]');t.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:180});setTimeout(()=>t.remove(),2400);return null};
-const gal=e=>{const th=e.closest('.thumb');if(!th)return null;const row=th.parentElement;const all=[...row.children];all.forEach(x=>{x.style.outline='';x.style.opacity='.6'});th.style.opacity='';th.style.outline='2px solid #fff';th.style.outlineOffset='2px';const v=document.getElementById('v');v.querySelector('.photo').style.backgroundImage=th.style.backgroundImage;const c=v.querySelector('.b6');if(c&&/\d \/ \d/.test(c.textContent))c.textContent=(all.indexOf(th)+1)+' / '+all.length;return null};
+const markRead=e=>{const v=document.getElementById('v');v.querySelectorAll('.udot').forEach(d=>d.remove());v.querySelectorAll('.row[style*="FFF9F6"]').forEach(r=>{r.style.background='';r.querySelectorAll('.b6').forEach(b=>b.classList.remove('b6'))});e.style.visibility='hidden';return 'done'};
+const toast=m=>()=>{const ph=document.querySelector('#v .phone');if(!ph)return null;ph.querySelectorAll('.toast[data-t]').forEach(t=>t.remove());const hasNav=ph.querySelector('.nav,.cta');ph.insertAdjacentHTML('beforeend',`<div class="toast" data-t="1" style="bottom:${hasNav?ph.querySelector('.cta')?ph.querySelector('.cta').offsetHeight+16:114:58}px">${I('checkc',20,'#7BD88A')}<span class="f1">${m}</span></div>`);const t=ph.querySelector('.toast[data-t]');t.setAttribute('role','status');t.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:180});setTimeout(()=>t.remove(),2400);return 'done'};
 const FAQ={'How do I contact a partner?':'Open a space and tap Send enquiry. The partner gets your details and usually replies within 3 hours.','Is there a fee for seekers?':'No. Searching, enquiring and visiting are free for seekers.','How do visits work?':'Pick a day and time. The partner confirms, and you get the full address once the visit is confirmed.','How do I report a listing?':'Open the space, scroll down and tap Report this listing. We check every report within 2 business days.','How long does listing review take?':'Usually within 1 business day. We tell you as soon as your listing is live or needs changes.','Why do I confirm availability?':'Seekers only see spaces that are really free. Confirming every 14 days keeps your listing live.','How do seekers contact me?':'Seekers send an enquiry from your listing. You see their need and can call, message or answer a visit request.','What does Promoted mean?':'Promoted listings show near the top of results for a while. It is a demo label in this prototype.'};
 const faq=e=>{const li=e.closest('.li');if(!li)return null;const nx=li.nextElementSibling;if(nx&&nx.dataset.faq){nx.remove();return null}const q=(li.innerText||'').trim();const a=FAQ[q];if(!a)return null;li.insertAdjacentHTML('afterend',`<div data-faq="1" class="t-sec" style="padding:0 16px 14px 16px;font-size:14px;line-height:20px">${a}</div>`);return null};
 const login1={login:1};
 const EXTRA={
-'P-070b':{'Message Imran':toast('Opening WhatsApp chat with Imran K.'),'Add a private note':null},
-'P-070c':{'Message Imran':toast('Opening WhatsApp chat with Imran K.'),'Add a private note':null},
+'P-070b':{'Message Imran':toast('Opening WhatsApp chat with Imran K.'),'Add a private note':()=>toast('Notes are not part of this sample.')()},
+'P-070c':{'Message Imran':toast('Opening WhatsApp chat with Imran K.'),'Add a private note':()=>toast('Notes are not part of this sample.')()},
 'P-059K':{'Reply on WhatsApp':toast('Opening WhatsApp chat with Karthik R.'),'~Reply on WhatsApp':toast('Opening WhatsApp chat with Karthik R.'),'~Call Karthik':toast('Calling Karthik R.')},
 'S-004':{'Continue with Google':login1,'Continue with Facebook':login1},
 'S-006':{'Continue with Google':login1,'Continue with Facebook':login1},
@@ -1114,7 +1120,6 @@ const EXTRA={
 'S-072':{'Retry':{go:'S-073',replace:1},'Save changes':{go:'S-073',replace:1}},
 'S-074':{'~Choose':'<'},
 'S-075':{'~Use':'<'},
-'S-028':{'.thumb':gal},
 'S-048':{'Directions':toast('Opening directions to Ambattur Warehouse.')},
 'S-048G':{'Directions':toast('Opening directions to Guindy Commercial Space.')},
 'S-048b':{'Directions':toast('Opening directions to Ambattur Warehouse.')},
@@ -1135,28 +1140,49 @@ const EXTRA={
 'P-038':{'Add photos':'P-035'},
 'P-041':{'~Cover':'P-037'},
 'P-048':{'Edit':'P-040'},
-'P-070':{'Add a private note':null},
+'P-070':{'Add a private note':()=>toast('Notes are not part of this sample.')()},
 'P-086':{'Try again':'home'},'P-087':{'Try again':'home','Contact support':'P-082'},
 };
 const OVR=new Set(['S-041','P-059','P-065','P-070','P-071','S-048']);
 for(const k in EXTRA)R[k]=OVR.has(k)?Object.assign({},R[k]||{},EXTRA[k]):Object.assign({},EXTRA[k],R[k]||{});
 
+// Chat and call buttons beside a person, and the space card, on enquiry and visit pages
+const add=(ids,routes)=>ids.forEach(id=>{R[id]={...routes,...R[id]}});
+add(['S-037','S-040','S-041','S-044','S-044b','S-046','S-048','S-048b','S-048G','S-050','S-051','S-052'],{'@chat':toast('Opening the chat with the partner.'),'@phone':toast('Calling the partner.')});
+add(['S-037','S-040','S-041','S-044','S-044b','S-046','S-048','S-048b','S-050','S-051'],{'~Ambattur Warehouse 2':'space'});
+add(['S-048G'],{'~Guindy Commercial Space 2':'S-027G'});
+add(['P-062','P-065','P-066'],{'@chat':toast('Opening the chat with Priya Sharma.'),'@phone':toast('Calling Priya Sharma.'),'~Ambattur Warehouse 2':'P-046'});
+add(['S-042','S-045','S-074','S-075','P-063'],{'@left':toast('Only December 2026 is in this sample.'),'@right':toast('Only December 2026 is in this sample.')});
+add(['S-007','P-006'],{'Send a new code':'newcode'});
+add(['P-037','P-038'],{'@x':'gone'});
+// the preview shows the page, its buttons belong to the seeker
+const preview=toast('Seekers use this. You are looking at a preview.');
+add(['P-042'],{'@share':preview,'@heart':preview,'Message':preview,'Call':preview,'Request a visit':preview,'Report this listing':preview,'Send enquiry':preview});
+add(['P-104'],{'@share':toast('Link copied.')});
+
 // Spacely Phase 1B app engine: renders the approved screens and makes every flow tappable.
 const CAND='.dialog .col>div,.btn,.li,.chip,.link,.card,.it,.s,.ib,.fab,.callout,.kv,.inp,.otp,.photo,.thumb,.drop,.toast,.hscroll>*,.row.g4,.row.sp,.av,.list>div,span.b6,.badge,.sec-h span';
-const ICONS={back:'M19 12H5',x:'M18 6 6 18',bell:'M6 9a6 6 0 1 1 12 0',sliders:'M4 6h10M18 6h2',share:'M12 3v12M7 8l5-5 5 5',heart:'M12 20s-7.5-4.6',dots:'M12 12h0M6 12h0'};
+const ICONS={back:'M19 12H5',x:'M18 6 6 18',bell:'M6 9a6 6 0 1 1 12 0',sliders:'M4 6h10M18 6h2',share:'M12 3v12M7 8l5-5 5 5',heart:'M12 20s-7.5-4.6',dots:'M12 12h0M6 12h0',chat:'M20 11.5a8 8',phone:'M5 4h3.5l1.5',left:'m15 6-6 6',right:'m9 6 6 6-6'};
 const norm=s=>(s||'').replace(/\s+/g,' ').trim();
 const iconOf=el=>{const h=el.innerHTML;for(const k in ICONS)if(h.includes(ICONS[k]))return k;return ''};
 
 export function startKit(opts){
- const {app,v,vo,onScreen,openPartner,debug}=opts;
- const st={guest:0,first:0,flow:''};
- let stack=[];let timer=0;let splash=[];
+ const {app,v,vo,onScreen,openPartner,debug,trail}=opts;
+ const st={guest:0,first:0,flow:'',want:'',...trail?.state};
+ let stack=[];let timer=0;let tick=0;
+ // the space the open screen is about, and the photo last looked at of each
+ let space='';const seen={};
+ // the screen for the chosen space; log in and share keep that space's own page behind them
+ const draw=id=>{const d=SCREENS[id];if(!d)return SC.blank(app);if(!space||space==='amb'||isSpacePage(id))return d[0]();return /^S-(017|029)$/.test(id)?SCREENS[PAGE_OF[space]][0]():forSpace(d[0](),space,{original:true})};
+ let splash=[];
  const home=()=>TABS[app].Home(st);
   function paint(id,anim=true){
   clearTimeout(timer);
   vo.innerHTML=v.innerHTML;vo.style.opacity='1';
-  const d=SCREENS[id];v.innerHTML=d?d[0]():SC.blank(app);const ph=v.querySelector('.phone');if(d&&d[1]&&ph)ph.insertAdjacentHTML('beforeend',d[1]());
+  space=spaceAt(id,space);
+  const d=SCREENS[id];v.innerHTML=draw(id);const ph=v.querySelector('.phone');if(d&&d[1]&&ph)ph.insertAdjacentHTML('beforeend',forSpace(d[1](),space,{original:true}));
   if(window.post)window.post(v);
+  if(ph){addPhotos(ph,id,{space:space||'amb',url:n=>`url(/kit/${n}.webp)`,seen,original:true});addWayBack(ph,id,isSpacePage(id)?nameOf(space,true):'');if(/^(S-007|P-006)$/.test(id))countDown()}
   v.querySelectorAll('.inp>span.f1,.inp.ta').forEach(e=>{e.setAttribute('contenteditable','true');e.setAttribute('spellcheck','false')});
   v.querySelectorAll(CAND).forEach(e=>{if(!e.closest('.nav'))e.style.cursor='pointer'});
   if(anim){v.animate([{opacity:0},{opacity:1}],{duration:160,easing:'ease-out'});vo.animate([{opacity:1},{opacity:0}],{duration:160,fill:'forwards'})}
@@ -1165,20 +1191,34 @@ export function startKit(opts){
   document.title=(app==='s'?'Spacely':'Spacely Partner');
   onScreen&&onScreen(id)}
  const cur=()=>stack[stack.length-1];
- function go(id,replace){if(replace)stack.pop();stack.push(id);paint(id)}
+ function go(id,replace){if(replace)stack.pop();push(stack,id);paint(id)}
  function back(){if(stack.length<2)return false;stack.pop();paint(cur());return true}
- function tab(id){stack=[id];paint(id)}
- function login(){st.guest=0;st.flow='';const skel=app==='s'?'S-069':'P-085';stack=[skel];paint(skel);timer=setTimeout(()=>tab(home()),650)}
+ // back from the phone or the browser: from another tab to Home first, then out of the app
+ function leave(){if(back())return true;if(signedOut(cur())||cur()===home())return false;tab(home());return true}
+ function tab(id){stack=[id];space='';paint(id)}
+ // "Send a new code in 0:24" counts down, then becomes a button
+ function countDown(){
+  const row=[...v.querySelectorAll('.row')].find(r=>/^Send a new code/.test(norm(r.innerText))),t=row&&row.firstElementChild;if(!t)return;
+  clearInterval(tick);let left=24;
+  const face=()=>{t.className='t-sec';t.textContent=`Send a new code in 0:${String(left).padStart(2,'0')}`};face();
+  tick=setInterval(()=>{if(!t.isConnected)return clearInterval(tick);if(--left>0)return face();clearInterval(tick);t.className='link';t.textContent='Send a new code'},1000)}
+ function login(){st.guest=0;st.flow='';const skel=app==='s'?'S-069':'P-085';const kept=beforeLogin(stack),want=st.want;st.want='';stack=[skel];paint(skel);
+  // a guest who had to log in goes on with the space they had chosen
+  timer=setTimeout(()=>{tab(home());if(kept){stack=kept;kept.forEach(id=>{space=spaceAt(id,space)});want?go(want):paint(cur())}},650)}
  function act(t,el){
   if(t===undefined)return false;
   if(t===null)return true;
-  if(typeof t==='function'){const r=t(el,st);return r===null||r===undefined?false:act(r,el)}
-  if(t==='<'){back();return true}
+  if(t==='done')return true;
+  if(typeof t==='function'){st.want='';const r=t(el,st);return r===null||r===undefined?false:act(r,el)}
+  if(t==='<'){if(!back())tab(home());return true}
   if(t==='home'){tab(home());return true}
+  if(t==='space'){paint(toSpace(stack,space));return true}
+  if(t==='newcode'){countDown();return act(toast('We sent a new code.'),el)}
+  if(t==='gone'){el.closest('.ib').parentElement.remove();return act(toast('Photo removed.'),el)}
   if(typeof t==='string'){go(t);return true}
   if(t.set)Object.assign(st,t.set);
   if(t.flow)st.flow=t.flow;
-  if(t.back){stack.pop();if(t.then){if(typeof t.then==='object'&&t.then.replace){stack.push(t.then.go);paint(t.then.go);return true}return act(t.then,el)}paint(cur());return true}
+  if(t.back){stack.pop();if(!stack.length)stack=[home()];if(typeof t.then==='function')paint(cur());if(t.then){if(typeof t.then==='object'&&t.then.replace){stack.push(t.then.go);paint(t.then.go);return true}return act(t.then,el)}paint(cur());return true}
   if(t.login){login();if(t.then)setTimeout(()=>go(t.then),700);return true}
   if(t.reset){Object.assign(st,{guest:0,first:0,flow:''});tab(t.reset);return true}
   if(t.draft){tab('P-026');return true}
@@ -1187,6 +1227,10 @@ export function startKit(opts){
   if(t.go){go(t.go,t.replace);return true}
   return false}
  function route(el){
+  const f=flowTap(el);
+  if(f==='home')return act('home',el);
+  if(f==='back')return act('<',el);
+  if(f==='photos'&&!el.closest('.link,.btn')){go(galleryOf(app));return true}
   const id=cur(),R0=R[id]||{},keys=Object.keys(R0);
   for(let e=el;e&&e!==v;e=e.parentElement){
    if(!e.matches||!e.matches(CAND))continue;
@@ -1215,11 +1259,14 @@ export function startKit(opts){
   if(route(el)||generic(el)){ev.preventDefault()}};
  const onFocus=ev=>{const e=ev.target;if(e.classList&&e.classList.contains('ph')){e.textContent='';e.classList.remove('ph')}const f=e.closest&&e.closest('.inp');if(f)f.classList.add('focus')};
  const onBlur=ev=>{const f=ev.target.closest&&ev.target.closest('.inp');if(f&&!f.classList.contains('err'))f.classList.remove('focus')};
- v.addEventListener('click',onClick);v.addEventListener('focusin',onFocus);v.addEventListener('focusout',onBlur);
+ const onKey=ev=>{if((ev.key==='Enter'||ev.key===' ')&&ev.target.matches('[data-tohome],[data-photos],[data-thumb]')&&!ev.target.matches('button')){ev.preventDefault();ev.target.click()}};
+ v.addEventListener('keydown',onKey);v.addEventListener('click',onClick);v.addEventListener('focusin',onFocus);v.addEventListener('focusout',onBlur);
  // start: splash, then Welcome (or ?screen=ID)
  const q=opts.start;
- if(q&&SCREENS[q]){if(app==='s'&&/^S-0(1[4-7])/.test(q))st.guest=1;tab(q)}
+ const way=carry(trail?.stack,id=>!!SCREENS[id]);
+ if(trail&&way.length){stack=way;way.forEach(id=>{space=spaceAt(id,space)});paint(cur())}
+ else if(q&&SCREENS[q]){if(app==='s'&&/^S-0(1[4-7])/.test(q))st.guest=1;tab(q)}
  else{stack=['splash'];v.innerHTML=SC.splash(0,app);splash=[setTimeout(()=>{v.innerHTML=SC.splash(1,app)},350),setTimeout(()=>{v.innerHTML=SC.splash(2,app)},800),setTimeout(()=>tab(app==='s'?'S-002':'P-002'),1900)]}
- if(debug)window.__spacely={go:id=>go(id),tab,back,get current(){return cur()},state:st,screens:Object.keys(SCREENS)};
- return{back,setHeight(){},reset(){tab(app==='s'?'S-002':'P-002')},destroy(){v.removeEventListener('click',onClick);v.removeEventListener('focusin',onFocus);v.removeEventListener('focusout',onBlur);clearTimeout(timer);splash.forEach(clearTimeout)},get current(){return cur()}}
+ if(debug)window.__spacely={go:id=>go(id),tab,back:leave,pop:back,get stack(){return[...stack]},get current(){return cur()},state:st,screens:Object.keys(SCREENS)};
+ return{back:leave,get trail(){return{stack:[...stack],state:{guest:st.guest,first:st.first,flow:st.flow}}},setHeight(){},reset(){tab(app==='s'?'S-002':'P-002')},destroy(){clearInterval(tick);v.removeEventListener('keydown',onKey);v.removeEventListener('click',onClick);v.removeEventListener('focusin',onFocus);v.removeEventListener('focusout',onBlur);clearTimeout(timer);splash.forEach(clearTimeout)},get current(){return cur()}}
 }

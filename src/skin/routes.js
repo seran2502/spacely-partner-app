@@ -6,7 +6,8 @@ const say = text => ({ say: text })
 const login = { login: 1 }
 const repl = go => ({ go, replace: 1 })
 const close = next => ({ back: 1, then: next })
-const member = go => st => (st.guest ? 'S-017' : go)
+// a guest logs in first and then goes on to the same page
+const member = go => st => { if (!st.guest) return go; st.want = go; return 'S-017' }
 const nothing = say('This is a sample. Nothing was sent.')
 
 const social = { Google: login, Facebook: login }
@@ -32,7 +33,7 @@ export const R = {
   'S-004': { 'Log in': login, 'Forgot password?': 'S-011', 'Sign up': 'S-005' },
   'S-005': { 'Sign up': { go: 'S-007', flow: 'signup' }, terms: 'S-067', 'privacy policy': 'S-068', ...social },
   'S-006': { 'Sign up': { go: 'S-007', flow: 'signup' }, terms: 'S-067', 'privacy policy': 'S-068' },
-  'S-007': { Verify: repl('S-008'), 'Use another way': 'S-011', '.sq': repl('S-008') },
+  'S-007': { 'Send a new code': 'newcode', Verify: repl('S-008'), 'Use another way': 'S-011', '.sq': repl('S-008') },
   'S-008': { Continue: st => (st.flow === 'reset' ? 'S-012' : login) },
   'S-009': { Verify: repl('S-008'), 'Send a new code': repl('S-007'), '.sq': repl('S-008') },
   'S-010': { 'Send a new code': repl('S-007'), 'Use another way': 'S-011' },
@@ -44,14 +45,14 @@ export const R = {
   'S-017': { 'Log in': 'S-003', 'Sign up': 'S-005', 'Keep browsing': '<' },
   'S-019': { 'Use my current location': 'S-077', '.li': 'home', '.pin': 'home' },
   'S-020': { '.srch': repl('S-021'), '.ws': repl('S-021'), '.hm-s': repl('S-021'), Warehouse: 'S-023', '.rr': 'S-022', '.ch': 'S-022', 'Ambattur warehouse 1,500+ sq. ft.': 'S-022', '~Cold storage near': 'S-022', '~Guindy office': 'S-022', Clear: (st, el) => { el.closest('.scroll')?.querySelectorAll('.li,.row').forEach(r => /Ambattur warehouse|near Red Hills|Guindy office/.test(r.innerText) && !/Popular/.test(r.innerText) && r.remove()); return 'done' } },
-  'S-021': { '~See all results': 'S-022', '~Ambattur Cold Room': 'S-027', '~Ambattur Warehouse': 'S-027', '~Ambattur': 'S-022' },
+  'S-021': { '~See all results': 'S-022', '~Ambattur Cold Room': 'S-027C', '~Ambattur Warehouse': 'S-027', '~Ambattur': 'S-022' },
   'S-022': search, 'S-022L': search, 'S-022S': search, 'S-022b': search,
   'S-023': { Filters: 'S-025', '@search': 'S-020', '.rr': 'S-022' },
   'S-024': { ...search, 'Clear filters': repl('S-022b'), 'Search all of Chennai': repl('S-022') },
   'S-025': { '~Show': '<', Clear: close(repl('S-022b')), 'Clear all': close(repl('S-022b')) },
   'S-026': { 'Best match': '<', 'Lowest rent': close(repl('S-022L')), 'Largest space': close(repl('S-022S')), 'Available soonest': '<' },
   'S-027': details('S-034', 'S-042'), 'S-027G': details('S-089', 'S-091'), 'S-027R': details('S-090', 'S-092'),
-  'S-027S': { ...details('S-034', 'S-042'), View: { tab: 'S-053' } }, 'S-031': details('S-034', 'S-042'),
+  'S-027S': { ...details('S-034', 'S-042'), View: { tab: 'S-053' } }, 'S-031': details('S-034', 'S-042'), 'S-027M': details('S-034', 'S-042'), 'S-027C': details('S-034', 'S-042'),
   'S-029': { WhatsApp: close(say('Opening WhatsApp.')), 'Copy link': close(say('Link copied.')), Email: close(say('Opening your email app.')), Message: close(say('Opening messages.')), More: '<' },
   'S-030': { 'Send report': repl('S-031') },
   'S-032': { '~Visit confirmed for': 'S-048G', '~Arjun K. replied': 'S-041', '~Your enquiry was sent': 'S-037', '~dropped its rent': 'S-027R', '~Ravi S. suggested': 'S-046', 'Mark all read': 'read' },
@@ -64,8 +65,8 @@ export const R = {
   'S-039': { 'Cancel enquiry': close(repl('S-040')), 'Keep enquiry': '<' },
   'S-040': { 'Send a new enquiry': 'S-034', '~Ambattur Warehouse': 'S-027' },
   'S-041': { 'Request a visit': 'S-042', Chat: 'S-094', Call: say('Calling Arjun K.'), '~Ambattur Warehouse': 'S-027' },
-  'S-042': { '~Request ': repl('S-043') }, 'S-091': { '~Request ': repl('S-048G') }, 'S-092': { '~Request ': repl('S-043') },
-  'S-043': { 'View visit': repl('S-044'), 'Back to the space': '<' },
+  'S-042': { '~Request ': repl('S-043') }, 'S-091': { '~Request ': repl('S-043') }, 'S-092': { '~Request ': repl('S-043') },
+  'S-043': { 'View visit': repl('S-044'), 'Back to the space': 'space' },
   'S-044': visitDetails('Ambattur Warehouse'), 'S-044b': visitDetails('Ambattur Warehouse'), 'S-048': visitDetails('Ambattur Warehouse'), 'S-048b': visitDetails('Ambattur Warehouse'), 'S-048G': visitDetails('Guindy Commercial Space'),
   'S-045': { '~Ask for': close(repl('S-044b')) },
   'S-046': { '~Accept Thu': 'S-047', 'Pick another time': 'S-045', '~Ambattur Warehouse': 'S-027', '@chat': 'S-094', '@msg': 'S-094' },
@@ -95,7 +96,7 @@ export const R = {
   'S-082': { 'Save and continue': 'S-083', Skip: 'S-083' },
   'S-083': { 'Use my location': { tab: 'S-018' }, 'Choose an area': 'S-019' }, 'S-084': { 'Open Settings': { tab: 'S-018' }, 'Choose an area': 'S-019' },
   'S-086': { 'Log in': 'S-003', 'Browse as guest': { tab: 'S-014', set: { guest: 1 } } },
-  'S-087': { ...search, List: repl('S-022'), '~₹20,000': 'S-027', '~₹18,000': 'S-027R', '~₹35,000': 'S-027G', '~₹30,000': 'S-027', '@target': 'S-077', '@locf': 'S-077' },
+  'S-087': { ...search, List: repl('S-022'), '~₹20,000': 'S-027', '~₹18,000': 'S-027R', '~₹35,000': 'S-027G', '~₹30,000': 'S-027M', '@target': 'S-077', '@locf': 'S-077' },
   'S-088': { Clear: 'S-022' },
   'S-093': { '~Arjun K.': 'S-094', '~Meena R.': 'S-094', '~Ravi S.': 'S-094' },
   'S-094': { 'See visit': 'S-044', 'Reschedule visit': 'S-045', 'Share my requirement': nothing, 'Ask about rent': nothing, '@phone': say('Calling Arjun K.'), '@send': nothing },
@@ -104,7 +105,7 @@ export const R = {
   'P-002': { 'Sign up': 'P-012', 'Log in': 'P-003' },
   'P-003': { 'Log in': login, 'Forgot password?': 'P-005', 'Sign up': 'P-012', ...social }, 'P-004': { 'Log in': login, 'Forgot password?': 'P-005', 'Sign up': 'P-012' },
   'P-005': { 'Send code': { go: 'P-006', flow: 'reset' } },
-  'P-006': { Verify: repl('P-007'), '.sq': repl('P-007'), 'Use another way': 'P-005' }, 'P-007': { 'Set new password': 'P-010' },
+  'P-006': { 'Send a new code': 'newcode', Verify: repl('P-007'), '.sq': repl('P-007'), 'Use another way': 'P-005' }, 'P-007': { 'Set new password': 'P-010' },
   'P-008': { Verify: repl('P-007'), '.sq': repl('P-007'), 'Send a new code': repl('P-006') }, 'P-009': { 'Send a new code': repl('P-006'), 'Use another way': 'P-005' },
   'P-010': { 'Save password': { reset: 'P-011' } }, 'P-011': { 'Log in': login, 'Forgot password?': 'P-005', 'Sign up': 'P-012', ...social },
   'P-012': { '~Next:': 'P-014', 'Log in': 'P-003' }, 'P-014': { '~Next:': 'P-015' }, 'P-015': { 'Finish sign-up': 'P-016' },
@@ -151,7 +152,7 @@ export const R = {
   'P-073': { 'Edit profile': 'P-075', '.av': 'P-075', 'Business information': 'P-076', '~Checks': 'P-077', 'Boosts and plans': 'P-089', 'Purchase history': 'P-097', 'Notification settings': 'P-080', 'Change password': 'P-079', '~Language': 'P-081', 'Help and support': 'P-082', 'Terms and conditions': 'P-083', 'Privacy policy': 'P-084', 'Log out': 'P-074' },
   'P-074': { 'Log out': { reset: 'P-002' }, 'Stay logged in': '<' },
   'P-075': { 'Save changes': close(say('Changes saved.')), 'Change photo': say('Opening your photos.'), '@camera': say('Opening your photos.') }, 'P-076': { 'Save changes': close(say('Changes saved.')) },
-  'P-077': { 'Upload ID document': 'P-078' }, 'P-078': { 'Submit for checking': repl('P-099') },
+  'P-077': { '~Get the “Verified” label': 'P-098', 'Upload ID document': 'P-078' }, 'P-078': { 'Submit for checking': repl('P-099') },
   'P-079': { 'Save password': close(say('Password saved.')), 'Forgot password?': 'P-005' }, 'P-081': { Save: close(say('Language saved.')) },
   'P-082': { '~?': 'faq', '~Chat with support': nothing, '~Email support': say('Opening your email app.') },
   'P-086': { 'Try again': 'home' }, 'P-087': { 'Try again': 'home', 'Contact support': 'P-082' },
@@ -169,6 +170,10 @@ for (const id of ['S-037', 'S-038', 'S-046', 'S-051', 'S-052']) R[id] = { ...par
 R['S-072'] = { ...R['S-062'], ...R['S-072'] }
 R['S-073'] = R['S-062']
 R['S-028'] = { '@share': 'S-029' }
+R['P-104'] = { '@share': say('Link copied.') }
+// the preview shows the page, its buttons belong to the seeker
+const preview = say('Seekers use this. You are looking at a preview.')
+R['P-042'] = { ...R['P-042'], '@share': preview, '@heart': preview, '@chat': preview, '@msg': preview, '@phone': preview, 'Request a visit': preview, 'Report this listing': preview, 'Read more': say('That is the full text of this sample.') }
 R['P-029']['.rd'] = say('Pin moved to your location.')
 R['P-078']['.rd'] = say('File removed.')
 R['P-085'] = R['P-019']

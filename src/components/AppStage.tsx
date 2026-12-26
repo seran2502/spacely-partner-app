@@ -5,6 +5,7 @@ import kitAppCss from '../kit/kit-app.css?inline'
 import { startApp, type SkinEngine } from '../skin/engine.js'
 import { setAssetBase } from '../skin/render.js'
 import { styleSheet } from '../skin/style.js'
+import flowCss from '../flow/flow.css?inline'
 import { VERSIONS } from '../versions/index.js'
 import type { Engine } from '../engine/types'
 import { APP } from '../config'
@@ -53,20 +54,22 @@ export function AppStage({ fit, version }: Props) {
       document.documentElement.dataset.version = version
       if (loaded) {
         const [{ default: next }, screens] = loaded
-        style.textContent = styleSheet(next, import.meta.env.BASE_URL)
+        style.textContent = styleSheet(next, import.meta.env.BASE_URL) + flowCss
         if (skin.current) {
           skin.current.setVersion(next)
           return
         }
+        const trail = engine.current?.trail
         engine.current?.destroy()
         engine.current = skin.current = startApp({
-          app: APP.id, v, vo, version: next, screens: screens.default as Record<string, string[]>, start: screen.current, openPartner, onScreen, debug,
+          app: APP.id, v, vo, version: next, screens: screens.default as Record<string, string[]>, start: screen.current, trail, openPartner, onScreen, debug,
         })
       } else {
+        const trail = engine.current?.trail
         engine.current?.destroy()
         skin.current = null
-        style.textContent = kitCss + kitAppCss
-        engine.current = startKit({ app: APP.id, v, vo, start: screen.current, openPartner, onScreen, debug })
+        style.textContent = kitCss + kitAppCss + flowCss
+        engine.current = startKit({ app: APP.id, v, vo, start: screen.current, trail, openPartner, onScreen, debug })
       }
     }
     void show()

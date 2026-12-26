@@ -1,4 +1,4 @@
-import type { Engine } from '../engine/types'
+import type { Engine, Trail } from '../engine/types'
 import type { LoadedVersion } from '../versions/index.js'
 
 export interface AppOptions {
@@ -10,6 +10,8 @@ export interface AppOptions {
   screens: Record<string, string[]>
   /** Screen to open first. Without it the app starts with the splash. */
   start?: string
+  /** The way back from the design that was showing before. */
+  trail?: Trail
   openPartner?: () => void
   onScreen?: (screen: string) => void
   debug?: boolean
