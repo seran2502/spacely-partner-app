@@ -3,7 +3,7 @@ import { R, TABS, AUTO, FAQ } from './routes.js'
 import { draw, fit, asset } from './render.js'
 import { TOP_NAVS } from './navs.js'
 import art from './data/art.json'
-import { push, beforeLogin, spaceAt, toSpace, carry, signedOut, addWayBack, addPhotos, galleryOf, flowTap } from '../flow/flow.js'
+import { push, beforeLogin, spaceAt, toSpace, carry, signedOut, addWayBack, addPhotos, flowTap } from '../flow/flow.js'
 import { forSpace, isSpacePage, nameOf, PAGE_OF } from '../flow/spaces.js'
 
 const TAP = '.btn,.li,.ch,.lk,.ib,.ib18,.rd,.fab,.ws,.srch,.hm-s,.hm-f,.hm-c,.hm-l,.hl-x,.hl-b,.hl-g,.o,.vis0,.tk19,.ac19,.ut>div,.sgp span,.rr,.cd,.inp,.shx,.sys19>div,.sys19 .tx,.r,.sw,.cbx,.radio,.av,.lr16,.pin,.ac,.sq,.opt,.row,.nx18,.f1.col,.col.ctr,.ph,.photo'
@@ -20,7 +20,7 @@ const iconOf = e => {
 }
 
 const BADGE = /<span class="badge [^>]*>(?:(?!<\/i>).)*<\/i>[^<]*<\/span>/s
-/** Adds the pages of the two spaces that were only cards, and the photo viewer of the Partner app. */
+/** Adds the pages of the two spaces that were only cards. */
 function withSpaces(screens, app) {
   if (app !== 's') return screens
   const [, group, html] = screens['S-027'], trust = screens['S-027R'][2].match(/<span[^>]*>Verified<\/span><span[^>]*>[^<]*<\/span>/)?.[0]
@@ -385,7 +385,6 @@ export function startApp({ app, v, vo, version, screens: drawn, onScreen, openPa
     const f = flowTap(el)
     if (f === 'home') { tab(home()); return true }
     if (f === 'back') { if (!back()) tab(home()); return true }
-    if (f === 'photos') { go(galleryOf(app)); return true }
     if (el.closest('.sgp span,.sw,.cbx,.radio,[data-save]') && !R[cur()]?.[label(el)]) return shared(el)
     for (let e = el; e && e !== v; e = e.parentElement) { const f = find(e); if (f !== undefined && act(f, e)) return true }
     return shared(el)

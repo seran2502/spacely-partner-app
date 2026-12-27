@@ -1,16 +1,12 @@
-/* Getting back and looking at photos: the bar that stays while a page scrolls, the Home button and the photo carousel.
+/* Getting back and looking at photos: the bar that stays while a page scrolls, Home on result pages and the photo carousel.
    Shared by the Original design and the 45 versions; colours come from the design that is showing. */
 #v .fl-bar{-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);position:absolute;left:0;right:0;top:54px;height:56px;z-index:33;display:flex;align-items:center;gap:2px;padding:0 10px;background:var(--card,var(--bg,#fff));color:var(--ink0,var(--ink));box-shadow:0 1px 0 var(--ln,var(--line,#ddd)),0 6px 16px -10px rgba(0,0,0,.35);opacity:0;transform:translateY(-100%);visibility:hidden;transition:transform .18s ease-out,opacity .18s ease-out,visibility 0s .18s}
 #v .fl-bar.on{opacity:1;transform:none;visibility:visible;transition-delay:0s}
 #v .fl-bar button{all:unset;box-sizing:border-box;flex:none;width:44px;height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:12px;-webkit-tap-highlight-color:transparent}
 #v .fl-bar button:active{opacity:.6}
 #v .fl-bar .fl-t{flex:1;min-width:0;margin-left:4px;font-weight:600;font-size:16px;line-height:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#v .fl-pair{display:flex;align-items:center;gap:8px;flex:none}
 #v .fl-solo{position:absolute;left:14px;top:58px;z-index:31}
-/* a centred title reaches under the buttons */
-#v .topbar .ttl{pointer-events:none}
-#v .fl-home:not(.fl-solo){position:relative;z-index:1}
-#v .fl-home,#v [data-tohome],#v [data-photos]{cursor:pointer}
+#v .fl-home{cursor:pointer}
 
 #v .fl-ph{position:relative}
 #v .fl-tr{position:absolute;inset:0;z-index:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;border-radius:inherit}
