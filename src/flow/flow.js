@@ -51,17 +51,66 @@ function backButton() {
   b.innerHTML = svg(BACK, 24)
   return b
 }
+// ---------- the way to Activity
+// Pages about one enquiry or one visit, and the part of Activity each belongs to.
+const ACTIVITY = [
+  [/^S-(037|038|040|041)$/, 'S-054'],
+  [/^S-(044b?|046|048[bG]?)$/, 'S-055'],
+  [/^S-05[0-2]$/, 'S-056'],
+  [/^P-059K?$/, 'P-056'],
+  [/^P-06[256]$/, 'P-068'],
+  [/^P-07(0[bc]?|1)$/, 'P-069'],
+]
+// Questions that open on top of one of these pages.
+const OVER = /^(S-0(39|47|49)|P-06[047])$/
+/** The Activity page an enquiry or a visit is listed on. */
+export const activityOf = id => ACTIVITY.find(([ids]) => ids.test(id))?.[1]
+export const tapsActivity = el => !!el.closest('[data-toactivity]')
+
+function activityLink() {
+  const b = document.createElement('button')
+  b.type = 'button'
+  b.className = 'fl-act fb'
+  b.dataset.toactivity = '1'
+  b.setAttribute('aria-label', 'Go to Activity')
+  b.innerHTML = '<span>Activity</span>'
+  return b
+}
+/** Puts the link at the right end of the line that holds Back. */
+function addActivity(back) {
+  const line = back.parentElement, link = activityLink()
+  const inRow = getComputedStyle(line).display === 'flex' && getComputedStyle(back).position !== 'absolute'
+  if (inRow) {
+    const right = line.classList.contains('topbar') ? line.lastElementChild : line
+    right.append(link)
+  } else {
+    // Back lies on a photo: the link gets the same light plate and sits across from it
+    const photo = back.closest('.ph,.photo') || line, at = back.getBoundingClientRect(), box = photo.getBoundingClientRect(), k = box.width / photo.offsetWidth || 1
+    link.classList.add('own')
+    link.style.top = (at.top + at.height / 2 - box.top) / k - 20 + 'px'
+    link.style.right = 20 - (line.closest('.phone').getBoundingClientRect().right - box.right) / k + 'px'
+    photo.append(link)
+  }
+}
+
 const isBack = e => /M19 12H5|M18 6 ?L? ?6 18|M6 6l12 12/.test(e.innerHTML)
 
 /** Adds a bar with Back that appears once the page's own Back has scrolled away. Result pages drawn without Back get one. */
 export function addWayBack(phone, id, title) {
   const result = RESULTS.test(id)
-  if ((signedOut(id) && !result) || phone.querySelector('.dim,.hm-dim')) return
+  if (signedOut(id) && !result) return
   const back = [...phone.querySelectorAll('.ib,.ib18,.rd,.hl-b')].find(e => isBack(e) && !e.closest('.toast,.tst,.cta,.sheet'))
+  if (phone.querySelector('.dim,.hm-dim')) {
+    // the page behind the question looks the same as before the question
+    if (back && OVER.test(id)) addActivity(back)
+    return
+  }
   if (!back && result) {
     phone.classList.add('fl-res')
     phone.append(backButton())
   }
+  const activity = activityOf(id)
+  if (back && activity) addActivity(back)
   const scroll = phone.querySelector('.scroll')
   if (!back || !scroll || !scroll.contains(back) || back.closest('[style*="z-index:20"]')) return
   const bar = document.createElement('div')
@@ -70,6 +119,7 @@ export function addWayBack(phone, id, title) {
   const heading = title || phone.querySelector('.hl-top .hm-s .ell')?.textContent || back.parentElement.querySelector('.h3,.ttl')?.textContent || scroll.querySelector('.h0,.h1,.fh')?.textContent || ''
   bar.innerHTML = `<button type="button" data-toback="1" aria-label="Back">${svg(BACK)}</button><span class="fl-t"></span>`
   bar.lastElementChild.textContent = heading
+  if (activity) bar.append(activityLink())
   phone.append(bar)
   const at = back.getBoundingClientRect().bottom - scroll.getBoundingClientRect().top + scroll.scrollTop
   const k = scroll.getBoundingClientRect().width / scroll.offsetWidth || 1

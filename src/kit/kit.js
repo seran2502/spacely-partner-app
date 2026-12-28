@@ -1,7 +1,7 @@
 // Spacely Phase 1B screen kit. Generated from the approved preview kit; edit the kit, then regenerate.
 // @ts-nocheck
 window.__logo="<svg class=\"lg\" width=\"__W__\" height=\"__H__\" viewBox=\"0 0 824 182\" style=\"display:block;overflow:visible\"><g class=\"mk\"><path d=\"M62 22H147L85 114H0Z\" fill=\"#FF5B37\" class=\"ma\"/><path d=\"M127 67H192L130 158.500H42L66 123H89Z\" fill=\"#0D1116\" class=\"mb\"/></g><path class=\"lt\" fill=\"#0D1116\" d=\"M246 112.6H271.5Q272.1 118 275.3 120.9Q278.5 123.8 283.7 123.8Q289.1 123.8 292.1 121.3Q295.2 118.9 295.2 114.5Q295.2 110.9 292.8 108.5Q290.3 106.1 286.7 104.6Q283.2 103 276.6 101.1Q267 98.1 261 95.2Q255 92.2 250.6 86.5Q246.3 80.7 246.3 71.5Q246.3 57.7 256.2 49.9Q266.2 42.2 282.2 42.2Q298.4 42.2 308.4 49.9Q318.4 57.7 319.1 71.6H293.1Q292.8 66.8 289.6 64.1Q286.4 61.4 281.3 61.4Q277 61.4 274.3 63.7Q271.7 66 271.7 70.3Q271.7 75.1 276.1 77.8Q280.6 80.4 290.2 83.5Q299.7 86.7 305.7 89.7Q311.6 92.6 316 98.2Q320.3 103.9 320.3 112.7Q320.3 121.1 316 128Q311.8 134.8 303.6 138.9Q295.5 143 284.4 143Q273.6 143 265.1 139.5Q256.5 136 251.4 129.1Q246.3 122.2 246 112.6Z\"/><path class=\"lt\" fill=\"#0D1116\" d=\"M383.1 62.6Q392.8 62.6 400.7 67.5Q408.5 72.4 413.1 81.6Q417.6 90.7 417.6 102.7Q417.6 114.8 413.1 124Q408.5 133.2 400.7 138.1Q392.8 143.1 383.1 143.1Q375 143.1 368.8 139.8Q362.5 136.4 359 131.1V179.3H335V63.8H359V74.8Q362.5 69.4 368.7 66Q374.9 62.6 383.1 62.6ZM376 83.5Q368.8 83.5 363.9 88.7Q358.9 93.9 358.9 102.9Q358.9 111.9 363.9 117Q368.8 122.2 376 122.2Q383.1 122.2 388.2 117Q393.2 111.7 393.2 102.7Q393.2 93.8 388.3 88.6Q383.3 83.5 376 83.5Z\"/><path class=\"lt\" fill=\"#0D1116\" d=\"M460 62.6Q468.3 62.6 474.5 66Q480.7 69.4 484.1 74.8V63.8H508.1V142H484.1V130.9Q480.6 136.4 474.4 139.8Q468.1 143.1 459.9 143.1Q450.3 143.1 442.5 138.1Q434.6 133.2 430.1 124Q425.5 114.8 425.5 102.7Q425.5 90.7 430.1 81.6Q434.6 72.4 442.5 67.5Q450.3 62.6 460 62.6ZM467 83.5Q459.9 83.5 454.9 88.6Q449.9 93.8 449.9 102.7Q449.9 111.7 454.9 117Q459.9 122.2 467 122.2Q474.2 122.2 479.1 117Q484.1 111.9 484.1 102.9Q484.1 93.9 479.1 88.7Q474.2 83.5 467 83.5Z\"/><path class=\"lt\" fill=\"#0D1116\" d=\"M560 62.6Q574.7 62.6 584.6 70.3Q594.5 78.1 597.6 92.1H572Q568.8 83.1 559.6 83.1Q553 83.1 549 88.2Q545.1 93.3 545.1 102.9Q545.1 112.4 549 117.5Q553 122.6 559.6 122.6Q568.8 122.6 572 113.7H597.6Q594.5 127.4 584.5 135.3Q574.6 143.1 560 143.1Q548.5 143.1 539.6 138.2Q530.7 133.3 525.7 124.2Q520.7 115.1 520.7 102.9Q520.7 90.7 525.7 81.6Q530.7 72.4 539.6 67.5Q548.5 62.6 560 62.6Z\"/><path class=\"lt\" fill=\"#0D1116\" d=\"M683.7 108.6H629.4Q630 115.9 634.1 119.8Q638.2 123.6 644.3 123.6Q653.2 123.6 656.7 116.1H682.3Q680.3 123.8 675.2 129.9Q670.1 136.1 662.3 139.6Q654.6 143.1 645.1 143.1Q633.6 143.1 624.6 138.2Q615.6 133.3 610.6 124.2Q605.6 115.1 605.6 102.9Q605.6 90.7 610.5 81.6Q615.5 72.4 624.5 67.5Q633.5 62.6 645.1 62.6Q656.5 62.6 665.3 67.4Q674.1 72.2 679.1 81Q684.1 89.8 684.1 101.6Q684.1 105 683.7 108.6ZM659.5 95.3Q659.5 89.1 655.3 85.5Q651.1 81.8 644.8 81.8Q638.8 81.8 634.6 85.3Q630.5 88.9 629.5 95.3Z\"/><path class=\"lt\" fill=\"#0D1116\" d=\"M720.7 38.2V142H696.7V38.2Z\"/><path class=\"lt\" fill=\"#0D1116\" d=\"M818 63.8 768.9 179.2H743.1L761.1 139.3L729.2 63.8H756L774.1 112.7L792.1 63.8Z\"/></svg>";window.__mark="<g class=\"mk\"><path d=\"M62 22H147L85 114H0Z\" fill=\"#FF5B37\" class=\"ma\"/><path d=\"M127 67H192L130 158.500H42L66 123H89Z\" fill=\"#0D1116\" class=\"mb\"/></g>";
-import { push, beforeLogin, spaceAt, toSpace, carry, signedOut, addWayBack, addPhotos, tapsBack } from '../flow/flow.js'
+import { push, beforeLogin, spaceAt, toSpace, carry, signedOut, addWayBack, addPhotos, tapsBack, tapsActivity, activityOf } from '../flow/flow.js'
 import { forSpace, isSpacePage, nameOf, PAGE_OF } from '../flow/spaces.js'
 // ---- lib.js
 // Spacely refined preview kit (Phase 1, isolated; not app code)
@@ -502,7 +502,7 @@ SC.s_notifs=()=>page({top:topbar('Notifications',{line:true,right:`<span class="
 SC.s_notifs_empty=()=>page({top:topbar('Notifications',{line:true}),padTop:122,body:`<div class="content">${empty('bell','No notifications yet','Replies from partners and visit updates will show up here.','Browse spaces')}</div>`});
 
 // ---------- enquiries ----------
-SC.s_enquiry_sent=()=>msgScreen({ic:'seal',tone:'ok',title:'Enquiry sent',body:'Arjun K. has your enquiry for Ambattur Warehouse. He usually replies in about 3 hours.',pri:'Request a visit',sec:'View my enquiry',close:true});
+SC.s_enquiry_sent=()=>msgScreen({ic:'seal',tone:'ok',title:'Enquiry sent',body:'Arjun K. has your enquiry for Ambattur Warehouse. He usually replies in about 3 hours.',pri:'Request a visit',sec:'Go to Activity',close:true});
 function sEnquiry({status,stage,callout='',acts='',extra=''}){
  return page({top:topbar('Enquiry',{line:true}),padTop:122,cta:acts?ctaBar(acts,acts.split('class="btn').length>2?170:110):'',body:`<div class="content col g16">
  <div class="card col g12"><div class="row sp"><span class="t-over">ENQUIRY · SENT 18 DEC</span>${badge(status)}</div>${summary().replace('class="card" style="padding:12px"','style=""')}</div>${callout}
@@ -519,7 +519,7 @@ function sVisit({status,tone,title,sub,acts='',extra='',note=true}){
  <div class="card col g12" style="border-color:${bd}"><div class="row sp"><span class="t-over">SITE VISIT</span>${badge(status)}</div><div class="t-section">${title}</div><div class="t-sec">${sub}</div></div>${extra}
  ${summary()}<div class="card row g12" style="padding:12px 16px"><div class="av">AK</div><div class="f1 col"><span class="t-card">Arjun K.</span><span class="t-sec">Broker</span></div><div class="ib bd">${I('chat',20)}</div><div class="ib bd">${I('phone',20)}</div></div>
  ${note?`<div class="note">${I('info',16)}<span>Agree rent and deposit directly with the partner. We don’t collect them.</span></div>`:''}</div>`})}
-SC.s_visit_submitted=()=>msgScreen({ic:'seal',tone:'ok',title:'Visit requested',body:'We asked Arjun K. for Tue 22 Dec, 10:00 AM at Ambattur Warehouse. You’ll get the full address once he confirms.',pri:'View visit',sec:'Back to the space',close:true});
+SC.s_visit_submitted=()=>msgScreen({ic:'seal',tone:'ok',title:'Visit requested',body:'We asked Arjun K. for Tue 22 Dec, 10:00 AM at Ambattur Warehouse. You’ll get the full address once he confirms.',pri:'View visit',sec:'Go to Activity',close:true});
 SC.s_visit_pending=()=>sVisit({status:'Requested',tone:'wa',title:D.visit,sub:'Waiting for Arjun to confirm. Most partners answer within a day.',acts:`<div class="row g12">${btn('Change time','sec f1')}${btn('Cancel request','sec f1')}</div>`,extra:kv([['Address','Shown after Arjun confirms'],['Your note','I’d like to see the loading dock']])});
 SC.s_visit_reschedule=()=>page({top:topbar('Change visit time',{line:true}),padTop:122,cta:ctaBar(btn('Ask for Wed 23 Dec, 11:30 AM','pri full'),110),body:`<div class="content col g24"><div class="callout" style="background:var(--surf);border-color:var(--line)"><span class="mut">${I('cal',20)}</span><div class="col"><span class="b6">Current request</span><span class="mut">${D.visit}</span></div></div>
  <div class="col g12"><span class="t-label">Pick a new day</span>${calendar(23,[27])}</div><div class="col g12"><span class="t-label">Times on Wed 23 Dec</span>${times(1)}</div><div class="note">${I('info',16)}<span>Arjun gets the new time and confirms again.</span></div></div>`});
@@ -969,13 +969,13 @@ const R = {
 'S-033':{'Browse spaces':'home'},
 'S-034':{'Send enquiry':{go:'S-036',replace:1},'~1 Jan 2027':'S-074'},
 'S-035':{'Send enquiry':{go:'S-036',replace:1}},
-'S-036':{'Request a visit':{go:'S-042',replace:1},'View my enquiry':{go:'S-037',replace:1}},
+'S-036':{'Request a visit':{go:'S-042',replace:1},'Go to Activity':{tab:'S-054'}},
 'S-037':{'Remind Arjun':'S-038','Cancel enquiry':'S-039'},
 'S-039':{'Cancel enquiry':{back:1,then:{go:'S-040',replace:1}},'Keep enquiry':'<'},
 'S-040':{'Send a new enquiry':'S-034'},
 'S-041':{'Request a visit':'S-042','WhatsApp':null,'Call':null},
 'S-042':{'~Request Tue 22 Dec':{go:'S-043',replace:1}},
-'S-043':{'View visit':{go:'S-044',replace:1},'Back to the space':'space'},
+'S-043':{'View visit':{go:'S-044',replace:1},'Go to Activity':{tab:'S-055'}},
 'S-044':{'Change time':'S-045','Cancel request':'S-049'},
 'S-045':{'~Ask for':{back:1,then:{go:'S-044b',replace:1}}},
 'S-046':{'~Accept Thu 24 Dec':'S-047','Pick another time':'S-045'},
@@ -1221,6 +1221,7 @@ export function startKit(opts){
   return false}
  function route(el){
   const id=cur(),R0=R[id]||{},keys=Object.keys(R0);
+  if(tapsActivity(el))return act({tab:activityOf(id)},el);
   if(tapsBack(el))return act(R0['@back']||'<',el);
   for(let e=el;e&&e!==v;e=e.parentElement){
    if(!e.matches||!e.matches(CAND))continue;

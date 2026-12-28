@@ -26,3 +26,11 @@
 /* a mouse cannot swipe, so it gets arrows */
 @media (hover:hover) and (pointer:fine){#v .fl-ar{display:flex}}
 @media (prefers-reduced-motion:reduce){#v .fl-bar,#v .fl-dots>i{transition:none}}
+
+/* The way to Activity, at the right of the top line of an enquiry or a visit. */
+#v .fl-act{all:unset;box-sizing:border-box;flex:none;margin-left:auto;min-width:44px;height:44px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px;line-height:20px;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#v .fl-act>span{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
+#v .fl-act:active{opacity:.6}
+#v .topbar .fl-act{margin-right:10px}
+#v .fl-act.own{position:absolute;z-index:5;height:40px;padding:0 14px;border-radius:20px;background:#fff;color:#1d2433}
+#v .fl-act:focus-visible{outline:3px solid currentColor;outline-offset:2px}
