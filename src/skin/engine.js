@@ -3,7 +3,7 @@ import { R, TABS, AUTO, FAQ } from './routes.js'
 import { draw, fit, asset } from './render.js'
 import { TOP_NAVS } from './navs.js'
 import art from './data/art.json'
-import { push, beforeLogin, spaceAt, toSpace, carry, signedOut, addWayBack, addPhotos, tapsBack } from '../flow/flow.js'
+import { push, beforeLogin, spaceAt, toSpace, carry, signedOut, addWayBack, addPhotos, tapsBack, tapsActivity, activityOf } from '../flow/flow.js'
 import { forSpace, isSpacePage, nameOf, PAGE_OF } from '../flow/spaces.js'
 
 const TAP = '.btn,.li,.ch,.lk,.ib,.ib18,.rd,.fab,.ws,.srch,.hm-s,.hm-f,.hm-c,.hm-l,.hl-x,.hl-b,.hl-g,.o,.vis0,.tk19,.ac19,.ut>div,.sgp span,.rr,.cd,.inp,.shx,.sys19>div,.sys19 .tx,.r,.sw,.cbx,.radio,.av,.lr16,.pin,.ac,.sq,.opt,.row,.nx18,.f1.col,.col.ctr,.ph,.photo'
@@ -382,6 +382,7 @@ export function startApp({ app, v, vo, version, screens: drawn, onScreen, openPa
     }, 1000)
   }
   function tapped(el) {
+    if (tapsActivity(el)) { tab(activityOf(cur())); return true }
     if (tapsBack(el)) { if (!back()) tab(home()); return true }
     if (el.closest('.sgp span,.sw,.cbx,.radio,[data-save]') && !R[cur()]?.[label(el)]) return shared(el)
     for (let e = el; e && e !== v; e = e.parentElement) { const f = find(e); if (f !== undefined && act(f, e)) return true }

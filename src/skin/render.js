@@ -162,7 +162,8 @@ export function draw(v, app, html, place = {}) {
   })
   // boxed sections are kept apart by one gap, so the space some blocks bring for the ruled look goes
   if (root.classList.contains('sect-box')) each('.scroll>.ct.col.g12>*', e => {
-    if (!e.previousElementSibling || e.matches('.cd,.sq,.row')) e.style.removeProperty('margin-top')
+    if (!e.previousElementSibling && e.querySelector(':scope>.ch')) e.style.setProperty('margin-top', '12px', 'important') // filter buttons under the tabs
+    else if (!e.previousElementSibling || e.matches('.cd,.sq,.row')) e.style.removeProperty('margin-top')
   })
   if (v.dress) v.dress(root, u, app)
   return root
