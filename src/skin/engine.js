@@ -124,6 +124,7 @@ export function startApp({ app, v, vo, version, screens: drawn, onScreen, openPa
         if (name && find(e, id)) button(name, '')
       } else if (meaning(e, id) !== undefined && !e.querySelector('[role=button]')) button(e, label(e) ? '' : { back: 'Back', x: 'Close', msg: 'Chats', chat: 'Chats', phone: 'Call', dots: 'More', target: 'My location', locf: 'My location', bell: 'Notifications', share: 'Share', search: 'Search', heart: 'Save space' }[iconOf(e)] || (e.parentElement.nextElementSibling?.matches('[style*="repeat(7"]') ? (e.previousElementSibling ? 'Next month' : 'Previous month') : 'Open'))
     })
+    new Set([...el.querySelectorAll('.sq[role=button]')].filter(e => group(e)).map(e => e.parentElement)).forEach(pressed)
     if (/^P-03[78]$/.test(id)) el.querySelectorAll('.ph>span.cW').forEach(e => button(e, 'Remove photo'))
     el.querySelectorAll('.nav.v16>div').forEach(e => { button(e, ''); if (e.classList.contains('on')) e.setAttribute('aria-current', 'page') })
     el.querySelectorAll('[data-menu]').forEach(e => button(e, e.dataset.menu === 'open' ? '' : 'Close menu'))
@@ -273,18 +274,34 @@ export function startApp({ app, v, vo, version, screens: drawn, onScreen, openPa
   }
   const look = (e, from) => { e.className = from.c; e.style.cssText = from.s }
   const read = e => ({ c: e.className, s: e.style.cssText })
+  /** Tiles of which any number can be chosen, also none or all. */
+  const looks = new WeakMap()
+  function chooseMany(e) {
+    const row = e.parentElement
+    if (!looks.has(row)) {
+      const all = [...row.children], on = all.find(c => SEL.test(c.className)), off = all.find(c => !SEL.test(c.className))
+      looks.set(row, { on: read(on), off: read(off) })
+    }
+    look(e, looks.get(row)[SEL.test(e.className) ? 'off' : 'on'])
+    button(e, '')
+    pressed(row)
+  }
+  /** The colour shows what is chosen; this says it to a screen reader. */
+  const pressed = row => [...row.children].forEach(c => { if (c.matches('.sq[role=button]')) c.setAttribute('aria-pressed', SEL.test(c.className)) })
   function choose(e) {
+    if (cur() === 'P-033' && e.matches('.sq')) { chooseMany(e); return true }
     const g = group(e)
     if (!g) { if (e.matches('.ch')) { e.classList.toggle('on'); return true } return false }
     if (g.on.length === 1) {
       if (g.on[0] === e) return true
-      const a = read(e), b = read(g.on[0]), tick = g.on[0].querySelector(':scope>.bgK')
+      const a = read(e), b = read(g.on[0])
       look(e, b); look(g.on[0], a)
-      if (tick) e.append(tick)
     } else {
       const other = g.all.find(c => g.on.includes(c) !== g.on.includes(e))
       if (other) look(e, read(other))
     }
+    g.all.forEach(c => { if (c.matches('.sq')) button(c, '') })
+    pressed(e.parentElement)
     e.tabIndex = 0
     return true
   }
@@ -351,7 +368,7 @@ export function startApp({ app, v, vo, version, screens: drawn, onScreen, openPa
     const cross = el.closest('.ph>span.cW')
     if (cross && /^P-03[78]$/.test(cur())) return removePhoto(cross.parentElement)
     if (day(el)) return true
-    const c = el.closest('.ch,.sgp span,.r') || [el, el.parentElement, el.parentElement?.parentElement, el.parentElement?.parentElement?.parentElement].find(e => e?.matches?.('.sq,.opt,.col.ctr') && group(e))
+    const c = el.closest('.ch,.sgp span,.r') || [el, el.parentElement, el.parentElement?.parentElement, el.parentElement?.parentElement?.parentElement].find(e => e?.matches?.('.sq,.opt,.col.ctr') && (group(e) || looks.has(e.parentElement)))
     if (c && choose(c)) { retitle(); return true }
     return false
   }
