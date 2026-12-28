@@ -1,7 +1,7 @@
 // The spaces a seeker can open, and what changes in a screen drawn for Ambattur Warehouse when another space is the
 // chosen one. Used by the Original design (kit.js) and by the 45 versions (skin/engine.js).
 
-/** Photos of each space or listing, first one first, with the words under the photo. */
+/** Photos of each space or listing, first one first, with what it shows. */
 export const PHOTOS = {
   amb: [['amb', 'Inside'], ['amb_ext', 'Outside'], ['dock', 'Loading dock'], ['amb_in2', 'Main hall'], ['power', 'Power backup']],
   gui: [['gui', 'Front'], ['shop', 'Road side'], ['parking', 'Parking']],
@@ -26,7 +26,7 @@ export const PAGE_OF = { amb: 'S-027', gui: 'S-027G', red: 'S-027R', mad: 'S-027
 export const isSpacePage = id => /^S-027/.test(id)
 
 /** Screens that continue with the space chosen before them. */
-const FOLLOW = new Set(['S-017', 'S-028', 'S-029', 'S-030', 'S-031', 'S-034', 'S-035', 'S-036', 'S-037', 'S-038', 'S-039', 'S-040', 'S-042', 'S-043', 'S-044', 'S-044b', 'S-045', 'S-049', 'S-051', 'S-074', 'S-075', 'S-076', 'S-078', 'S-094', 'P-104'])
+const FOLLOW = new Set(['S-017', 'S-029', 'S-030', 'S-031', 'S-034', 'S-035', 'S-036', 'S-037', 'S-038', 'S-039', 'S-040', 'S-042', 'S-043', 'S-044', 'S-044b', 'S-045', 'S-049', 'S-051', 'S-074', 'S-075', 'S-076', 'S-078', 'S-094'])
 export const follows = id => FOLLOW.has(id)
 
 const AMB = {

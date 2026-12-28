@@ -81,7 +81,7 @@ Add `switcher=0` to the address to hide the button, for example `?v=07&switcher=
 - `src/versions/NN-name/`: one folder per version. `theme.css` holds the colours, corner sizes, fonts and own rules; `index.js` holds the home page and says which kind of card, navigation, details page and dashboard it uses.
 - `src/versions/index.js`: the list in the switcher. A version is only downloaded when it is chosen.
 - `src/skin/`: what all versions share. `data/screens.json` has the screens without a style, `render.js` dresses them, `engine.js` runs them (taps, typing, going back), `parts.js` has the cards and dashboards, `navs.js` has the navigation patterns.
-- `src/flow/`: what the Original design and all versions share. `flow.js` has the way back, the Home button, the bar that stays while a page scrolls and the photo carousel; `spaces.js` has the photos of each space and keeps the chosen space through log in, enquiry and visit.
+- `src/flow/`: what the Original design and all versions share. `flow.js` has the way back, the bar with Back that stays while a page scrolls and the photo carousel; `spaces.js` has the photos of each space and keeps the chosen space through log in, enquiry and visit.
 - `src/hooks/useVersion.ts`, `src/components/VersionSwitcher.tsx`: the choice and the button.
 - `public/versions/`: fonts and photos.
 

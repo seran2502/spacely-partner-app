@@ -1,7 +1,7 @@
 // Spacely Phase 1B screen kit. Generated from the approved preview kit; edit the kit, then regenerate.
 // @ts-nocheck
 window.__logo="<svg class=\"lg\" width=\"__W__\" height=\"__H__\" viewBox=\"0 0 824 182\" style=\"display:block;overflow:visible\"><g class=\"mk\"><path d=\"M62 22H147L85 114H0Z\" fill=\"#FF5B37\" class=\"ma\"/><path d=\"M127 67H192L130 158.500H42L66 123H89Z\" fill=\"#0D1116\" class=\"mb\"/></g><path class=\"lt\" fill=\"#0D1116\" d=\"M246 112.6H271.5Q272.1 118 275.3 120.9Q278.5 123.8 283.7 123.8Q289.1 123.8 292.1 121.3Q295.2 118.9 295.2 114.5Q295.2 110.9 292.8 108.5Q290.3 106.1 286.7 104.6Q283.2 103 276.6 101.1Q267 98.1 261 95.2Q255 92.2 250.6 86.5Q246.3 80.7 246.3 71.5Q246.3 57.7 256.2 49.9Q266.2 42.2 282.2 42.2Q298.4 42.2 308.4 49.9Q318.4 57.7 319.1 71.6H293.1Q292.8 66.8 289.6 64.1Q286.4 61.4 281.3 61.4Q277 61.4 274.3 63.7Q271.7 66 271.7 70.3Q271.7 75.1 276.1 77.8Q280.6 80.4 290.2 83.5Q299.7 86.7 305.7 89.7Q311.6 92.6 316 98.2Q320.3 103.9 320.3 112.7Q320.3 121.1 316 128Q311.8 134.8 303.6 138.9Q295.5 143 284.4 143Q273.6 143 265.1 139.5Q256.5 136 251.4 129.1Q246.3 122.2 246 112.6Z\"/><path class=\"lt\" fill=\"#0D1116\" d=\"M383.1 62.6Q392.8 62.6 400.7 67.5Q408.5 72.4 413.1 81.6Q417.6 90.7 417.6 102.7Q417.6 114.8 413.1 124Q408.5 133.2 400.7 138.1Q392.8 143.1 383.1 143.1Q375 143.1 368.8 139.8Q362.5 136.4 359 131.1V179.3H335V63.8H359V74.8Q362.5 69.4 368.7 66Q374.9 62.6 383.1 62.6ZM376 83.5Q368.8 83.5 363.9 88.7Q358.9 93.9 358.9 102.9Q358.9 111.9 363.9 117Q368.8 122.2 376 122.2Q383.1 122.2 388.2 117Q393.2 111.7 393.2 102.7Q393.2 93.8 388.3 88.6Q383.3 83.5 376 83.5Z\"/><path class=\"lt\" fill=\"#0D1116\" d=\"M460 62.6Q468.3 62.6 474.5 66Q480.7 69.4 484.1 74.8V63.8H508.1V142H484.1V130.9Q480.6 136.4 474.4 139.8Q468.1 143.1 459.9 143.1Q450.3 143.1 442.5 138.1Q434.6 133.2 430.1 124Q425.5 114.8 425.5 102.7Q425.5 90.7 430.1 81.6Q434.6 72.4 442.5 67.5Q450.3 62.6 460 62.6ZM467 83.5Q459.9 83.5 454.9 88.6Q449.9 93.8 449.9 102.7Q449.9 111.7 454.9 117Q459.9 122.2 467 122.2Q474.2 122.2 479.1 117Q484.1 111.9 484.1 102.9Q484.1 93.9 479.1 88.7Q474.2 83.5 467 83.5Z\"/><path class=\"lt\" fill=\"#0D1116\" d=\"M560 62.6Q574.7 62.6 584.6 70.3Q594.5 78.1 597.6 92.1H572Q568.8 83.1 559.6 83.1Q553 83.1 549 88.2Q545.1 93.3 545.1 102.9Q545.1 112.4 549 117.5Q553 122.6 559.6 122.6Q568.8 122.6 572 113.7H597.6Q594.5 127.4 584.5 135.3Q574.6 143.1 560 143.1Q548.5 143.1 539.6 138.2Q530.7 133.3 525.7 124.2Q520.7 115.1 520.7 102.9Q520.7 90.7 525.7 81.6Q530.7 72.4 539.6 67.5Q548.5 62.6 560 62.6Z\"/><path class=\"lt\" fill=\"#0D1116\" d=\"M683.7 108.6H629.4Q630 115.9 634.1 119.8Q638.2 123.6 644.3 123.6Q653.2 123.6 656.7 116.1H682.3Q680.3 123.8 675.2 129.9Q670.1 136.1 662.3 139.6Q654.6 143.1 645.1 143.1Q633.6 143.1 624.6 138.2Q615.6 133.3 610.6 124.2Q605.6 115.1 605.6 102.9Q605.6 90.7 610.5 81.6Q615.5 72.4 624.5 67.5Q633.5 62.6 645.1 62.6Q656.5 62.6 665.3 67.4Q674.1 72.2 679.1 81Q684.1 89.8 684.1 101.6Q684.1 105 683.7 108.6ZM659.5 95.3Q659.5 89.1 655.3 85.5Q651.1 81.8 644.8 81.8Q638.8 81.8 634.6 85.3Q630.5 88.9 629.5 95.3Z\"/><path class=\"lt\" fill=\"#0D1116\" d=\"M720.7 38.2V142H696.7V38.2Z\"/><path class=\"lt\" fill=\"#0D1116\" d=\"M818 63.8 768.9 179.2H743.1L761.1 139.3L729.2 63.8H756L774.1 112.7L792.1 63.8Z\"/></svg>";window.__mark="<g class=\"mk\"><path d=\"M62 22H147L85 114H0Z\" fill=\"#FF5B37\" class=\"ma\"/><path d=\"M127 67H192L130 158.500H42L66 123H89Z\" fill=\"#0D1116\" class=\"mb\"/></g>";
-import { push, beforeLogin, spaceAt, toSpace, carry, signedOut, addWayBack, addPhotos, galleryOf, flowTap } from '../flow/flow.js'
+import { push, beforeLogin, spaceAt, toSpace, carry, signedOut, addWayBack, addPhotos, tapsBack } from '../flow/flow.js'
 import { forSpace, isSpacePage, nameOf, PAGE_OF } from '../flow/spaces.js'
 // ---- lib.js
 // Spacely refined preview kit (Phase 1, isolated; not app code)
@@ -490,10 +490,6 @@ SC.s_noresults=()=>page({padTop:54,body:`<div style="position:absolute;top:54px;
   <div class="row g8"><div class="ib" style="margin-left:-10px">${I('back')}</div><div class="inp f1">${I('search',20)}<span class="f1">Perungudi</span></div><div class="ib bd" style="width:48px;height:48px">${I('sliders',20)}</div></div>
   <div class="row g8" style="margin-top:12px"><span class="chip on">5,000+ sq. ft. ${I('x',14)}</span><span class="chip on">Up to ₹15,000 ${I('x',14)}</span></div></div>
  <div class="content" style="padding-top:132px">${empty('search','No spaces match yet','No space in Perungudi is 5,000 sq. ft. or more for up to ₹15,000. Try a bigger budget or a nearby area.','Clear filters','Search all of Chennai')}</div>`});
-SC.s_gallery=()=>`<div class="phone" style="background:#0D1116;color:#fff">${sb(true)}<div class="row sp" style="position:absolute;top:58px;left:10px;right:10px;z-index:5"><div class="ib" style="color:#fff">${I('x')}</div><span class="b6" style="font-size:15px">2 / 5</span><div class="ib" style="color:#fff">${I('share',20)}</div></div>
- <div class="photo" style="position:absolute;left:0;right:0;top:230px;height:300px;background-image:${img('dock')}"></div>
- <div style="position:absolute;left:20px;right:20px;top:548px" class="col g4"><span class="b6">Loading dock</span><span style="font-size:14px;color:#BDB9B2">Ambattur Warehouse · Sample photo</span></div>
- <div class="row g8" style="position:absolute;left:20px;right:20px;bottom:56px">${['amb_ext','dock','amb','amb_in2','power'].map((p,i)=>`<div class="thumb" style="width:60px;height:60px;border-radius:10px;background-image:${img(p)};${i===1?'outline:2px solid #fff;outline-offset:2px':'opacity:.6'}"></div>`).join('')}</div><div class="home-ind" style="background:#fff"></div></div>`;
 SC.s_report=()=>page({top:topbar('Report this listing',{line:true,back:'x'}),padTop:122,cta:ctaBar(btn('Send report','pri full'),110),body:`<div class="content col g24">${summary()}
  <div class="col g12"><span class="t-label">What’s wrong?</span><div class="list">${['Details are wrong or misleading','Space is no longer available','Photos don’t match the space','Partner asked for payment outside the agreement','Something else'].map((t,i)=>`<div class="li" style="padding:12px 16px"><span class="t-body f1">${t}</span><div class="radio ${i===1?'on':''}"></div></div>`).join('')}</div></div>
  <div class="fld"><div class="t-label">Tell us more <span class="mut3" style="font-weight:400">(optional)</span></div><div class="inp ta">Arjun said on the phone it was let last week.</div></div>
@@ -562,7 +558,7 @@ SC.s_changepw=()=>changePw('s');SC.s_notifset=()=>notifSettings('s');SC.s_lang=(
 // common states
 SC.s_skeleton=()=>page({app:'s',navOn:0,padTop:54,body:`<div class="content col g16"><div class="row sp" style="height:52px"><div class="sk" style="width:150px;height:20px"></div><div class="sk" style="width:44px;height:44px;border-radius:12px"></div></div><div class="sk" style="height:32px;width:80%"></div><div class="sk" style="height:48px;border-radius:12px"></div>${skCard()}${skCard()}</div>`});
 SC.s_offline=()=>msgScreen({app:'s',ic:'wifioff',tone:'ne',title:'You’re offline',body:'Check your internet connection. Your saved spaces are still here.',pri:'Try again',sec:'See saved spaces',top:false});
-SC.s_error=()=>msgScreen({app:'s',ic:'alert',tone:'er',title:'Something went wrong',body:'We couldn’t load this page. It’s not you. Try again in a moment.',pri:'Try again',sec:'Go to Home'});
+SC.s_error=()=>msgScreen({app:'s',ic:'alert',tone:'er',title:'Something went wrong',body:'We couldn’t load this page. It’s not you. Try again in a moment.',pri:'Try again'});
 
 // ---- 1b_p.js
 // ===== Phase 1B: Spacely Partner =====
@@ -878,7 +874,6 @@ const SCREENS={
 'P-043':[()=>SC.p_add3(),()=>OV.unsaved(),'Leave without saving'],
 'P-044':[()=>SC.p_submitted(),null,'Listing submitted'],
 'P-045':[()=>SC.p_l_review(),null,'Under review'],
-'P-104':[()=>SC.s_gallery(),null,'Photos'],
 'P-046':[()=>SC.p_l_live(),null,'Live'],
 'P-047':[()=>SC.p_l_changes(),null,'Changes required'],
 'P-048':[()=>SC.p_l_fix(),null,'Fix and resubmit'],
@@ -963,11 +958,10 @@ const R = {
 'S-024':{'Clear filters':{go:'S-022',replace:1},'Search all of Chennai':{go:'S-022',replace:1},'.inp':'S-020','@sliders':'S-025'},
 'S-025':{'Show 3 spaces':'<','Reset':null},
 'S-026':{'~Lowest rent':(e)=>e.closest('.sheet')?{back:1,then:{go:'S-022L',replace:1}}:null,'~Largest space':(e)=>e.closest('.sheet')?{back:1,then:{go:'S-022S',replace:1}}:null,'~':(e)=>e.closest('.sheet')&&e.querySelector&&e.querySelector('.radio')?'<':null},
-'S-027':{'@share':'S-029','.photo':'S-028','Send enquiry':member('S-034'),'~Request a visit':member('S-042'),'~Report this listing':'S-030','Message':member('S-034'),'Call':callPartner,'@heart':(e,st)=>st.guest?'S-017':{go:'S-027S',replace:1}},
-'S-027G':{'@share':'S-029','.photo':'S-028','Send enquiry':member('S-034'),'~Request a visit':member('S-042'),'~Report this listing':'S-030','Message':member('S-034'),'Call':callPartner},
-'S-027R':{'@share':'S-029','.photo':'S-028','Send enquiry':member('S-034'),'~Request a visit':member('S-042'),'~Report this listing':'S-030','Message':member('S-034'),'Call':callPartner},
-'S-027S':{'@share':'S-029','.photo':'S-028','Send enquiry':member('S-034'),'~Request a visit':member('S-042'),'~Report this listing':'S-030','Message':member('S-034'),'Call':callPartner,'@heart':{go:'S-027',replace:1},'@heartF':{go:'S-027',replace:1},'~Saved. Tap':{tab:'S-053'}},
-'S-028':{'@share':'S-029'},
+'S-027':{'@share':'S-029','Send enquiry':member('S-034'),'~Request a visit':member('S-042'),'~Report this listing':'S-030','Message':member('S-034'),'Call':callPartner,'@heart':(e,st)=>st.guest?'S-017':{go:'S-027S',replace:1}},
+'S-027G':{'@share':'S-029','Send enquiry':member('S-034'),'~Request a visit':member('S-042'),'~Report this listing':'S-030','Message':member('S-034'),'Call':callPartner},
+'S-027R':{'@share':'S-029','Send enquiry':member('S-034'),'~Request a visit':member('S-042'),'~Report this listing':'S-030','Message':member('S-034'),'Call':callPartner},
+'S-027S':{'@share':'S-029','Send enquiry':member('S-034'),'~Request a visit':member('S-042'),'~Report this listing':'S-030','Message':member('S-034'),'Call':callPartner,'@heart':{go:'S-027',replace:1},'@heartF':{go:'S-027',replace:1},'~Saved. Tap':{tab:'S-053'}},
 'S-029':{'~WhatsApp':backSaying('Opening WhatsApp.'),'~Copy link':backSaying('Link copied.'),'~Email':backSaying('Opening your email app.'),'~Message':backSaying('Opening messages.'),'~More':'<'},
 'S-030':{'Send report':{go:'S-031',replace:1}},
 'S-031':{'Back to the space':'space'},
@@ -1116,7 +1110,7 @@ const EXTRA={
 'S-045':{'~Ask for':{back:1,then:{go:'S-044b',replace:1}}},
 'S-052':{'Still interested':'S-034','Not for me':'S-022'},
 'S-070':{'Try again':'home','See saved spaces':{tab:'S-053'}},
-'S-071':{'Try again':'home','Go to Home':'home'},
+'S-071':{'Try again':'home'},
 'S-072':{'Retry':{go:'S-073',replace:1},'Save changes':{go:'S-073',replace:1}},
 'S-074':{'~Choose':'<'},
 'S-075':{'~Use':'<'},
@@ -1158,7 +1152,6 @@ add(['P-037','P-038'],{'@x':'gone'});
 // the preview shows the page, its buttons belong to the seeker
 const preview=toast('Seekers use this. You are looking at a preview.');
 add(['P-042'],{'@share':preview,'@heart':preview,'Message':preview,'Call':preview,'Request a visit':preview,'Report this listing':preview,'Send enquiry':preview});
-add(['P-104'],{'@share':toast('Link copied.')});
 
 // Spacely Phase 1B app engine: renders the approved screens and makes every flow tappable.
 const CAND='.dialog .col>div,.btn,.li,.chip,.link,.card,.it,.s,.ib,.fab,.callout,.kv,.inp,.otp,.photo,.thumb,.drop,.toast,.hscroll>*,.row.g4,.row.sp,.av,.list>div,span.b6,.badge,.sec-h span';
@@ -1227,11 +1220,8 @@ export function startKit(opts){
   if(t.go){go(t.go,t.replace);return true}
   return false}
  function route(el){
-  const f=flowTap(el);
-  if(f==='home')return act('home',el);
-  if(f==='back')return act('<',el);
-  if(f==='photos'&&!el.closest('.link,.btn')){go(galleryOf(app));return true}
   const id=cur(),R0=R[id]||{},keys=Object.keys(R0);
+  if(tapsBack(el))return act(R0['@back']||'<',el);
   for(let e=el;e&&e!==v;e=e.parentElement){
    if(!e.matches||!e.matches(CAND))continue;
    const txt=norm(e.innerText);
@@ -1259,7 +1249,7 @@ export function startKit(opts){
   if(route(el)||generic(el)){ev.preventDefault()}};
  const onFocus=ev=>{const e=ev.target;if(e.classList&&e.classList.contains('ph')){e.textContent='';e.classList.remove('ph')}const f=e.closest&&e.closest('.inp');if(f)f.classList.add('focus')};
  const onBlur=ev=>{const f=ev.target.closest&&ev.target.closest('.inp');if(f&&!f.classList.contains('err'))f.classList.remove('focus')};
- const onKey=ev=>{if((ev.key==='Enter'||ev.key===' ')&&ev.target.matches('[data-tohome],[data-photos],[data-thumb]')&&!ev.target.matches('button')){ev.preventDefault();ev.target.click()}};
+ const onKey=ev=>{if((ev.key==='Enter'||ev.key===' ')&&ev.target.matches('.fl-solo')){ev.preventDefault();ev.target.click()}};
  v.addEventListener('keydown',onKey);v.addEventListener('click',onClick);v.addEventListener('focusin',onFocus);v.addEventListener('focusout',onBlur);
  // start: splash, then Welcome (or ?screen=ID)
  const q=opts.start;

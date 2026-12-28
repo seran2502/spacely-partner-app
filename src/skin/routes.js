@@ -12,7 +12,7 @@ const nothing = say('This is a sample. Nothing was sent.')
 
 const social = { Google: login, Facebook: login }
 const search = { '.hl-x': 'S-025', '~first': 'S-026', Map: 'S-087', 'Clear all': repl('S-022b'), '.hm-f.on': repl('S-022b'), '.hm-f': 'S-025', '.hm-s': 'S-020' }
-const details = (send, visit) => ({ '@share': 'S-029', '~ of ': 'S-028', 'Send enquiry': member(send), 'Request a visit': member(visit), 'Report this listing': 'S-030', 'Read more': say('That is the full text of this sample.'), '@chat': member('S-094'), '@msg': member('S-094'), '@phone': st => (st.guest ? 'S-017' : say('Calling the partner.')) })
+const details = (send, visit) => ({ '@share': 'S-029', 'Send enquiry': member(send), 'Request a visit': member(visit), 'Report this listing': 'S-030', 'Read more': say('That is the full text of this sample.'), '@chat': member('S-094'), '@msg': member('S-094'), '@phone': st => (st.guest ? 'S-017' : say('Calling the partner.')) })
 const actTabs = { Saved: { tab: 'S-053' }, Enquiries: { tab: 'S-054' }, Visits: { tab: 'S-055' }, '@chat': 'S-093', '@msg': 'S-093' }
 const hostTabs = { Enquiries: { tab: 'P-056' }, Visits: { tab: 'P-068' }, '@chat': 'P-102', '@msg': 'P-102' }
 const visitDetails = place => ({ Reschedule: 'S-045', 'Cancel visit': 'S-049', 'Cancel request': 'S-049', Directions: say(`Opening directions to ${place}.`), Copy: say('Address copied.'), '@chat': 'S-094', '@msg': 'S-094', '@phone': say('Calling the partner.'), '~sq. ft.': place === 'Guindy Commercial Space' ? 'S-027G' : 'S-027' })
@@ -86,7 +86,7 @@ export const R = {
   'S-063': { 'Save password': close(say('Password saved.')), 'Forgot password?': 'S-011' },
   'S-065': { Save: close(say('Language saved.')) },
   'S-066': { '~?': 'faq', '~Chat with support': nothing, '~Email support': say('Opening your email app.') },
-  'S-070': { 'Try again': 'home', 'See saved spaces': { tab: 'S-053' } }, 'S-071': { 'Try again': 'home', 'Go to Home': 'home' },
+  'S-070': { 'Try again': 'home', 'See saved spaces': { tab: 'S-053' } }, 'S-071': { 'Try again': 'home' },
   'S-072': { Retry: repl('S-073'), 'Save changes': repl('S-073') },
   'S-074': { '~Choose': '<' }, 'S-075': { '~Use': '<' }, 'S-076': { '.r': '<' },
   'S-077': { 'Allow while using the app': 'home', 'Allow once': 'home', 'Don’t allow': '<' },
@@ -169,8 +169,6 @@ const partner = { '@chat': 'S-094', '@msg': 'S-094', '@phone': say('Calling the 
 for (const id of ['S-037', 'S-038', 'S-046', 'S-051', 'S-052']) R[id] = { ...partner, ...R[id] }
 R['S-072'] = { ...R['S-062'], ...R['S-072'] }
 R['S-073'] = R['S-062']
-R['S-028'] = { '@share': 'S-029' }
-R['P-104'] = { '@share': say('Link copied.') }
 // the preview shows the page, its buttons belong to the seeker
 const preview = say('Seekers use this. You are looking at a preview.')
 R['P-042'] = { ...R['P-042'], '@share': preview, '@heart': preview, '@chat': preview, '@msg': preview, '@phone': preview, 'Request a visit': preview, 'Report this listing': preview, 'Read more': say('That is the full text of this sample.') }

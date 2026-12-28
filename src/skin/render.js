@@ -160,6 +160,10 @@ export function draw(v, app, html, place = {}) {
     if (!r || +r[1] < 7 || (h && +r[1] >= h / 2 - 1) || e.closest('.card,.home')) return
     e.style.borderRadius = !h || h > 130 ? 'var(--r-box,var(--r-card))' : 'var(--r-thumb)'
   })
+  // boxed sections are kept apart by one gap, so the space some blocks bring for the ruled look goes
+  if (root.classList.contains('sect-box')) each('.scroll>.ct.col.g12>*', e => {
+    if (!e.previousElementSibling || e.matches('.cd,.sq,.row')) e.style.removeProperty('margin-top')
+  })
   if (v.dress) v.dress(root, u, app)
   return root
 }

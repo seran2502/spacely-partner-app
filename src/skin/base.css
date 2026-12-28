@@ -99,13 +99,39 @@
 .pict{display:flex;align-items:center;justify-content:center;position:relative;flex:none;overflow:visible;color:var(--pict,currentColor)}
 .hrt0{fill:none}.hrt0.on{fill:var(--hot);color:var(--hot)}
 
-/* sections: ruled (default), or boxed */
+/* sections: ruled (default), or boxed. Boxed: 20 px to the edge of the page, 18 and 16 px inside a card, one gap between cards */
+.sect-box .ct{padding-left:20px;padding-right:20px}
 .sect-box .ct.col.g12{gap:var(--gap,12px)}
-.sect-box .ct.col.g12>.cd,.sect-box .ct.col.g12>:not(.cd)>.cd{background:var(--card)!important;border-radius:var(--r-card)!important;padding:18px 16px!important;border:0!important;box-shadow:var(--shadow)!important;margin:0}
-.sect-box .ct.col.g12>.cd.fl{padding:4px 16px!important}
-.sect-box .ct.col.g12>:not(.cd){margin-top:8px}
-.sect-box .ct.col.g12>.cd .li+.li{border-top:1px solid var(--ln)}
-.sect-box .ct{padding-left:16px;padding-right:16px}
+.sect-box .ct>.cd,.sect-box .ct.col.g12>:not(.cd)>.cd,.sect-box .ct.col.g12>.sq.bgW{background:var(--card)!important;border-radius:var(--r-card)!important;padding:18px 16px!important;border:0!important;box-shadow:var(--shadow)!important;margin:0}
+.sect-box .ct>.cd.fl{padding:4px 16px!important}
+.sect-box .ct.col.g12>:not(.cd,.sq,.row,.inp,.srch,.sgp,:first-child){margin-top:8px}
+.sect-box .ct>.cd .li+.li{border-top:1px solid var(--ln)}
+.sect-box .st19+.ct,.sect-box .wt.b+.ct{padding-top:12px}.sect-box .scroll>div:first-child:not(.ct,.ph,.wt)+.ct{padding-top:16px}
+.sect-box .ct.col.g12>:first-child:not(.cd){margin-top:0!important}
+.sect-box .ct>.cd .card-box{box-shadow:none}.sect-box .ct>.cd .card-box .pic{border-radius:var(--r-thumb)}.sect-box .ct>.cd .card-box .in{padding:12px 0 0}
+.sect-box:has(>.at16) .scroll>.ct>.cd:first-child{margin-top:12px}
+.sect-box .ct>div:has(>.nt){padding-left:0!important;padding-right:0!important}
+/* a row on its own tile keeps its icons off the edge; where the page and the tile share a colour it stays flush */
+.phone:not(.th01,.th02,.th08,.th09,.th14,.th20,.th30,.th36,.th43,.th45) .bx16{padding-left:16px!important;padding-right:16px!important}
+
+/* the page's own Back: arrow and title start at the same place on every page */
+.phone .ab{padding-bottom:4px}
+.phone .ab>.ib:first-child{margin-left:-2px}.phone .ab>.srch:last-child{margin-right:12px}
+.phone .scroll>div:first-child>.row:first-child>.ib:first-child{margin-left:-6px}
+.phone .scroll>div:first-child>.row:first-child[style*="height: 52px"]{height:48px!important;margin-bottom:4px}
+.phone .hl-top>.hl-r{margin-top:-4px;margin-bottom:4px}.phone .hl-top .hl-b{margin-left:-14px}
+.phone.ms19>.ib[style*="left:10px"]{left:6px!important;top:58px!important}
+.phone.ms19>.col>div:first-child{margin-left:0!important}.phone.ms19>.col>div:first-child:has([data-ill=plug]){margin-left:14px!important}
+
+/* small parts that did not fit or sat off the edge */
+.phone .hl-d{display:flex!important;align-items:center}.phone .hl-d>svg{flex:none}
+.phone .sgp{flex-wrap:nowrap}.phone .sgp span{flex:1 1 0;min-width:0;padding-left:2px!important;padding-right:2px!important}
+.phone .sgp:has(>:nth-child(4)) span{--z:14;letter-spacing:-.01em}
+.phone .oc17{--z:14;padding-left:8px!important;padding-right:4px!important;letter-spacing:-.015em}
+.phone .row.g6:has(>.ch[style*="flex: 1 1 auto"]):not(:has(>:nth-child(4))){flex-wrap:nowrap}.phone .row.g6:not(:has(>:nth-child(4)))>.ch[style*="flex: 1 1 auto"]{padding:0 6px!important;white-space:nowrap}
+.phone .rr.l .c{width:100%}
+.phone .pill[style*="right: 14px"]{right:20px!important}
+.phone .p3[style="padding: 0px 6px;"]{padding:0!important}
 
 /* ---- shared cards */
 .phone .card{position:relative;min-width:0;display:block}
@@ -185,10 +211,11 @@
 .phone>div,.phone>.ib{--x:0}
 
 /* ---- space details */
-.phone.det-inset .scroll>.ph:first-child{margin:112px 16px 0;height:220px!important;border-radius:var(--r-card);overflow:visible}
-.phone.det-inset .scroll>.ph:first-child>.row.sp{left:-6px!important;right:-6px!important;top:-54px!important}
-.phone.det-inset .scroll>.ph:first-child>div:has(>.rd:only-child){left:-6px!important;top:-54px!important}.phone.det-inset .scroll>.ph:first-child>.cW:not(.row):last-child{left:16px!important;right:16px!important;bottom:16px!important}
-.phone.det-inset .scroll>.ph:first-child+.row.sp{left:10px!important;right:10px!important;top:58px!important}.phone.det-inset .scroll:has(>.ph:first-child){display:flow-root}
+.phone.det-inset .scroll>.ph:first-child{margin:112px 20px 0;height:260px!important;border-radius:var(--r-card);overflow:visible}
+.phone.det-inset .scroll>.ph:first-child>.row.sp{left:0!important;right:0!important;top:-56px!important}
+.phone.det-inset .scroll>.ph:first-child>div:has(>.rd:only-child){left:0!important;top:-56px!important}.phone.det-inset .scroll>.ph:first-child>.cW:not(.row):last-child{left:16px!important;right:16px!important;bottom:16px!important}
+.phone.det-inset .scroll>.ph:first-child+.row.sp{left:20px!important;right:20px!important;top:56px!important}.phone.det-inset .scroll:has(>.ph:first-child){display:flow-root}
+.phone.det-inset .scroll>.ph:first-child~.ct:not(.ct~.ct){padding-top:var(--gap,12px)!important}
 .phone.det-inset .sbP{color:var(--ink0)}
 .phone.det-sheet .scroll>.ph:first-child{height:390px!important}.phone.det-sheet .scroll>.ph:first-child+.ct{position:relative;margin-top:-34px;background:var(--bg);border-radius:var(--r-sheet) var(--r-sheet) 0 0}
 .phone.det-sheet .scroll>.ph:first-child>.row.g6{bottom:48px!important}
