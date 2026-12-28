@@ -9,3 +9,4 @@
 .th40 .tck>div{display:grid;grid-template-columns:98px 1fr 58px;align-items:center;gap:10px;min-height:56px;border-bottom:1px solid var(--ln)}.th40 .tck i{height:10px;background:#1a1e30}.th40 .tck b{display:block;height:10px;background:#19e3ff}.th40 .tck>div>:last-child{text-align:right}
 .th40 .cmd{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:22px}.th40 .cmd>div{height:52px;background:#1a1e30;display:flex;align-items:center;gap:10px;padding:0 12px;clip-path:var(--cut2);color:#fcee0a;--ink:#f2f4ff}
 .th40 .home .hm-ls{gap:0}.th40 .home .card-line .z13{white-space:normal}.th40 .cta,.th40 .ab{border-color:#2a2f47}.th40 .wt.b{border-bottom:1px solid #3a405e}.th40 .wt0 .tx{color:#fcee0a}.th40 .kp0 .z26{color:#fcee0a}.th40 .pn0{--ink:var(--ink0)}.th40 .pn0.on{--ink:#0b0d16}.th40 .h1{font-size:28px!important}
+.th40 .oc17.tx{--z:13}

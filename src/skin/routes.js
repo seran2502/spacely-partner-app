@@ -86,7 +86,7 @@ export const R = {
   'S-063': { 'Save password': close(say('Password saved.')), 'Forgot password?': 'S-011' },
   'S-065': { Save: close(say('Language saved.')) },
   'S-066': { '~?': 'faq', '~Chat with support': nothing, '~Email support': say('Opening your email app.') },
-  'S-070': { 'Try again': 'home', 'See saved spaces': { tab: 'S-053' } }, 'S-071': { 'Try again': 'home', 'Go to Home': 'home' },
+  'S-070': { 'Try again': 'home', 'See saved spaces': { tab: 'S-053' } }, 'S-071': { 'Try again': 'home' },
   'S-072': { Retry: repl('S-073'), 'Save changes': repl('S-073') },
   'S-074': { '~Choose': '<' }, 'S-075': { '~Use': '<' }, 'S-076': { '.r': '<' },
   'S-077': { 'Allow while using the app': 'home', 'Allow once': 'home', 'Don’t allow': '<' },

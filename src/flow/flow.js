@@ -1,7 +1,6 @@
 // What both designs share when a person moves around: the way back and the photos of a space.
 import { PHOTOS, SPACE_OF, PAGE_OF, follows, isSpacePage, nameOf } from './spaces.js'
 
-const HOME = '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v11h14V9"/><path d="M10 20v-6h4v6"/>'
 const BACK = '<path d="M19 12H5M11 6l-6 6 6 6"/>'
 const svg = (d, s = 22) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`
 const calm = () => matchMedia('(prefers-reduced-motion:reduce)').matches
@@ -38,40 +37,44 @@ export const carry = (trail, has) => (trail || []).filter(id => has(id) && !WAIT
 /** Before logging in there is no Home to go to. */
 export const signedOut = id => /^(S-00\d|S-01[0-3]|S-08[1-6]|P-00\d|P-01[0-6]|splash)$/.test(id)
 
-// ---------- the bar that stays, and Home on result pages
-// Results that some designs draw without a Back button.
-const RESULTS = /^(S-036|S-043|P-044|P-088|P-09[3469]|P-100)$/
+// ---------- the bar that stays, and Back on result pages
+// Results that are drawn without a Back button. Not here: a finished sign-up, an ended session and a payment on its way.
+const RESULTS = /^(S-036|S-043|S-07[01]|S-084|P-044|P-08[678]|P-09[3469]|P-100)$/
 
-function homeButton() {
+function backButton() {
   const b = document.createElement('div')
-  b.className = 'ib fl-home fl-solo'
-  b.dataset.tohome = '1'
+  b.className = 'ib fl-solo'
+  b.dataset.toback = '1'
   b.tabIndex = 0
   b.setAttribute('role', 'button')
-  b.setAttribute('aria-label', 'Go to Home')
-  b.innerHTML = svg(HOME)
+  b.setAttribute('aria-label', 'Back')
+  b.innerHTML = svg(BACK, 24)
   return b
 }
 const isBack = e => /M19 12H5|M18 6 ?L? ?6 18|M6 6l12 12/.test(e.innerHTML)
 
-/** Adds a bar with Back that appears once the page's own Back has scrolled away. Result pages drawn without Back get Home. */
+/** Adds a bar with Back that appears once the page's own Back has scrolled away. Result pages drawn without Back get one. */
 export function addWayBack(phone, id, title) {
-  if (signedOut(id) || phone.querySelector('.dim,.hm-dim')) return
+  const result = RESULTS.test(id)
+  if ((signedOut(id) && !result) || phone.querySelector('.dim,.hm-dim')) return
   const back = [...phone.querySelectorAll('.ib,.ib18,.rd,.hl-b')].find(e => isBack(e) && !e.closest('.toast,.tst,.cta,.sheet'))
-  if (!back && RESULTS.test(id) && ![...phone.querySelectorAll('.nav')].some(n => n.offsetHeight)) phone.append(homeButton())
+  if (!back && result) {
+    phone.classList.add('fl-res')
+    phone.append(backButton())
+  }
   const scroll = phone.querySelector('.scroll')
   if (!back || !scroll || !scroll.contains(back) || back.closest('[style*="z-index:20"]')) return
   const bar = document.createElement('div')
   bar.className = 'fl-bar fb'
   bar.inert = true
-  const heading = title || back.parentElement.querySelector('.h3,.ttl')?.textContent || scroll.querySelector('.h0,.h1,.fh')?.textContent || ''
+  const heading = title || phone.querySelector('.hl-top .hm-s .ell')?.textContent || back.parentElement.querySelector('.h3,.ttl')?.textContent || scroll.querySelector('.h0,.h1,.fh')?.textContent || ''
   bar.innerHTML = `<button type="button" data-toback="1" aria-label="Back">${svg(BACK)}</button><span class="fl-t"></span>`
   bar.lastElementChild.textContent = heading
   phone.append(bar)
   const at = back.getBoundingClientRect().bottom - scroll.getBoundingClientRect().top + scroll.scrollTop
   const k = scroll.getBoundingClientRect().width / scroll.offsetWidth || 1
   const show = () => {
-    const on = scroll.scrollTop > at / k - 58
+    const on = scroll.scrollTop > at / k - 48
     bar.classList.toggle('on', on)
     bar.inert = !on
   }
@@ -87,9 +90,16 @@ const counterIn = root => {
   return null
 }
 
-/** Turns a photo into a row of photos that slides sideways. Returns a function that shows photo i. */
-function carousel(box, list, { url, start, onChange, dots }) {
+/** Turns a photo into a row of photos that slides sideways, with the name of the photo and dots along its lower edge. */
+function carousel(box, list, { url, start, onChange }) {
   const count = counterIn(box), row = document.createElement('div')
+  // the drawn "1 of 4" looks like a button that opens the photos, so the dots take its place
+  const same = e => e.textContent.trim() === count.data.trim()
+  let chip = count?.parentElement
+  while (chip && chip !== box && chip.parentElement !== box && same(chip.parentElement)) chip = chip.parentElement
+  const placed = chip?.closest('[style*="bottom"]')
+  const low = placed && box.contains(placed) ? parseFloat(getComputedStyle(placed).bottom) || 14 : 14
+  if (chip && chip !== box) chip.remove()
   const skin = box.style.backgroundImage
   row.className = 'fl-tr'
   row.innerHTML = list.map(() => '<i></i>').join('')
@@ -101,16 +111,17 @@ function carousel(box, list, { url, start, onChange, dots }) {
   box.classList.add('fl-ph')
   box.style.backgroundImage = 'none'
   box.prepend(row)
-  let marks = null
+  const foot = document.createElement('div')
+  foot.className = 'fl-foot'
+  foot.setAttribute('aria-hidden', 'true')
+  foot.style.paddingBottom = low + 'px'
+  foot.innerHTML = `<span class="fl-cap fb"></span>${list.length > 1 ? `<span class="fl-dots">${list.map(() => '<i></i>').join('')}</span>` : ''}`
+  row.after(foot)
+  // words the design itself puts on the photo stay, and the dots go to the top right of them
+  const words = [...box.children].find(e => e !== row && e !== foot && e.textContent.trim() && getComputedStyle(e).position === 'absolute' && e.offsetTop > box.offsetHeight / 2)
+  if (words) foot.classList.add('bare')
+  const cap = foot.firstElementChild, marks = foot.querySelector('.fl-dots')
   if (list.length > 1) {
-    if (dots) {
-      marks = document.createElement('div')
-      marks.className = 'fl-dots'
-      marks.innerHTML = list.map(() => '<i></i>').join('')
-      const near = count?.parentElement.closest('[style*="bottom"]')
-      marks.style.bottom = (near ? parseFloat(getComputedStyle(near).bottom) + near.offsetHeight / 2 - 8 : 14) + 'px'
-      box.append(marks)
-    }
     for (const [cls, name, d, by] of [['p', 'Previous photo', '<path d="m15 6-6 6 6 6"/>', -1], ['n', 'Next photo', '<path d="m9 6 6 6-6 6"/>', 1]]) {
       const b = document.createElement('button')
       b.type = 'button'
@@ -125,7 +136,7 @@ function carousel(box, list, { url, start, onChange, dots }) {
   const mark = i => {
     if (i === now) return
     now = i
-    if (count) count.data = count.data.replace(/\d+ (of|\/) \d+/, (_, w) => `${i + 1} ${w} ${list.length}`)
+    cap.textContent = list[i][1]
     marks?.querySelectorAll('i').forEach((e, n) => e.classList.toggle('on', n === i))
     const [prev, next] = box.querySelectorAll('.fl-ar')
     if (prev) { prev.disabled = i === 0; next.disabled = i === list.length - 1 }
@@ -152,18 +163,17 @@ export function addPhotos(phone, id, { space, url, seen, original }) {
   const pages = isSpacePage(id) || /^(S-017|S-029|S-031|P-04[25-79]A?|P-054)$/.test(id)
   const box = pages && [...phone.querySelectorAll('.scroll .photo,.scroll .ph')].find(e => e.offsetHeight >= 150)
   if (!box) return
-  carousel(box, list, { url, start: seen[space], dots: true, onChange: i => { seen[space] = i } })
+  carousel(box, list, { url, start: seen[space], onChange: i => { seen[space] = i } })
   if (phone.querySelector('.dim,.hm-dim')) return
   box.tabIndex = 0
   box.setAttribute('role', 'group')
   box.setAttribute('aria-label', `Photos of ${nameOf(space, original)}. Use the arrow keys to see more.`)
 }
 
-/** What a tap on one of these means: 'home', 'back' or ''. A Back button is often drawn on a photo or a card that can be
-    tapped too, so it is looked at before anything around it. */
-export function flowTap(el) {
-  if (el.closest('[data-tohome]')) return 'home'
-  if (el.closest('[data-toback]')) return 'back'
+/** Whether a tap means Back. A Back button is often drawn on a photo or a card that can be tapped too, so it is looked
+    at before anything around it. */
+export function tapsBack(el) {
+  if (el.closest('[data-toback]')) return true
   const b = el.closest('.ib,.ib18,.rd,.hl-b')
-  return b && b.innerHTML.includes('M19 12H5') ? 'back' : ''
+  return !!b && b.innerHTML.includes('M19 12H5')
 }
