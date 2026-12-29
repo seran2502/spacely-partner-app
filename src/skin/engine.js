@@ -1,10 +1,10 @@
 // Runs the screens as an app: draws one screen, finds what a tap means, and keeps the way back.
 import { R, TABS, AUTO, FAQ } from './routes.js'
 import { draw, fit, asset } from './render.js'
-import { TOP_NAVS } from './navs.js'
 import art from './data/art.json'
-import { push, beforeLogin, spaceAt, toSpace, carry, signedOut, addWayBack, addPhotos, tapsBack, tapsActivity, activityOf } from '../flow/flow.js'
+import { push, beforeLogin, spaceAt, toSpace, signedOut, addWayBack, addPhotos, tapsBack, tapsActivity, activityOf } from '../flow/flow.js'
 import { forSpace, isSpacePage, nameOf, PAGE_OF } from '../flow/spaces.js'
+import { withResults } from '../flow/results.js'
 
 const TAP = '.btn,.li,.ch,.lk,.ib,.ib18,.rd,.fab,.ws,.srch,.hm-s,.hm-f,.hm-c,.hm-l,.hl-x,.hl-b,.hl-g,.o,.vis0,.tk19,.ac19,.ut>div,.sgp span,.rr,.cd,.inp,.shx,.sys19>div,.sys19 .tx,.r,.sw,.cbx,.radio,.av,.lr16,.pin,.ac,.sq,.opt,.row,.nx18,.f1.col,.col.ctr,.ph,.photo'
 const norm = s => (s || '').replace(/\s+/g, ' ').trim()
@@ -19,26 +19,9 @@ const iconOf = e => {
   return SHAPES.find(([, d]) => html.includes(d))?.[0] || ''
 }
 
-const BADGE = /<span class="badge [^>]*>(?:(?!<\/i>).)*<\/i>[^<]*<\/span>/s
-/** Adds the pages of the two spaces that were only cards. */
-function withSpaces(screens, app) {
-  if (app !== 's') return screens
-  const [, group, html] = screens['S-027'], trust = screens['S-027R'][2].match(/<span[^>]*>Verified<\/span><span[^>]*>[^<]*<\/span>/)?.[0]
-  const page = k => {
-    let h = forSpace(html, k).replace(`data-k="${k}"`, 'data-k="amb"')
-    // not free yet: the calendar badge of the other space that is free later
-    const later = screens['S-027G'][2].match(BADGE)?.[0]
-    if (k === 'mad' && later) h = h.replace(BADGE, later.replace(/From 1(&nbsp;| )Jan 2027/, 'From 15&nbsp;Jan'))
-    if (k === 'mad' && trust) h = h.replace(/<span[^>]*>Phone and email verified<\/span><span[^>]*>Property papers are not verified\.<\/span>/, trust)
-    return [`Space details, ${nameOf(k)}`, group, h]
-  }
-  return { ...screens, 'S-027M': page('mad'), 'S-027C': page('bay') }
-}
-
-export function startApp({ app, v, vo, version, screens: drawn, onScreen, openPartner, start, trail, debug }) {
-  let V = version
-  const screens = withSpaces(drawn, app)
-  const st = { guest: 0, first: 0, flow: '', want: '', ...trail?.state }
+export function startApp({ app, v, vo, screens: drawn, onScreen, openPartner, start, debug }) {
+  const screens = app === 's' ? withResults(drawn) : drawn
+  const st = { guest: 0, first: 0, flow: '', want: '' }
   /** The space the open screen is about, and the photo last looked at of each. */
   let space = ''
   const seen = {}
@@ -55,7 +38,7 @@ export function startApp({ app, v, vo, version, screens: drawn, onScreen, openPa
     clearTimeout(timer)
     if (anim) vo.replaceChildren(...v.childNodes)
     space = spaceAt(id, space)
-    const el = draw(V, app, htmlOf(id), { section: screens[id][1], guest: st.guest || /^S-01[4-7]/.test(id) })
+    const el = draw(app, htmlOf(id), { guest: st.guest || /^S-01[4-7]/.test(id) })
     v.replaceChildren(el)
     // the visit just asked for keeps the day and time that were chosen
     if (st.visit && /^S-04[34]$/.test(id)) rewrite(el, st.visit)
@@ -88,6 +71,16 @@ export function startApp({ app, v, vo, version, screens: drawn, onScreen, openPa
 
   // Names and roles for keyboard and screen reader, and fields that can be typed in.
   function prepare(id, el) {
+    // under an open sheet or dialog the page cannot be used, also not with a keyboard
+    const dim = el.querySelector(':scope>.dim')
+    for (let e = dim?.previousElementSibling; e; e = e.previousElementSibling) e.inert = true
+    // the heart on the page of a space is the same as on its card
+    if (/^S-0(17|27|29|31)/.test(id)) for (const h of el.querySelectorAll('.scroll .rd')) if (iconOf(h) === 'heart') {
+      const on = !st.guest && saved.has(space || 'amb')
+      h.dataset.save = space || 'amb'
+      h.classList.remove('cH')
+      h.innerHTML = `<svg class="hrt0 ${on ? 'on' : ''}" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.300l-7.600-7.500a4.950 4.950 0 0 1 7-7l.6.6.6-.6a4.950 4.950 0 0 1 7 7z"/></svg>`
+    }
     el.querySelectorAll('[data-save]').forEach(h => {
       const on = !st.guest && saved.has(h.dataset.save)
       h.firstElementChild.classList.toggle('on', on)
@@ -127,8 +120,6 @@ export function startApp({ app, v, vo, version, screens: drawn, onScreen, openPa
     new Set([...el.querySelectorAll('.sq[role=button]')].filter(e => group(e)).map(e => e.parentElement)).forEach(pressed)
     if (/^P-03[78]$/.test(id)) el.querySelectorAll('.ph>span.cW').forEach(e => button(e, 'Remove photo'))
     el.querySelectorAll('.nav.v16>div').forEach(e => { button(e, ''); if (e.classList.contains('on')) e.setAttribute('aria-current', 'page') })
-    el.querySelectorAll('[data-menu]').forEach(e => button(e, e.dataset.menu === 'open' ? '' : 'Close menu'))
-    el.querySelector('[data-menu=open]')?.setAttribute('aria-expanded', 'false')
     if (top) [...el.children].forEach(c => { if (c !== top && !c.contains(top)) c.inert = !c.matches('.dim,.hm-dim') })
   }
   /** A field that shows a hint until something is typed. A search field also narrows the list below it. */
@@ -149,36 +140,6 @@ export function startApp({ app, v, vo, version, screens: drawn, onScreen, openPa
     e.tabIndex = 0
     e.classList.add('tap')
     if (name) e.setAttribute('aria-label', name)
-  }
-
-  // ---------- menus and swipes
-  const menuOpen = () => phone()?.classList.contains('menu-open')
-  function menu(open) {
-    const p = phone()
-    p.classList.toggle('menu-open', open)
-    p.querySelector('[data-menu=open]').setAttribute('aria-expanded', open)
-    ;[...p.children].forEach(c => { if (!c.matches('.nav')) c.inert = open })
-    p.querySelector(open ? '[data-menu=close]' : '[data-menu=open]').focus({ preventScroll: true })
-  }
-  let from = null
-  const onDown = ev => {
-    from = null
-    if (V.parts.nav !== 'swipe' || !phone()?.querySelector(':scope>.nav') || phone().querySelector('.dim,.sheet')) return
-    // rows that slide keep their own sideways drag
-    for (let e = ev.target; e && e !== v; e = e.parentElement) if (e.scrollWidth > e.clientWidth + 4 && /auto|scroll/.test(getComputedStyle(e).overflowX)) return
-    from = { x: ev.clientX, y: ev.clientY, id: ev.pointerId }
-  }
-  let swiped = 0
-  const onUp = ev => {
-    if (!from || from.id !== ev.pointerId) return
-    const dx = ev.clientX - from.x, dy = ev.clientY - from.y
-    from = null
-    if (Math.abs(dx) < 56 || Math.abs(dx) < Math.abs(dy) * 1.8) return
-    const tabs = [...phone().querySelectorAll('.nav.v16>div')], next = tabs[tabs.findIndex(t => t.classList.contains('on')) + (dx < 0 ? 1 : -1)]
-    if (!next) return
-    swiped = ev.timeStamp
-    shared(next)
-    if (!calm()) phone().animate([{ transform: `translateX(${dx < 0 ? 60 : -60}px)`, opacity: 0.4 }, { transform: 'none', opacity: 1 }], { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' })
   }
 
   // ---------- moving around
@@ -202,8 +163,9 @@ export function startApp({ app, v, vo, version, screens: drawn, onScreen, openPa
   function say(text) {
     const p = phone()
     p.querySelectorAll('.tst').forEach(t => t.remove())
-    const bar = p.querySelector(TOP_NAVS.has(V.parts.nav) || V.parts.nav === 'rail' ? '.cta' : '.cta,.nav')
-    p.insertAdjacentHTML('beforeend', `<div class="tst bgK cW tx z15 fb W5" role="status" style="bottom:${bar ? p.offsetHeight - bar.offsetTop + 12 : 56}px;padding:10px 16px!important"><span class="f1">${text}</span></div>`)
+    const bar = p.querySelector('.cta,.nav')
+    const note = /sample|separate app/.test(text), sign = note ? 'M12 11v5M12 7.500h0' : 'm5 12.500 4.500 4.500L19 7.500'
+    p.insertAdjacentHTML('beforeend', `<div class="tst${note ? ' note' : ''} tx z15 fb W5" role="status" style="bottom:${bar ? p.offsetHeight - bar.offsetTop + 12 : 56}px"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${sign}"/></svg></span><span class="f1">${text}</span></div>`)
     const t = p.lastElementChild
     if (!calm()) t.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 160, easing: 'ease-out' })
     setTimeout(() => t.remove(), 2600)
@@ -407,35 +369,24 @@ export function startApp({ app, v, vo, version, screens: drawn, onScreen, openPa
   }
   const onClick = ev => {
     if (ev.target.closest('[role=textbox]')) return
-    if (ev.timeStamp - swiped < 60) return
-    const m = ev.target.closest('[data-menu]')
-    if (m || (menuOpen() && !ev.target.closest('.nav'))) { menu(m?.dataset.menu === 'open'); return }
     if (tapped(ev.target)) ev.preventDefault()
   }
   const onKey = ev => {
     if (ev.target.closest('[role=textbox]')) { if (ev.key === 'Enter' && !ev.target.closest('.ta')) { ev.preventDefault(); ev.target.blur() } return }
-    if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.matches('[tabindex]')) { ev.preventDefault(); if (ev.target.dataset.menu) menu(ev.target.dataset.menu === 'open'); else tapped(ev.target) }
-    if (ev.key === 'Escape' && menuOpen()) { ev.preventDefault(); menu(false); return }
+    if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.matches('[tabindex]')) { ev.preventDefault(); tapped(ev.target) }
     if (ev.key === 'Escape' && v.querySelector('.dim,.hm-dim')) { ev.preventDefault(); if (!back()) tab(home()) }
   }
   v.addEventListener('click', onClick)
   v.addEventListener('keydown', onKey)
-  v.addEventListener('pointerdown', onDown)
-  v.addEventListener('pointerup', onUp)
 
-  const way = carry(trail?.stack, id => !!screens[id])
-  if (trail && way.length) { stack = way; way.forEach(id => { space = spaceAt(id, space) }); paint(cur(), false) }
-  else if (start && screens[start]) { if (/^S-01[4-7]/.test(start)) st.guest = 1; stack = [start]; paint(start, false) }
+  if (start && screens[start]) { if (/^S-01[4-7]/.test(start)) st.guest = 1; stack = [start]; paint(start, false) }
   else { const first = app === 's' ? 'S-001' : 'P-001'; stack = [first]; paint(first, false); timer = setTimeout(() => !dead && tab(app === 's' ? 'S-002' : 'P-002'), 1300) }
   const api = {
     back: leave,
     setHeight() { const p = phone(); if (p) fit(p) },
-    /** Redraws the same screen in another version. */
-    setVersion(next) { V = next; const y = phone()?.querySelector('.scroll')?.scrollTop || 0; paint(cur()); const s = phone().querySelector('.scroll'); if (s) s.scrollTop = y },
     reset() { tab(app === 's' ? 'S-002' : 'P-002') },
-    destroy() { dead = true; clearTimeout(timer); clearInterval(tick); v.removeEventListener('click', onClick); v.removeEventListener('keydown', onKey); v.removeEventListener('pointerdown', onDown); v.removeEventListener('pointerup', onUp); v.replaceChildren(); vo.replaceChildren() },
+    destroy() { dead = true; clearTimeout(timer); clearInterval(tick); v.removeEventListener('click', onClick); v.removeEventListener('keydown', onKey); v.replaceChildren(); vo.replaceChildren() },
     get current() { return cur() },
-    get trail() { return { stack: [...stack], state: { guest: st.guest, first: st.first, flow: st.flow } } },
   }
   if (debug) window.__spacely = { ...api, pop: back, go, tab, find, meaning, state: st, get current() { return cur() }, get stack() { return [...stack] }, screens: Object.keys(screens) }
   return api

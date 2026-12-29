@@ -1,5 +1,5 @@
 import { useEffect, type RefObject } from 'react'
-import type { Engine } from '../engine/types'
+import type { Engine } from '../skin/engine.js'
 
 /**
  * Makes the browser and Android back button go back inside the app. When the app has

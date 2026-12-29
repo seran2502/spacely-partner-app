@@ -2,6 +2,8 @@
 // "~text" matches a label that contains text; "@icon" matches an icon button.
 // A value is a screen id, "<" (back), "home" (current home page), {back, tab, go, replace, login, reset, set, flow, draft},
 // a function (st, el) => value, or {say} for a short message. null keeps the default behaviour (toggle, select).
+import { pageOfArea, pageOfKind } from '../flow/results.js'
+
 const say = text => ({ say: text })
 const login = { login: 1 }
 const repl = go => ({ go, replace: 1 })
@@ -11,8 +13,13 @@ const member = go => st => { if (!st.guest) return go; st.want = go; return 'S-0
 const nothing = say('This is a sample. Nothing was sent.')
 
 const social = { Google: login, Facebook: login }
+// a tile or an area leads to its own results
+const words = el => el.textContent.trim()
+const toKind = (st, el) => pageOfKind(words(el))
+const toArea = (st, el) => pageOfArea(words(el))
+const kindPage = { Filters: 'S-025', '@search': 'S-020', '.rr': toKind }
 const search = { '.hl-x': 'S-025', '~first': 'S-026', Map: 'S-087', 'Clear all': repl('S-022b'), '.hm-f.on': repl('S-022b'), '.hm-f': 'S-025', '.hm-s': 'S-020' }
-const details = (send, visit) => ({ '@share': 'S-029', 'Send enquiry': member(send), 'Request a visit': member(visit), 'Report this listing': 'S-030', 'Read more': say('That is the full text of this sample.'), '@chat': member('S-094'), '@msg': member('S-094'), '@phone': st => (st.guest ? 'S-017' : say('Calling the partner.')) })
+const details = (send, visit) => ({ '@share': 'S-029', 'Send enquiry': member(send), 'Request a visit': member(visit), 'Report this listing': 'S-030', '@chat': member('S-094'), '@msg': member('S-094'), '@phone': st => (st.guest ? 'S-017' : say('Calling the partner.')) })
 const actTabs = { Saved: { tab: 'S-053' }, Enquiries: { tab: 'S-054' }, Visits: { tab: 'S-055' }, '@chat': 'S-093', '@msg': 'S-093' }
 const hostTabs = { Enquiries: { tab: 'P-056' }, Visits: { tab: 'P-068' }, '@chat': 'P-102', '@msg': 'P-102' }
 const visitDetails = place => ({ Reschedule: 'S-045', 'Cancel visit': 'S-049', 'Cancel request': 'S-049', Directions: say(`Opening directions to ${place}.`), Copy: say('Address copied.'), '@chat': 'S-094', '@msg': 'S-094', '@phone': say('Calling the partner.'), '~sq. ft.': place === 'Guindy Commercial Space' ? 'S-027G' : 'S-027' })
@@ -44,15 +51,16 @@ export const R = {
   'S-016': { 'Log in': 'S-003', 'Sign up': 'S-005', '~Language': 'S-065', 'Help and support': 'S-066', 'Terms and conditions': 'S-067', 'Privacy policy': 'S-068' },
   'S-017': { 'Log in': 'S-003', 'Sign up': 'S-005', 'Keep browsing': '<' },
   'S-019': { 'Use my current location': 'S-077', '.li': 'home', '.pin': 'home' },
-  'S-020': { '.srch': repl('S-021'), '.ws': repl('S-021'), '.hm-s': repl('S-021'), Warehouse: 'S-023', '.rr': 'S-022', '.ch': 'S-022', 'Ambattur warehouse 1,500+ sq. ft.': 'S-022', '~Cold storage near': 'S-022', '~Guindy office': 'S-022', Clear: (st, el) => { el.closest('.scroll')?.querySelectorAll('.li,.row').forEach(r => /Ambattur warehouse|near Red Hills|Guindy office/.test(r.innerText) && !/Popular/.test(r.innerText) && r.remove()); return 'done' } },
-  'S-021': { '~See all results': 'S-022', '~Ambattur Cold Room': 'S-027C', '~Ambattur Warehouse': 'S-027', '~Ambattur': 'S-022' },
+  'S-020': { '.srch': repl('S-021'), '.ws': repl('S-021'), '.hm-s': repl('S-021'), '.rr': toKind, '.ch': toArea, 'Ambattur warehouse 1,500+ sq. ft.': 'S-022A', '~Cold storage near': 'S-022R', '~Guindy commercial': 'S-022G', Clear: (st, el) => { el.closest('.scroll')?.querySelectorAll('.li,.row').forEach(r => /Ambattur warehouse|near Red Hills|Guindy commercial/.test(r.innerText) && !/Popular/.test(r.innerText) && r.remove()); return 'done' } },
+  'S-021': { '~See all results': 'S-022', '~Ambattur Cold Room': 'S-027C', '~Ambattur Warehouse': 'S-027', '~Ambattur': 'S-022A' },
   'S-022': search, 'S-022L': search, 'S-022S': search, 'S-022b': search,
-  'S-023': { Filters: 'S-025', '@search': 'S-020', '.rr': 'S-022' },
+  'S-023': kindPage, 'S-023C': kindPage, 'S-023O': kindPage, 'S-023P': kindPage, 'S-023I': kindPage, 'S-023M': kindPage,
+  'S-022A': search, 'S-022G': search, 'S-022R': search, 'S-022P': search, 'S-022M': search, 'S-024O': search,
   'S-024': { ...search, 'Clear filters': repl('S-022b'), 'Search all of Chennai': repl('S-022') },
   'S-025': { '~Show': '<', Clear: close(repl('S-022b')), 'Clear all': close(repl('S-022b')) },
   'S-026': { 'Best match': '<', 'Lowest rent': close(repl('S-022L')), 'Largest space': close(repl('S-022S')), 'Available soonest': '<' },
   'S-027': details('S-034', 'S-042'), 'S-027G': details('S-089', 'S-091'), 'S-027R': details('S-090', 'S-092'),
-  'S-027S': { ...details('S-034', 'S-042'), View: { tab: 'S-053' } }, 'S-031': details('S-034', 'S-042'), 'S-027M': details('S-034', 'S-042'), 'S-027C': details('S-034', 'S-042'),
+  'S-027S': { ...details('S-034', 'S-042'), View: { tab: 'S-053' } }, 'S-031': details('S-034', 'S-042'), 'S-027M': details('S-034', 'S-042'), 'S-027C': details('S-034', 'S-042'), 'S-027O': details('S-034', 'S-042'), 'S-027K': details('S-034', 'S-042'), 'S-027I': details('S-034', 'S-042'),
   'S-029': { WhatsApp: close(say('Opening WhatsApp.')), 'Copy link': close(say('Link copied.')), Email: close(say('Opening your email app.')), Message: close(say('Opening messages.')), More: '<' },
   'S-030': { 'Send report': repl('S-031') },
   'S-032': { '~Visit confirmed for': 'S-048G', '~Arjun K. replied': 'S-041', '~Your enquiry was sent': 'S-037', '~dropped its rent': 'S-027R', '~Ravi S. suggested': 'S-046', 'Mark all read': 'read' },
@@ -96,7 +104,7 @@ export const R = {
   'S-082': { 'Save and continue': 'S-083', Skip: 'S-083' },
   'S-083': { 'Use my location': { tab: 'S-018' }, 'Choose an area': 'S-019' }, 'S-084': { 'Open Settings': { tab: 'S-018' }, 'Choose an area': 'S-019' },
   'S-086': { 'Log in': 'S-003', 'Browse as guest': { tab: 'S-014', set: { guest: 1 } } },
-  'S-087': { ...search, List: repl('S-022'), '~₹20,000': 'S-027', '~₹18,000': 'S-027R', '~₹35,000': 'S-027G', '~₹30,000': 'S-027M', '@target': 'S-077', '@locf': 'S-077' },
+  'S-087': { ...search, List: repl('S-022'), '~₹20,000': 'S-027', '~₹18,000': 'S-027R', '~₹35,000': 'S-027G', '~₹30,000': 'S-027M', '~₹9,500': 'S-027C', '~₹27,000': 'S-027O', '~₹12,000': 'S-027K', '~₹42,000': 'S-027I', '@target': 'S-077', '@locf': 'S-077' },
   'S-088': { Clear: 'S-022' },
   'S-093': { '~Arjun K.': 'S-094', '~Meena R.': 'S-094', '~Ravi S.': 'S-094' },
   'S-094': { 'See visit': 'S-044', 'Reschedule visit': 'S-045', 'Share my requirement': nothing, 'Ask about rent': nothing, '@phone': say('Calling Arjun K.'), '@send': nothing },
@@ -171,7 +179,7 @@ R['S-072'] = { ...R['S-062'], ...R['S-072'] }
 R['S-073'] = R['S-062']
 // the preview shows the page, its buttons belong to the seeker
 const preview = say('Seekers use this. You are looking at a preview.')
-R['P-042'] = { ...R['P-042'], '@share': preview, '@heart': preview, '@chat': preview, '@msg': preview, '@phone': preview, 'Request a visit': preview, 'Report this listing': preview, 'Read more': say('That is the full text of this sample.') }
+R['P-042'] = { ...R['P-042'], '@share': preview, '@heart': preview, '@chat': preview, '@msg': preview, '@phone': preview, 'Request a visit': preview, 'Report this listing': preview }
 R['P-029']['.rd'] = say('Pin moved to your location.')
 R['P-078']['.rd'] = say('File removed.')
 R['P-085'] = R['P-019']

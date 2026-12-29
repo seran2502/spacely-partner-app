@@ -1,5 +1,4 @@
-/* Getting back and looking at photos: the bar that stays while a page scrolls, Back on result pages and the photo carousel.
-   Shared by the Original design and the 45 versions; colours come from the design that is showing. */
+/* Getting back and looking at photos: the bar that stays while a page scrolls, Back on result pages and the photo carousel. */
 #v .fl-bar{-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);position:absolute;left:0;right:0;top:44px;height:62px;z-index:33;display:flex;align-items:center;gap:2px;padding:6px 20px 0 6px;background:var(--card,var(--bg,#fff));color:var(--ink0,var(--ink));box-shadow:0 1px 0 var(--ln,var(--line,#ddd)),0 6px 16px -10px rgba(0,0,0,.35);opacity:0;transform:translateY(-100%);visibility:hidden;transition:transform .18s ease-out,opacity .18s ease-out,visibility 0s .18s}
 #v .fl-bar.on{opacity:1;transform:none;visibility:visible;transition-delay:0s}
 #v .fl-bar button{all:unset;box-sizing:border-box;flex:none;width:44px;height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:12px;-webkit-tap-highlight-color:transparent}
@@ -32,5 +31,5 @@
 #v .fl-act>span{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
 #v .fl-act:active{opacity:.6}
 #v .topbar .fl-act{margin-right:10px}
-#v .fl-act.own{position:absolute;z-index:5;height:40px;padding:0 14px;border-radius:20px;background:#fff;color:#1d2433}
+#v .fl-act.own{position:absolute;z-index:5;height:40px;padding:0 14px;border-radius:20px;background:#fff;color:var(--ink0)}
 #v .fl-act:focus-visible{outline:3px solid currentColor;outline-offset:2px}

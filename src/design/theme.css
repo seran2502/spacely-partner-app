@@ -1,0 +1,76 @@
+/* Orange, cream and cocoa. The colours and sizes are those of the Figma file "Spacely Bento". */
+.spacely{--bg:#fffaf0;--card:#fff;--sf:#fff1d0;--sf2:#fadfaf;--ln:#f5e6cb;--ln2:#ebd5b0;--ol:#9a7c6c;--ink0:#4a3028;--t20:#6e5448;--t30:#775d50;--fill:#4a3028;--on-fill:#fff;--pri:#f28c28;--pri-on:#de7a17;
+  --acc:#fbc98c;--on-acc:#84430f;--acs:#ffe8c9;--on-acs:#84430f;--hot:#c8421f;--er:#b0311a;--ers:#fce1d6;--ok:#eaefd3;--on-ok:#4c6424;
+  --top:#fff1d0;--on-top:#4a3028;--top2:#6e5448;--shade:74,48,40;--sky2:#fbd79c;--butter:#ffe5ae;--lilac:#f9e2c6;--fh:"Manrope";--fb:"Manrope";--w5:600;--w6:700;--hw:800;--hW:800;--hls:-.03em;--kb:.98;--ct:13.5px;
+  --r-btn:16px;--r-inp:16px;--r-chip:14px;--r-badge:12px;--r-thumb:14px;--r-card:22px;--r-sheet:28px;--r-cbx:7px;--r-nav:24px;--navbg:#4a3028;--on-nav:#4a3028;--nav2:#f2dfcb;--nav-on:#f28c28;--on-navon:#4a3028;--sel:#d9741a;--sec:#fff;--bars:#f9be7c;--gap:10px}
+
+/* buttons and choices */
+.phone.spacely .btn.pri{background:var(--pri)!important;color:#fff!important}
+#v .spacely .btn.pri:active{background:var(--pri-on)!important;opacity:1}
+.phone.spacely :is(.ch,.hm-f):is(.on,.fi){background:var(--acs)!important;box-shadow:inset 0 0 0 1.5px var(--sel)!important}
+.phone.spacely .tst{min-height:56px;padding:12px!important;gap:12px!important;border-radius:16px!important;background:var(--ok)!important;color:var(--on-ok)!important;--ink:var(--on-ok);--cw:var(--on-ok);box-shadow:0 10px 24px -10px rgba(var(--shade),.35)}
+.phone.spacely .tst .ic{background:#fff!important;color:inherit;--ink:currentColor;--cw:currentColor}
+.phone.spacely .tst .ic svg{stroke:currentColor}
+.phone.spacely .tst :is(.tx,.ac){color:inherit!important}
+.phone.spacely .tst:has(.ic.bgA){background:var(--acs)!important;color:var(--on-acs)!important}
+.phone.spacely .tst:has(.ic.bgE){background:var(--ers)!important;color:var(--er)!important}
+.phone.spacely .tst.note{background:var(--sf)!important;color:var(--t20)!important}
+
+.phone.spacely .bgY[style*="inset"],.phone.spacely .bgY[style*="inset"].sq{box-shadow:inset 0 0 0 1.5px var(--sel)!important}
+.phone.spacely :is(.shx,.pill.bgK,.ph>span.cW,.p3.bgK){background:#fff!important;--ink:var(--ink0);--cw:var(--ink0);color:var(--ink0)}
+.phone.spacely .ph>.cW:has(>.btn){background:var(--ers)!important;color:var(--er);--cw:var(--er)}.phone.spacely .ph>.cW:has(>.btn) .btn{color:var(--er)!important}
+.spacely :is(.hrt0.on,.rd.cH svg){color:var(--ink0);fill:var(--hot)}
+.phone.spacely .num.bgK svg{stroke:currentColor}
+.phone.spacely .fc19,.phone.spacely .pin.on :is(b,i){background:var(--acc)!important;color:var(--on-acc)!important;--ink:var(--on-acc);--cw:var(--on-acc)}
+.phone.spacely :is(.f1.col.ctr>span,.row>span,.row>div).bgK:has(>svg):not(.btn,.pill,.cbx,.badge,.rd){background:var(--ok)!important;color:var(--on-ok);--cw:var(--on-ok)} /* a step that is done */
+.phone.spacely .bgA[style*="6px;"]:not(.btn,.badge,.ch){background:var(--acs)!important} /* own chat message */
+.phone.spacely [style*="repeat(7"] i.bgK{background:var(--acs)!important;color:var(--on-acs)!important;--ink:var(--on-acs);--cw:var(--on-acs);box-shadow:inset 0 0 0 1.5px var(--sel)!important}
+.phone.spacely .dim{background:rgba(var(--shade),.5)}
+
+.spacely .ttl{color:#c2600f}
+.phone.spacely .scroll>.ct.col.g12>:is(.srch,.inp):first-child{margin-top:16px!important}
+
+/* photos of a space: a small pill with dots in the middle */
+.phone.spacely .scroll>.ph:first-child{height:217px!important}
+#v .spacely .fl-ph>.fl-foot{background:none;padding:0 0 20px;justify-content:center}
+#v .spacely .fl-cap{display:none}
+#v .spacely .fl-dots{margin:0;gap:5px;padding:5px 7px;border-radius:9px;background:rgba(var(--shade),.6)}
+#v .spacely .fl-dots>i{width:6px;height:6px;opacity:.5}#v .spacely .fl-dots>i.on{width:6px;opacity:1}
+
+.spacely .pg18+.h1{margin-top:6px}
+
+.phone.spacely .ct .nt{background:var(--sf);border-radius:14px;padding:12px 14px!important;align-items:center;gap:10px!important}
+
+/* badges */
+.phone.spacely .badge{height:24px;min-height:24px;border-radius:12px!important;padding:3px 10px 3px 3px!important;gap:6px!important;white-space:nowrap}
+.phone.spacely .badge.stl{height:32px;border-radius:16px!important;padding:4px 14px 4px 4px!important;gap:7px!important}
+.phone.spacely .badge .bi{position:relative;width:18px;height:18px;border-radius:50%;background:radial-gradient(closest-side,#ececec 62%,#f7f5f6 64% 80%,#fff 82%)!important}
+.phone.spacely .badge.stl .bi{width:24px;height:24px}
+.spacely .badge .bi svg{width:56%;height:56%;display:block}
+.phone.spacely .bd-quiet{background:var(--sf)!important;color:var(--t20)!important}
+.phone.spacely .bd-bad{background:var(--ers)!important;color:var(--er)!important}
+.phone.spacely .bd-good{background:var(--ok)!important;color:var(--on-ok)!important}
+.phone.spacely .bd-wait{background:var(--acs)!important;color:var(--on-acs)!important}
+.phone.spacely .bd-plain{background:#fff!important;color:var(--t20)!important;box-shadow:inset 0 0 0 1px var(--ln2)}
+
+/* language tiles */
+.spacely .lng{width:58px;height:58px;flex:none;border-radius:50%;background:var(--sf);padding:4px;box-sizing:border-box}
+.spacely .lng.on{background:var(--acc)}
+.spacely .lng>span{display:flex;align-items:center;justify-content:center;width:50px;height:50px;border-radius:50%;font:800 17px/1 var(--fh),system-ui;color:var(--ink0);background:radial-gradient(closest-side,#ececec 66%,#f7f5f6 68% 84%,#fff 86%)}
+.spacely .lng.on>span{color:var(--on-acs)}
+
+/* icons */
+.spacely .i2{fill:var(--i2,#fbc98c);stroke:none}.spacely .btn .i2,.spacely .nav .i2{display:none}
+.spacely .mk,.spacely .dr,.spacely .lg0{display:block;flex:none;max-width:none}
+
+/* home page */
+.spacely .fb.z12{font-size:12px!important}.spacely .bnt{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:8px}.spacely .t0{border-radius:22px;background:#fff;padding:14px;min-width:0;position:relative;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.spacely .w2{grid-column:span 2}.spacely .w3{grid-column:span 3}.spacely .w4{grid-column:span 4}.spacely .h2{grid-row:span 2}.spacely .srx{flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;height:60px;color:var(--t20)}
+.spacely .ph0{height:234px;background:center/cover;justify-content:flex-end;color:#fff;--ink:#fff}.spacely .ph0 .hc-s{color:var(--ink0)}.spacely .mpx{padding:0;justify-content:flex-end;--land:var(--sf);--sf2:var(--sky2)}.spacely .mpx .mp0{position:absolute;inset:0;height:100%!important}.spacely .mpx .tx{position:relative;background:#fff;margin:6px;border-radius:12px;padding:5px;text-align:center}
+.spacely .cx{background:var(--ok);padding:12px 8px;align-items:center;justify-content:center;gap:8px}.spacely .c1{background:var(--acs);padding:12px}.spacely .vx{flex-direction:row;align-items:center;min-height:64px}.spacely .vx .vis0{width:100%}.spacely .vis0 .dt{background:#fff;color:var(--ink0)}
+.spacely .c2x{background:var(--sf)}.spacely .c3x{background:var(--lilac)}.spacely .c4x{background:var(--butter)}.spacely .t0.w2{height:112px}.spacely .t0.w2 .mk{position:absolute;right:8px;bottom:6px}
+.spacely .mpx,.spacely .cx{height:112px}.spacely .mpx{min-height:112px}
+.spacely .tile0.k1{background:var(--acs)}.spacely .tile0.k2{background:var(--butter)}.spacely .tile0.k3{background:var(--lilac)}.spacely .tile0.k4{background:var(--sf)}.spacely .tile0.k5{background:var(--ok)}
+
+.spacely .ib18 i{right:10px;top:9px;width:10px;height:10px;box-shadow:0 0 0 2px var(--dotr,var(--bg))}.spacely .tk19 .ib18 i,.spacely .TP .ib18 i{--dotr:var(--top)}
+.phone.spacely .sq.col>.a~.tx.z14{font-size:12.5px!important}
