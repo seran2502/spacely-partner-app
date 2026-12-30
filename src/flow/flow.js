@@ -1,4 +1,5 @@
 // Moving around: the way back and the photos of a space.
+import { signOf } from '../design/icons.js'
 import { PHOTOS, SPACE_OF, PAGE_OF, follows, isSpacePage, nameOf } from './spaces.js'
 
 const BACK = '<path d="M19 12H5M11 6l-6 6 6 6"/>'
@@ -179,11 +180,18 @@ function carousel(box, list, { url, start, onChange }) {
       box.append(b)
     }
   }
+  // how many photos there are and which one is open; a tap goes on to the next one
+  const n = document.createElement(list.length > 1 ? 'button' : 'span')
+  n.className = 'fl-n badge fb'
+  n.innerHTML = `<i class="bi">${signOf('photo')}</i><span>${list.length} photo</span>`
+  if (list.length > 1) { n.type = 'button'; n.addEventListener('click', ev => { ev.stopPropagation(); show((now + 1) % list.length) }) }
+  box.append(n)
   let now = -1
   const mark = i => {
     if (i === now) return
     now = i
     cap.textContent = list[i][1]
+    if (list.length > 1) { n.lastElementChild.textContent = `${i + 1} of ${list.length}`; n.setAttribute('aria-label', `Photo ${i + 1} of ${list.length}, ${list[i][1]}. Next photo`) }
     marks?.querySelectorAll('i').forEach((e, n) => e.classList.toggle('on', n === i))
     const [prev, next] = box.querySelectorAll('.fl-ar')
     if (prev) { prev.disabled = i === 0; next.disabled = i === list.length - 1 }
@@ -204,9 +212,10 @@ function carousel(box, list, { url, start, onChange }) {
 }
 
 /** Makes the photos of a space page or a listing slide sideways. seen remembers the photo last looked at. */
-export function addPhotos(phone, id, { space, url, seen }) {
-  const list = PHOTOS[space]
-  if (!list) return
+export function addPhotos(phone, id, { space, url, seen, own }) {
+  const list = own ? own.list : PHOTOS[space]
+  if (!list?.length) return
+  if (own) space = own.key
   const pages = isSpacePage(id) || /^(S-017|S-029|S-031|P-04[25-79]A?|P-054)$/.test(id)
   const box = pages && [...phone.querySelectorAll('.scroll .photo,.scroll .ph')].find(e => e.offsetHeight >= 150)
   if (!box) return
@@ -214,7 +223,7 @@ export function addPhotos(phone, id, { space, url, seen }) {
   if (phone.querySelector('.dim,.hm-dim')) return
   box.tabIndex = 0
   box.setAttribute('role', 'group')
-  box.setAttribute('aria-label', `Photos of ${nameOf(space)}. Use the arrow keys to see more.`)
+  box.setAttribute('aria-label', `Photos of ${own?.name || nameOf(space)}. Use the arrow keys to see more.`)
 }
 
 /** Whether a tap means Back. A Back button is often drawn on a photo or a card that can be tapped too, so it is looked

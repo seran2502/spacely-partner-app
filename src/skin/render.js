@@ -17,9 +17,10 @@ const stroke = (d, size, w, cls = '', x = '') =>
   `<svg class="${cls}" ${x} width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="var(--cap,round)" stroke-linejoin="var(--join,round)" aria-hidden="true">${d}</svg>`
 
 /** Helpers that the home page and the shared pieces are built with. */
-export function kit({ guest = false } = {}) {
+export function kit({ guest = false, my = null } = {}) {
+  my ||= { saved: guest ? [] : art.saved, area: 'Ambattur', km: {}, top: 'amb', near: ['red', 'gui', 'mad'], unread: true, visit: null }
   const u = {
-    guest,
+    guest, my,
     /** Line icon. */
     ic: (n, s = 24, sw = 2) => stroke(art.line[n], s, sw),
     mark,
@@ -30,25 +31,24 @@ export function kit({ guest = false } = {}) {
     space: k => {
       const s = art.spaces[k], rent = +s.r.replace(/\D/g, ''), per = rent / s.sz
       return {
-        ...s, k, size: s.sz.toLocaleString('en-IN'), away: s.km + ' away', near: s.km,
+        ...s, k, size: s.sz.toLocaleString('en-IN'), away: (my.km?.[k] || s.km) + ' away', near: my.km?.[k] || s.km,
         free: s.av[1] === 'Available now' ? 'Free now' : s.av[1].replace('From', 'Free from'),
         per: '₹' + (Math.abs(per - Math.round(per)) < 0.05 ? Math.round(per) : per.toFixed(1)) + ' per sq.&nbsp;ft.',
         photo: u.photo(art.photo[k] || s.ph), go: PAGE_OF[k] || PAGE_OF.amb,
       }
     },
     heart: (on, s = 22) => `<svg class="hrt0 ${on ? 'on' : ''}" width="${s}" height="${s}" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.300l-7.600-7.500a4.950 4.950 0 0 1 7-7l.6.6.6-.6a4.950 4.950 0 0 1 7 7z"/></svg>`,
-    save: (k, s) => `<span class="hc-s" data-save="${k}">${u.heart(!guest && art.saved.includes(k), s)}</span>`,
-    card: (k, o = {}) => bigCard(u, u.space(k), { sv: !guest && art.saved.includes(k), boost: art.spaces[k].pro, ...o }),
+    save: (k, s) => `<span class="hc-s" data-save="${k}">${u.heart(!guest && my.saved.includes(k), s)}</span>`,
+    card: (k, o = {}) => bigCard(u, u.space(k), { sv: !guest && my.saved.includes(k), boost: art.spaces[k].pro, ...o }),
     /** Small card for a row that slides. */
     mid: k => midCard(u, u.space(k)),
     kinds: [['Warehouse', 'warehouse'], ['Cold storage', 'cold'], ['Office', 'office'], ['Parking', 'parking'], ['Industrial', 'shed'], ['Commercial', 'shop']].map(k => [...k, pageOfKind(k[0])]),
     /** Bell for a person with an account, Log in for a guest. */
-    bell: () => (guest ? u.t('Log in', 15, { w: 6, cls: 'lk', go: 'S-003' }) : `<span class="ib18" data-go="S-032" data-label="Notifications">${u.ic('bell', 24)}<i class="bgH"></i></span>`),
-    visit: guest ? null : { day: 'Wed', n: 23, date: 'Wed 23 Dec', time: '2:00&nbsp;PM', who: 'Meena', where: 'Guindy Commercial Space', go: 'S-048G' },
+    bell: () => (guest ? u.t('Log in', 15, { w: 6, cls: 'lk', go: 'S-003' }) : `<span class="ib18" data-go="S-032" data-label="Notifications">${u.ic('bell', 24)}${my.unread ? '<i class="bgH"></i>' : ''}</span>`),
     /** The next visit, for a person with an account. */
-    vis: (cls = '') => (guest ? '' : `<div class="vis0 ${cls}" data-go="S-048G"><span class="dt">${u.t('Wed', 13, { w: 6 })}${u.t('23', 20, { h: 1 })}</span><div class="col f1">${u.t('Visit confirmed', 13, { w: 6 })}${u.t('2:00&nbsp;PM with Meena', 16, { w: 6 })}${u.t('Guindy Commercial Space', 14, { c: 'c2' })}</div>${u.ic('right', 20)}</div>`),
+    vis: (cls = '') => (guest ? '' : my.visit ? `<div class="vis0 ${cls}"><span class="dt">${u.t(my.visit.wd, 13, { w: 6 })}${u.t(my.visit.day, 20, { h: 1 })}</span><div class="col f1">${u.t(my.visit.title, 13, { w: 6 })}${u.t(my.visit.line.replace(/ ([AP]M)/, '&nbsp;$1'), 16, { w: 6 })}${u.t(my.visit.where, 14, { c: 'c2' })}</div>${u.ic('right', 20)}</div>` : `<div class="vis0 ${cls}" data-go="S-022"><div class="col f1">${u.t('No visit planned', 16, { w: 6 })}${u.t('Find a space and request a visit', 14, { c: 'c2' })}</div>${u.ic('right', 20)}</div>`),
     /** Where the person is searching. */
-    place: (z = 17, sub = '') => `<div class="loc0" data-go="S-019"><span class="row g4">${u.t('Ambattur', z, { w: 6, h: z > 17 })}${u.ic('down', 18, 2.2)}</span>${sub ? u.t(sub, 14, { c: 'c2' }) : ''}</div>`,
+    place: (z = 17, sub = '') => `<div class="loc0" data-go="S-019"><span class="row g4">${u.t(my.area, z, { w: 6, h: z > 17 })}${u.ic('down', 18, 2.2)}</span>${sub ? u.t(sub, 14, { c: 'c2' }) : ''}</div>`,
     search: (label = 'Area, type or landmark', x = '') => `<div class="ws" data-go="S-020">${u.ic('search', 22, 2)}${u.t(label, 16, { c: 'c2', cls: 'f1 ell' })}${x}</div>`,
     head: (title, link = '', go = '', z = 18) => `<div class="sec0">${u.t(title, z, { h: 1 })}${link ? u.t(link, 15, { w: 6, cls: 'lk', go }) : ''}</div>`,
     near: (o = {}, ks = ['amb', 'red', 'gui']) => ks.map(k => u.card(k, o)).join(''),
@@ -63,9 +63,9 @@ export function kit({ guest = false } = {}) {
 const el = html => { const t = document.createElement('template'); t.innerHTML = html; return t.content }
 
 /** Returns the finished .phone element for a neutral screen. */
-export function draw(app, html, { guest: signedOut = false } = {}) {
+export function draw(app, html, { guest: signedOut = false, my = null } = {}) {
   const root = el(html.replace(/rgba\(32, ?47, ?62,/g, 'rgba(var(--shade),').replace(/@@\/([\w-]+\.\w+)/g, (_, n) => asset(n)).replace(/(#fff|rgb\(255, ?255, ?255\)) (\d+)%/g, 'var(--bg) $2%')).firstElementChild
-  const guest = root.dataset.home === '1' || !!signedOut, u = kit({ guest })
+  const guest = root.dataset.home === '1' || !!signedOut, u = kit({ guest, my })
   root.classList.add('spacely')
   const each = (q, f) => root.querySelectorAll(q).forEach(f)
 

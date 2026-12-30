@@ -29,7 +29,7 @@ export const PAGE_OF = { amb: 'S-027', gui: 'S-027G', red: 'S-027R', mad: 'S-027
 export const isSpacePage = id => /^S-027/.test(id)
 
 /** Screens that continue with the space chosen before them. */
-const FOLLOW = new Set(['S-017', 'S-029', 'S-030', 'S-031', 'S-034', 'S-035', 'S-036', 'S-037', 'S-038', 'S-039', 'S-040', 'S-042', 'S-043', 'S-044', 'S-044b', 'S-045', 'S-049', 'S-051', 'S-074', 'S-075', 'S-076', 'S-078', 'S-094'])
+const FOLLOW = new Set(['S-017', 'S-029', 'S-030', 'S-031', 'S-034', 'S-035', 'S-036', 'S-037', 'S-038', 'S-039', 'S-040', 'S-041', 'S-042', 'S-043', 'S-044', 'S-044b', 'S-045', 'S-046', 'S-047', 'S-048', 'S-048b', 'S-049', 'S-050', 'S-051', 'S-074', 'S-075', 'S-076', 'S-078', 'S-094'])
 export const follows = id => FOLLOW.has(id)
 
 const AMB = {
@@ -47,7 +47,7 @@ const SPACES = {
   tna: { n: 'T. Nagar Covered Parking', ar: 'T. Nagar', addr: 'T. Nagar, Chennai', type: 'Parking', sz: '1,200', of: '3,600', dim: '30 × 40', ce: '9', km: '12 km', rent: '₹12,000', care: '₹1,200', dep: '₹36,000', all: '₹49,200', need: '900', ph: 'parking', who: 'Suresh N.', f: 'Suresh', k: 'SN', own: 'owner', place: 'entry ramp', ask: 'We need covered space for 4 vans for 3 months. Is the gate open on Sundays?', long: '75 / 300', about: 'Covered bays for cars and vans with a guard at the gate. Suits delivery fleets and staff parking.' },
   per: { n: 'Perungudi Industrial Unit', ar: 'Perungudi', addr: 'Perungudi Industrial Estate, Chennai', type: 'Industrial', sz: '3,500', of: '7,000', dim: '50 × 70', ce: '20', km: '19 km', rent: '₹42,000', per: '₹12 per', care: '₹3,500', dep: '₹1,26,000', all: '₹1,71,500', need: '3,000', ph: 'shed', who: 'Ravi S.', f: 'Ravi', k: 'RS', own: 'owner', place: 'power supply', ask: 'We assemble small parts for 3 months. Is the unit open on Sundays?', long: '66 / 300', about: 'Covered unit with three-phase power and its own gate. Suits light manufacturing, assembly and repairs.' },
 }
-const facts = space => ({ ...AMB, ...SPACES[space] })
+export const facts = space => ({ ...AMB, ...SPACES[space] })
 export const nameOf = space => ({ off: 'Guindy Office Floor', pad: 'Padi Cold Room', ava: 'Avadi Industrial Shed', yar: 'Madhavaram Open Yard' })[space] || facts(space).n
 
 const rules = new Map()

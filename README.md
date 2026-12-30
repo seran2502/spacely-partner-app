@@ -27,7 +27,7 @@ Add `?screen=P-019` to the address to open one screen.
 
 - `src/design/`: the look. `theme.css` has the colours, buttons, badges and spacing, `drawings.json` the drawings, icons and logo, `icons.js` puts them in place.
 - `src/skin/`: the screens. `data/screens.json` has every screen, `render.js` draws them, `engine.js` runs them (taps, typing, going back), `routes.js` links them, `parts.js` has the home pages, cards and dashboard.
-- `src/flow/`: what stays the same from screen to screen. `flow.js` has the way back, the bar that stays while a page scrolls and the photo slider; `spaces.js` has the words and photos of each space; `results.js` makes the pages for each kind of space and area.
+- `src/flow/`: how the apps behave. `store.js` keeps what a person does on this device, `seeker.js` and `partner.js` put it into the drawn screens (saved spaces, enquiries, visits, chats; listings, visits, payments), `account.js` has log in, codes and passwords, `search.js` the filters and sorting, `chat.js` the chats, `dom.js` small helpers with the calendar and the number boxes, `flow.js` the way back and the photo slider, `spaces.js` the words and photos of each space, `results.js` the pages for each kind of space.
 - `public/photos/`, `public/fonts/`: photos and fonts.
 
 `src/design`, `src/flow` and `src/skin` are the same in both apps, except for `src/skin/data/screens.json`. Change both when you change one.
@@ -63,6 +63,7 @@ Or from this folder: `npx vercel --prod`.
 
 ## Limits
 
-- Log in and social log-in open a sample account; typed details are not checked. Codes are not sent; any 6 digits work.
+- Log in and social log-in open a sample account. Codes are not sent; the code of the sample is 407293 and any other one is wrong.
+- What a person does is kept in the browser (local storage) and is still there after reloading. Deleting the account, or clearing the site data, starts again. The two apps are not connected: an enquiry sent in Spacely does not arrive in Spacely Partner. The sample plays on Monday 21 December 2026.
 - There is no payment, booking checkout or in-app chat, because the designs have none. Calls, WhatsApp, maps, uploads and sharing show a short message instead.
 - Photos are samples, not real listings.
