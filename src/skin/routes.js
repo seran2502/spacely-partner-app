@@ -9,7 +9,7 @@ const login = { login: 1 }
 const repl = go => ({ go, replace: 1 })
 const close = next => ({ back: 1, then: next })
 // a guest logs in first and then goes on to the same page
-const member = go => st => { if (!st.guest) return go; st.want = go; return 'S-017' }
+const member = (go, why = '') => st => { if (!st.guest) return go; st.want = go; st.why = why; return 'S-017' }
 const nothing = say('This is a sample. Nothing was sent.')
 
 const social = { Google: login, Facebook: login }
@@ -19,7 +19,7 @@ const toKind = (st, el) => pageOfKind(words(el))
 const toArea = (st, el) => pageOfArea(words(el))
 const kindPage = { Filters: 'S-025', '@search': 'S-020', '.rr': toKind }
 const search = { '.hl-x': 'S-025', '~first': 'S-026', Map: 'S-087', 'Clear all': repl('S-022b'), '.hm-f.on': repl('S-022b'), '.hm-f': 'S-025', '.hm-s': 'S-020' }
-const details = (send, visit) => ({ '@share': 'S-029', 'Send enquiry': member(send), 'Request a visit': member(visit), 'Report this listing': 'S-030', '@chat': member('S-094'), '@msg': member('S-094'), '@phone': st => (st.guest ? 'S-017' : say('Calling the partner.')) })
+const details = (send, visit) => ({ '@share': 'S-029', 'Send enquiry': member(send), 'Request a visit': member(visit, 'visit'), 'Report this listing': 'S-030', '@chat': member('S-094', 'chat'), '@msg': member('S-094', 'chat'), '@phone': st => (st.guest ? 'S-017' : say('Calling the partner.')) })
 const actTabs = { Saved: { tab: 'S-053' }, Enquiries: { tab: 'S-054' }, Visits: { tab: 'S-055' }, '@chat': 'S-093', '@msg': 'S-093' }
 const hostTabs = { Enquiries: { tab: 'P-056' }, Visits: { tab: 'P-068' }, '@chat': 'P-102', '@msg': 'P-102' }
 const visitDetails = place => ({ Reschedule: 'S-045', 'Cancel visit': 'S-049', 'Cancel request': 'S-049', Directions: say(`Opening directions to ${place}.`), Copy: say('Address copied.'), '@chat': 'S-094', '@msg': 'S-094', '@phone': say('Calling the partner.'), '~sq. ft.': place === 'Guindy Commercial Space' ? 'S-027G' : 'S-027' })
@@ -117,7 +117,7 @@ export const R = {
   'P-008': { Verify: repl('P-007'), '.sq': repl('P-007'), 'Send a new code': repl('P-006') }, 'P-009': { 'Send a new code': repl('P-006'), 'Use another way': 'P-005' },
   'P-010': { 'Save password': { reset: 'P-011' } }, 'P-011': { 'Log in': login, 'Forgot password?': 'P-005', 'Sign up': 'P-012', ...social },
   'P-012': { '~Next:': 'P-014', 'Log in': 'P-003' }, 'P-014': { '~Next:': 'P-015' }, 'P-015': { 'Finish sign-up': 'P-016' },
-  'P-016': { 'Add your first space': { login: 1, set: { first: 1 }, then: 'P-018' }, 'Go to dashboard': { login: 1, set: { first: 1 } } },
+  'P-016': { 'Add your first space': { login: 1, then: 'P-018' }, 'Go to dashboard': login },
   'P-017': { 'Add your first space': 'P-018', '@bell': 'P-021', '@chat': 'P-102', '@msg': 'P-102', '.av': 'P-073' },
   'P-018': { 'Start listing': repl('P-028') },
   'P-019': { '@bell': 'P-020', '@chat': 'P-102', '@msg': 'P-102', '.av': 'P-073', '~Priya wants': 'P-062', '~still free?': 'P-051', '~Padi Cold Room': 'P-048', 'See more': 'P-101', 'Add Space': 'P-028' },
@@ -135,7 +135,7 @@ export const R = {
   'P-041': { 'Submit for review': repl('P-044'), 'Save and exit': { draft: 1 }, 'Preview as seeker': 'P-042', '~PropertyW': 'P-028', '~Property': 'P-028', '~Location': 'P-029', '~Area and': 'P-030', '~Rent': 'P-031', '~Facilities': 'P-033', '~Ownership': 'P-040' },
   'P-042': { Close: '<', '~ of ': null },
   'P-043': { Open: { tab: 'P-026' } },
-  'P-044': { 'View listing': { go: 'P-045A', replace: 1, set: { first: 0 } }, 'Back to Listings': { tab: 'P-022', set: { first: 0 } } },
+  'P-044': { 'View listing': { go: 'P-045A', replace: 1 }, 'Back to Listings': { tab: 'P-022' } },
   'P-045': listing(), 'P-045A': listing(), 'P-046': listing(), 'P-047': listing(), 'P-054': listing(), 'P-088': { 'Boost this space': 'P-090', 'View listing': repl('P-046') },
   'P-048': { 'Resubmit for review': repl('P-044'), 'Upload new letter': say('Letter added.') },
   'P-049': { 'Contact support': 'P-082', 'Delete listing': 'P-055', '@dots': 'P-023' },
@@ -188,7 +188,7 @@ R['P-043'] = { ...R['P-019'], ...R['P-043'] }
 /** Tab bar targets. */
 export const TABS = {
   s: { Home: st => (st.guest ? 'S-014' : 'S-018'), Activity: st => (st.guest ? 'S-015' : 'S-053'), Account: st => (st.guest ? 'S-016' : 'S-060') },
-  p: { Home: st => (st.first ? 'P-017' : 'P-019'), Listings: st => (st.first ? 'P-027' : 'P-022'), Activity: st => (st.first ? 'P-061' : 'P-056') },
+  p: { Home: () => 'P-019', Listings: st => { st.tab = 'All'; return 'P-022' }, Activity: () => 'P-056' },
 }
 /** Screens that move on by themselves. */
 export const AUTO = { 'S-038': { after: 2600, to: repl('S-037') }, 'S-073': { after: 2200, to: '<' }, 'S-085': { after: 2600, to: 'home' }, 'P-066': { after: 2600, to: repl('P-065') }, 'P-092': { after: 1500, to: repl('P-093') }, 'P-043': { after: 3500, to: 'home' } }

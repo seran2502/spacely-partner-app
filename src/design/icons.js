@@ -58,7 +58,7 @@ const SIGN = {
   cross: '<path d="m2.500 2.500 5 5M7.500 2.500l-5 5"/>',
   mail: '<rect x="1.400" y="2.200" width="7.200" height="5.600" rx="1.200" fill="currentColor" stroke="none"/><path d="m2.300 3.500 2.700 2 2.700-2" stroke="#ececec" stroke-width=".9"/>',
   cal: '<rect x="1.500" y="1.900" width="7" height="6.600" rx="1.300" fill="currentColor" stroke="none"/><path d="M1.700 4.300h6.600" stroke="#ececec" stroke-width=".9"/><path d="M3.300 1.200v1.300M6.700 1.200v1.300" stroke-width="1"/>',
-  clock: '<path d="M5 2.200V5l1.900 1.200"/>',
+  clock: '<circle cx="5" cy="5" r="4"/><path d="M5 2.800V5l1.500 1"/>',
   pause: '<path d="M3.500 2.500v5M6.500 2.500v5"/>',
   dot: '<circle cx="5" cy="5" r="2.600" fill="currentColor" stroke="none"/>',
   minus: '<path d="M2.300 5h5.400"/>',
@@ -71,12 +71,14 @@ const KIND = [
   [/^Needs changes/, 'bang', 'bad'], [/^Not paid/, 'bang', 'bad'], [/^(Rejected|Failed)/, 'cross', 'bad'], [/^New$/, 'mail', 'good'], [/^Live/, 'dot', 'good'],
   [/^Draft/, 'pencil', 'plain'], [/^Not added/, 'minus', 'plain'], [/^(Warning|No connection)/, 'bang', 'wait'], [/^(Wants a visit|New time|From|Rescheduled)/, 'cal', 'wait'],
 ]
-/** A badge is a soft pill with its sign in nested circles. */
+SIGN.photo = '<rect x="1" y="1.500" width="8" height="7" rx="1.500"/><path d="m2.500 7.800 2-2.300 1.300 1.400 1-1 1.600 1.900"/>'
+export const signOf = n => `<svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="${/clock|photo/.test(n) ? 1.1 : 1.4}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SIGN[n]}</svg>`
+/** A badge is a soft pill with a plain sign in the colour of its words. */
 export function badge(e) {
   const text = e.textContent.trim(), good = /\bsb-(ok|in)\b/.test(e.className)
   const [, sign, tone] = KIND.find(([r]) => r.test(text)) || [0, good ? 'tick' : 'clock', good ? 'good' : 'wait']
   e.classList.add('bd-' + tone)
-  e.querySelector('.bi').innerHTML = `<svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SIGN[sign]}</svg>`
+  e.querySelector('.bi').innerHTML = signOf(sign)
 }
 
 const node = html => { const t = document.createElement('template'); t.innerHTML = html; return t.content.firstElementChild }
