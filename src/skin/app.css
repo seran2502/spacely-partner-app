@@ -1,4 +1,4 @@
-/* The versions running as an app: no drawn status bar or home bar, real scrolling, keyboard focus. */
+/* The screens running as an app: no drawn status bar or home bar, real scrolling, keyboard focus. */
 #v .phone,#vo .phone{position:absolute;left:0;top:-44px;width:393px;height:calc(100% + 44px + max(0px,22px - env(safe-area-inset-bottom,0px)));min-height:0}
 #v .phone>.scroll,#vo .phone>.scroll{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:none}
 #v .scroll::-webkit-scrollbar{display:none}

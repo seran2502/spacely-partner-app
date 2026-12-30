@@ -11,12 +11,9 @@ body {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
+/* The desk around the phone is a darker shade of the screen itself. */
 body {
-  background: #fff3ec;
-}
-/* The 45 versions: the desk around the phone is a darker shade of the screen itself. */
-:root:not([data-version='00']) body {
-  background: color-mix(in srgb, var(--page, #fff3ec) 86%, #6b6b70);
+  background: color-mix(in srgb, var(--page, #fffaf0) 86%, #7a6a5c);
 }
 
 .viewport {
@@ -30,7 +27,7 @@ body {
   overflow: hidden;
 }
 .viewport--full {
-  background: var(--page, #fafaf6);
+  background: var(--page, #fffaf0);
 }
 
 .stage {
@@ -38,13 +35,13 @@ body {
   overflow: hidden;
   flex: none;
   isolation: isolate;
-  background: var(--page, #fafaf6);
+  background: var(--page, #fffaf0);
 }
 .stage--framed {
   border-radius: calc(40px * var(--k, 1));
   box-shadow:
-    0 0 0 1px #ebd3c6,
-    0 24px 48px -20px rgba(120, 70, 50, 0.35);
+    0 0 0 1px #ebd5b0,
+    0 24px 48px -20px rgba(74, 48, 40, 0.35);
 }
 .stage__canvas {
   position: absolute;
@@ -61,11 +58,11 @@ body {
   width: 393px;
   height: 100%;
   overflow: hidden;
-  color: #0d1116;
+  color: #4a3028;
   font-size: 15px;
   line-height: 22px;
   color-scheme: light;
 }
 #vo {
-  background: var(--page, #fafaf6);
+  background: var(--page, #fffaf0);
 }

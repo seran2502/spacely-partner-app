@@ -1,4 +1,4 @@
-// What both designs share when a person moves around: the way back and the photos of a space.
+// Moving around: the way back and the photos of a space.
 import { PHOTOS, SPACE_OF, PAGE_OF, follows, isSpacePage, nameOf } from './spaces.js'
 
 const BACK = '<path d="M19 12H5M11 6l-6 6 6 6"/>'
@@ -31,9 +31,6 @@ export function toSpace(stack, space) {
   else stack.splice(-1, 1, PAGE_OF[space] || PAGE_OF.amb)
   return stack[stack.length - 1]
 }
-const WAIT = /^(S-001|S-069|P-001|P-085|splash)$/
-/** The way back brought over from another design, without the screens this one does not have. */
-export const carry = (trail, has) => (trail || []).filter(id => has(id) && !WAIT.test(id))
 /** Before logging in there is no Home to go to. */
 export const signedOut = id => /^(S-00\d|S-01[0-3]|S-08[1-6]|P-00\d|P-01[0-6]|splash)$/.test(id)
 
@@ -207,7 +204,7 @@ function carousel(box, list, { url, start, onChange }) {
 }
 
 /** Makes the photos of a space page or a listing slide sideways. seen remembers the photo last looked at. */
-export function addPhotos(phone, id, { space, url, seen, original }) {
+export function addPhotos(phone, id, { space, url, seen }) {
   const list = PHOTOS[space]
   if (!list) return
   const pages = isSpacePage(id) || /^(S-017|S-029|S-031|P-04[25-79]A?|P-054)$/.test(id)
@@ -217,7 +214,7 @@ export function addPhotos(phone, id, { space, url, seen, original }) {
   if (phone.querySelector('.dim,.hm-dim')) return
   box.tabIndex = 0
   box.setAttribute('role', 'group')
-  box.setAttribute('aria-label', `Photos of ${nameOf(space, original)}. Use the arrow keys to see more.`)
+  box.setAttribute('aria-label', `Photos of ${nameOf(space)}. Use the arrow keys to see more.`)
 }
 
 /** Whether a tap means Back. A Back button is often drawn on a photo or a card that can be tapped too, so it is looked
