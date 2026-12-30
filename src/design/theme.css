@@ -2,7 +2,7 @@
 .spacely{--bg:#fffaf0;--card:#fff;--sf:#fff1d0;--sf2:#fadfaf;--ln:#f5e6cb;--ln2:#ebd5b0;--ol:#9a7c6c;--ink0:#4a3028;--t20:#6e5448;--t30:#775d50;--fill:#4a3028;--on-fill:#fff;--pri:#f28c28;--pri-on:#de7a17;
   --acc:#fbc98c;--on-acc:#84430f;--acs:#ffe8c9;--on-acs:#84430f;--hot:#c8421f;--er:#b0311a;--ers:#fce1d6;--ok:#eaefd3;--on-ok:#4c6424;
   --top:#fff1d0;--on-top:#4a3028;--top2:#6e5448;--shade:74,48,40;--sky2:#fbd79c;--butter:#ffe5ae;--lilac:#f9e2c6;--fh:"Manrope";--fb:"Manrope";--w5:600;--w6:700;--hw:800;--hW:800;--hls:-.03em;--kb:.98;--ct:13.5px;
-  --r-btn:16px;--r-inp:16px;--r-chip:14px;--r-badge:12px;--r-thumb:14px;--r-card:22px;--r-sheet:28px;--r-cbx:7px;--r-nav:24px;--navbg:#4a3028;--on-nav:#4a3028;--nav2:#f2dfcb;--nav-on:#f28c28;--on-navon:#4a3028;--sel:#d9741a;--sec:#fff;--bars:#f9be7c;--gap:10px}
+  --r-btn:16px;--r-inp:16px;--r-chip:14px;--r-badge:12px;--r-thumb:14px;--r-card:22px;--r-sheet:28px;--r-cbx:7px;--r-nav:24px;--navbg:#4a3028;--on-nav:#fff;--nav2:#fff;--nav-on:#f28c28;--on-navon:#fff;--sel:#d9741a;--sec:#fff;--bars:#f9be7c;--gap:10px}
 
 /* buttons and choices */
 .phone.spacely .btn.pri{background:var(--pri)!important;color:#fff!important}
@@ -60,7 +60,10 @@
 .spacely .lng.on>span{color:var(--on-acs)}
 
 /* icons */
-.spacely .i2{fill:var(--i2,#fbc98c);stroke:none}.spacely .btn .i2,.spacely .nav .i2{display:none}
+.spacely .i2{fill:var(--i2,#fbc98c);stroke:none}
+/* a button with words has one colour: the icon is drawn like the words */
+.spacely :is(.btn,.nav,.ch,.sq.row.g6,.sq.col.ctr,.col.ctr.g6,.sheet .li.tap,.li:has(.p1.cE),.li:has([data-i="logout"])) .i2{display:none}
+.spacely .li:has(.p1.cE)>svg:first-child{color:var(--er);--ink:var(--er)}
 .spacely .mk,.spacely .dr,.spacely .lg0{display:block;flex:none;max-width:none}
 
 /* home page */
